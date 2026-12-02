@@ -112,7 +112,7 @@ export function Footer() {
       {/* ── Cosmic parallax hero section (Desktop & Tablet only) ── */}
       <div className="hidden md:block">
         <CosmicParallaxBg
-          head="D'Creativs"
+          head="D’Creativs"
           text="Creative, Bold, Impactful, Unforgettable"
           loop={true}
         />
@@ -128,8 +128,8 @@ export function Footer() {
             {/* Brand Column */}
             <div className="lg:col-span-1">
               <a href="/" className="inline-block group mb-3">
-                <span className="font-heading text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-[#C4B5FD] to-[#885FFF] bg-clip-text text-transparent group-hover:from-[#4100F5] group-hover:to-[#885FFF] transition-all duration-300">
-                  D'Creativs
+                <span className="font-heading text-2xl font-extrabold tracking-tight text-white transition-colors duration-300 group-hover:text-[#885FFF]">
+                  D’Creativs
                 </span>
               </a>
               <p className="font-body text-sm text-slate-400 leading-relaxed max-w-xs mb-6">
@@ -166,7 +166,7 @@ export function Footer() {
                   <li key={label}>
                     <a
                       href={href}
-                      className="font-body text-sm text-slate-400 hover:text-white transition-all duration-200 hover:translate-x-1 inline-block"
+                      className="relative font-body text-sm text-slate-400 hover:text-white transition-all duration-200 hover:translate-x-1 inline-block before:absolute before:-inset-y-2 before:inset-x-0 before:content-['']"
                     >
                       {label}
                     </a>
@@ -183,7 +183,7 @@ export function Footer() {
               <ul className="space-y-3">
                 {services.map(({ label, href }) => (
                   <li key={label}>
-                    <a href={href} className="font-body text-sm text-slate-400 hover:text-slate-200 transition-colors duration-200">
+                    <a href={href} className="relative inline-block font-body text-sm text-slate-400 hover:text-slate-200 transition-colors duration-200 before:absolute before:-inset-y-2 before:inset-x-0 before:content-['']">
                       {label}
                     </a>
                   </li>
@@ -263,7 +263,7 @@ export function Footer() {
 
           {/* ── Bottom Divider & Copyright Bar ───────────────────── */}
           <div className="mt-14 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <p>© {currentYear} D'Creativs Studio. All rights reserved.</p>
+            <p>© {currentYear} D’Creativs Studio. All rights reserved.</p>
             <div className="flex items-center gap-4 font-body">
               <a
                 href="#privacy"

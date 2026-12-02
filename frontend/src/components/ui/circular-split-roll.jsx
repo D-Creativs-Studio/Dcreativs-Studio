@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -23,9 +23,6 @@ const TABLET_MIN_WIDTH = 768;
 
 const LEFT_DEPTH_MAX = 30;
 const RIGHT_DEPTH_MAX = 40;
-const DEPTH_MIN = -1;
-const DEPTH_MAX = 1;
-const Z_INDEX_MIN = 1;
 
 const LEFT_ANGLE_OFFSET = Math.PI;
 const RIGHT_ANGLE_OFFSET = -Math.PI * 0.08;
@@ -224,7 +221,7 @@ export function CircularSplitRoll({ services }) {
         <p className="font-heading text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-[#885FFF] mb-3">
           What We Do
         </p>
-        <h2 className="font-heading text-3xl sm:text-5xl font-extrabold leading-[1.15] tracking-tight mb-4">
+        <h2 className="font-heading type-section-title font-extrabold mb-4">
           Our Capabilities &{" "}
           <span className="bg-gradient-to-r from-[#4100F5] via-[#885FFF] to-[#C4B5FD] bg-clip-text text-transparent">
             Services.

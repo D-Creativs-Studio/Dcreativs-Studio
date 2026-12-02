@@ -1,12 +1,69 @@
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { getServiceBySlug, servicesData } from "@/data/servicesData";
-import { ArrowLeft, ArrowRight, CheckCircle2, Cpu, Layers, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Layers, Send } from "lucide-react";
+import { portfolioCategories } from "@/data/portfolioData";
 import { ToolsStackMarquee } from "@/components/ui/tools-stack-marquee";
 import { SEO } from "@/components/common/SEO";
 
+// Services without their own case studies borrow the closest real project
+const RELATED_WORK_FALLBACK = {
+  "social-marketing": { category: "motion-video", project: "awdec-recap" },
+  "ui-ux-design": { category: "web-development", project: "web-1" },
+};
+
+function getRelatedProject(serviceSlug) {
+  const own = portfolioCategories.find((c) => c.serviceSlug === serviceSlug && c.caseStudies.length > 0);
+  const fallback = RELATED_WORK_FALLBACK[serviceSlug];
+  const category = own || portfolioCategories.find((c) => c.slug === fallback?.category);
+  if (!category?.caseStudies.length) return null;
+  const project = category.caseStudies.find((p) => p.id === fallback?.project) || category.caseStudies[0];
+  return { category, project };
+}
+
+function RelatedProject({ serviceSlug }) {
+  const related = getRelatedProject(serviceSlug);
+  if (!related) return null;
+  const { category, project } = related;
+  const image = project.cardImageDesktop || project.image;
+  return (
+    <section aria-labelledby="related-work-heading" className="mb-16">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span className="text-xs font-heading font-semibold tracking-widest text-[#4100F5] uppercase">See it in our work</span>
+          <h2 id="related-work-heading" className="type-section-title font-heading font-extrabold mt-2 text-[#030412]">A similar project</h2>
+        </div>
+        <Link to={`/works/${category.slug}`} className="inline-flex min-h-11 items-center gap-1.5 font-heading text-sm font-semibold text-[#4100F5] hover:underline underline-offset-4">
+          All {category.name} work <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+      <Link
+        to={`/works/${category.slug}/${project.id}`}
+        className="group grid overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition-all duration-300 hover:border-[#4100F5]/40 hover:shadow-[0_15px_40px_rgba(65,0,245,0.08)] md:grid-cols-2"
+      >
+        <div className="relative aspect-[16/10] overflow-hidden bg-[#0b0b14] md:aspect-auto md:min-h-[280px]">
+          <img
+            src={image}
+            alt={project.imageAlt || project.title}
+            loading="lazy"
+            decoding="async"
+            className={`absolute inset-0 h-full w-full ${project.imageFit === "contain" ? "object-contain" : "object-cover object-top"} transition-transform duration-700 group-hover:scale-[1.04]`}
+          />
+        </div>
+        <div className="flex flex-col justify-center gap-3 p-6 sm:p-8">
+          <span className="text-xs font-heading font-semibold uppercase tracking-widest text-[#4100F5]">{project.type}</span>
+          <h3 className="type-block-title font-heading font-bold text-[#030412] group-hover:text-[#4100F5] transition-colors">{project.title}</h3>
+          <p className="font-body text-sm sm:text-base leading-relaxed text-slate-600 line-clamp-3">{project.description}</p>
+          <span className="mt-2 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-[#4100F5]">
+            View the project <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
+        </div>
+      </Link>
+    </section>
+  );
+}
+
 export function ServiceDetailPage() {
   const { serviceId } = useParams();
-  const navigate = useNavigate();
 
   const service = getServiceBySlug(serviceId);
 
@@ -15,7 +72,7 @@ export function ServiceDetailPage() {
     return (
       <div className="min-h-screen bg-[#F8F8F6] text-[#030412] flex flex-col items-center justify-center p-6 text-center">
         <SEO title="Service Not Found" description="The requested service could not be found." noindex />
-        <h1 className="text-4xl font-heading font-extrabold mb-4 text-[#4100F5]">Service Not Found</h1>
+        <h1 className="type-page-title font-heading font-extrabold mb-4 text-[#4100F5]">Service Not Found</h1>
         <p className="text-slate-600 mb-8 max-w-md font-light">
           The service you are looking for does not exist or has been relocated.
         </p>
@@ -65,7 +122,7 @@ export function ServiceDetailPage() {
               Capabilities &amp; Solutions
             </p>
 
-            <h1 className="text-3xl min-[375px]:text-4xl sm:text-5xl lg:text-6xl font-heading font-black leading-tight tracking-tight text-[#030412]">
+            <h1 className="type-page-title font-heading font-black text-[#030412]">
               {service.text}
             </h1>
 
@@ -110,7 +167,7 @@ export function ServiceDetailPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80" />
               <div className="absolute bottom-6 left-6 right-6 backdrop-blur-xl bg-white/90 p-4 rounded-2xl border border-black/10 shadow-lg">
-                <span className="text-xs font-heading font-bold text-[#4100F5] block mb-1">D'Creativs Guarantee</span>
+                <span className="text-xs font-heading font-bold text-[#4100F5] block mb-1">D’Creativs Guarantee</span>
                 <p className="text-xs text-slate-700 font-normal">Production-grade deliverables backed by dedicated strategic support.</p>
               </div>
             </div>
@@ -123,7 +180,7 @@ export function ServiceDetailPage() {
             <div className="inline-flex items-center gap-2 text-xs font-heading font-semibold tracking-widest text-[#4100F5] uppercase mb-2">
               <Layers className="w-4 h-4" /> Key Deliverables
             </div>
-            <h2 className="text-2xl sm:text-4xl font-heading font-extrabold text-[#030412]">
+            <h2 className="type-section-title font-heading font-extrabold text-[#030412]">
               What You Receive
             </h2>
           </div>
@@ -161,7 +218,7 @@ export function ServiceDetailPage() {
             <span className="text-xs font-heading font-semibold tracking-widest text-[#4100F5] uppercase">
               Proven Execution
             </span>
-            <h2 className="text-2xl sm:text-4xl font-heading font-extrabold mt-2 text-[#030412]">
+            <h2 className="type-section-title font-heading font-extrabold mt-2 text-[#030412]">
               Our 4-Step Process
             </h2>
           </div>
@@ -189,9 +246,9 @@ export function ServiceDetailPage() {
         </div>
 
         {/* Bottom Contact / Inquiry CTA Banner */}
-        <div id="inquiry" className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-[#4100F5]/10 via-[#885FFF]/10 to-[#F8F8F6] border border-[#885FFF]/30 shadow-lg text-center relative overflow-hidden mb-16">
+        <div id="inquiry" className="p-8 sm:p-12 rounded-3xl bg-[#F8F8F6] bg-gradient-to-r from-[#4100F5]/10 via-[#885FFF]/10 to-[#F8F8F6] border border-[#885FFF]/30 shadow-lg text-center relative overflow-hidden mb-16">
           <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-            <h3 className="text-2xl sm:text-4xl font-heading font-black text-[#030412]">Ready to elevate with {service.text}?</h3>
+            <h3 className="type-section-title font-heading font-black text-[#030412]">Ready to elevate with {service.text}?</h3>
             <p className="text-slate-600 font-body text-sm sm:text-base font-normal">
               Tell us what you want to achieve with {service.text.toLowerCase()}.
               We’ll discuss the deliverables, timing, and budget before you decide to proceed.
@@ -206,6 +263,9 @@ export function ServiceDetailPage() {
             </div>
           </div>
         </div>
+
+        {/* A matching project from the portfolio */}
+        <RelatedProject serviceSlug={service.slug} />
 
         {/* Next / Previous Service Footer Navigation */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-8 border-t border-black/[0.08]">

@@ -1,5 +1,6 @@
 import { SEO } from "@/components/common/SEO";
 import { BackgroundPaths } from "@/components/ui/background-paths";
+import { HeroBlockTitle } from "@/components/ui/hero-block-title";
 import { About } from "@/components/sections/About";
 import { Services } from "@/components/sections/Services";
 import { Portfolio } from "@/components/sections/Portfolio";
@@ -16,13 +17,8 @@ export function HomePage() {
         description="D'Creativs Studio crafts bespoke digital experiences, high-performance web platforms, 3D motion graphics, and scalable brand identity systems that captivate and convert."
       />
       <BackgroundPaths 
-        title={
-          <span className="flex flex-col items-center justify-center gap-1 sm:gap-2">
-            <span className="text-[clamp(1.875rem,6vw,4.5rem)] font-bold text-white/95">Built To Be</span>
-            <span className="text-[clamp(2.75rem,12vw,10rem)] font-extrabold text-white drop-shadow-[0_0_35px_rgba(255,255,255,0.2)] leading-[1.02]">Noticed.</span>
-          </span>
-        }
-        subtitle="Websites that turn visitors into enquiries. Branding and automation to support your business."
+        title={<HeroBlockTitle top="Built To Be" bottom="Noticed." />}
+        subtitle="We are a creative technology studio. We design brands, build websites and apps, and create 3D, motion and smart automations that help businesses stand out and grow."
       />
       <About />
       <Services />

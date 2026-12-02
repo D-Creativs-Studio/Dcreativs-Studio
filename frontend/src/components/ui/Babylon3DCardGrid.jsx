@@ -3,15 +3,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Rotate3d,
-  Box,
-  Layers,
   ArrowUpRight,
-  Maximize2,
-  X,
-  Compass,
-  CheckCircle2,
-  ChevronRight,
-  Sliders,
 } from "lucide-react";
 import { Babylon3DViewer } from "@/components/ui/Babylon3DViewer";
 import { models3dCatalog } from "@/data/models3dData";
@@ -87,14 +79,6 @@ export function Babylon3DCardGrid({ className = "", initialActiveModelId = null 
                 </span>
               </div>
 
-              {/* Center Hover Action Hint */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                <div className="px-4 py-2 rounded-full bg-white/90 text-[#030412] font-heading font-semibold text-xs flex items-center gap-2 shadow-xl backdrop-blur-md">
-                  <Rotate3d className="w-4 h-4 text-[#4100F5]" />
-                  <span>Launch Babylon.js Stage</span>
-                </div>
-              </div>
-
               {/* Corner Expand Button */}
               <div className="absolute bottom-4 right-4 w-9 h-9 rounded-full bg-white/90 group-hover:bg-[#4100F5] text-[#030412] group-hover:text-white flex items-center justify-center backdrop-blur-md transition-all duration-300 group-hover:scale-110 shadow-md">
                 <ArrowUpRight className="w-4 h-4" />
@@ -160,6 +144,7 @@ export function Babylon3DCardGrid({ className = "", initialActiveModelId = null 
                   modelUrl={activeModel.file}
                   modelName={activeModel.name}
                   framingExcludeMeshNames={activeModel.framingExcludeMeshNames}
+                  environmentUrl={activeModel.environment}
                   category={activeModel.category}
                   polyCount={activeModel.polyCount}
                   description={activeModel.description}

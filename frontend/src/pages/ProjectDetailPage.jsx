@@ -44,6 +44,10 @@ const sectionIcons = {
   "brand applications": Package,
   "a character-led brand": Smile,
   "from pattern to apparel": Shirt,
+  "brand introduction": Lightbulb,
+  "vision & personality": Gem,
+  "logo design": PenTool,
+  "the meaning behind the mark": Shapes,
   "how it works": Workflow,
   "design and development": CodeXml,
   "business value": TrendingUp,
@@ -74,7 +78,7 @@ export function ProjectDetailPage() {
       <div className="min-h-screen bg-[#F8F8F6] text-[#030412] px-6 pt-36 pb-24">
         <SEO title="Project not found" description="This portfolio project could not be found." />
         <div className="max-w-3xl mx-auto">
-          <h1 className="font-heading text-4xl font-bold mb-6">Project not found</h1>
+          <h1 className="font-heading type-page-title font-bold mb-6">Project not found</h1>
           <p className="text-slate-600 mb-8">This project link may be incorrect or no longer available.</p>
           <Link to={category ? `/works/${category.slug}` : "/works"} className="inline-flex items-center gap-2 text-[#4100F5] font-semibold">
             <ArrowLeft className="w-4 h-4" />Back to {category ? category.name : "All Work"}
@@ -100,7 +104,7 @@ export function ProjectDetailPage() {
           <p className="text-xs sm:text-sm uppercase tracking-widest font-semibold text-[#4100F5] mb-4">
             {project.type}{project.year ? ` · ${project.year}` : ""}
           </p>
-          <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">{project.title}</h1>
+          <h1 className="font-heading type-page-title font-extrabold mb-6">{project.title}</h1>
           <p className="text-slate-600 text-base sm:text-xl leading-relaxed max-w-3xl">{project.description}</p>
           <div className="flex flex-wrap gap-3 mt-8">
             {project.presentationUrl && (
@@ -181,7 +185,7 @@ export function ProjectDetailPage() {
           <div className="min-w-0 space-y-10">
             {project.sections?.map((section) => (
               <section key={section.title}>
-                <h2 className="mb-4 flex items-center gap-3 sm:gap-4 font-heading text-2xl sm:text-3xl font-bold">
+                <h2 className="mb-4 flex items-center gap-3 sm:gap-4 font-heading type-block-title font-bold">
                   <IconChip icon={iconFor(section.title)} />
                   {section.title}
                 </h2>
@@ -227,9 +231,36 @@ export function ProjectDetailPage() {
             {project.modelId && <Link to={`/works/${category.slug}#case-studies`} className="inline-flex items-center gap-2 text-[#4100F5] text-sm font-semibold">Explore the 3D showroom<ArrowUpRight className="w-4 h-4" /></Link>}
           </aside>
         </div>
+        {/* Brand guideline decks: every slide after the cover, in presentation order */}
+        {project.slides?.length > 1 && (
+          <section className="mt-14 sm:mt-20" aria-label={`${project.client} brand guidelines`}>
+            <h2 className="mb-6 flex items-center gap-3 sm:gap-4 font-heading type-block-title font-bold">
+              <IconChip icon={Shapes} />
+              The Brand Guidelines
+            </h2>
+            <ol className="space-y-4 sm:space-y-6">
+              {project.slides.slice(1).map((slide) => (
+                <li key={slide.src} className="overflow-hidden rounded-xl sm:rounded-2xl border border-black/10 bg-[#EDEDEA] aspect-video">
+                  <img
+                    src={slide.src}
+                    srcSet={`${slide.srcSmall} 800w, ${slide.src} 1600w`}
+                    sizes="(min-width: 1536px) 1400px, 100vw"
+                    alt={slide.alt}
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    className="block w-full h-full object-cover"
+                  />
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
         {project.boardImage && (
           <section className="mt-14 sm:mt-20" aria-label={`${project.client} brand presentation`}>
-            <h2 className="mb-6 flex items-center gap-3 sm:gap-4 font-heading text-2xl sm:text-3xl font-bold">
+            <h2 className="mb-6 flex items-center gap-3 sm:gap-4 font-heading type-block-title font-bold">
               <IconChip icon={Shapes} />
               The Identity in Detail
             </h2>
@@ -248,7 +279,7 @@ export function ProjectDetailPage() {
             >
               <div className="min-w-0">
                 <p className="text-xs sm:text-sm uppercase tracking-widest font-semibold text-[#4100F5]">Next project</p>
-                <h2 className="mt-3 flex items-center gap-3 sm:gap-5 font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-[#030412] group-hover:text-[#4100F5] transition-colors duration-300">
+                <h2 className="mt-3 flex items-center gap-3 sm:gap-5 font-heading type-section-title font-extrabold text-[#030412] group-hover:text-[#4100F5] transition-colors duration-300">
                   <span className="min-w-0">{nextProject.title}</span>
                   <ArrowRight className="w-8 h-8 sm:w-12 sm:h-12 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2" />
                 </h2>

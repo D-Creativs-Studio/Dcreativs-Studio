@@ -1,0 +1,121 @@
+/* ── The mascot artwork (shared) ───────────────────────────── */
+.mascot-art {
+  position: relative;
+  width: 100%;
+  transform-origin: 50% 100%;
+  pointer-events: auto;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.mascot-art-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* The artwork faces left; mirrored copies face right. Applied to an inner
+   wrapper-free image, so it never fights the motion transforms above it. */
+.mascot-art-image.is-mirrored {
+  rotate: y 180deg;
+}
+
+/* Speech bubble shown on hover / tap */
+.mascot-bubble {
+  position: absolute;
+  top: 4%;
+  z-index: 3;
+  max-width: 12rem;
+  width: max-content;
+  padding: 0.55rem 0.85rem;
+  border-radius: 1rem;
+  background: #ffffff;
+  color: #000422;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 12px 30px -8px rgba(0, 4, 34, 0.35), 0 0 0 1px rgba(65, 0, 245, 0.12);
+  pointer-events: none;
+  white-space: normal;
+}
+
+.mascot-bubble::after {
+  content: "";
+  position: absolute;
+  top: 1.1rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: inherit;
+  transform: rotate(45deg);
+  box-shadow: 1px -1px 0 rgba(65, 0, 245, 0.08);
+}
+
+.mascot-bubble-left {
+  right: 82%;
+  transform-origin: 100% 50%;
+}
+.mascot-bubble-left::after {
+  right: -0.3rem;
+}
+
+.mascot-bubble-right {
+  left: 82%;
+  transform-origin: 0% 50%;
+}
+.mascot-bubble-right::after {
+  left: -0.3rem;
+}
+
+/* ── <PeekingMascots>: the crew peeks over a card's top edge ─── */
+.peek-host {
+  --peek-w: clamp(9rem, 15vw, 12.5rem);
+  /* artwork is 1122 x 1402; about 60% of it shows above the card */
+  --peek-visible: calc(var(--peek-w) * 1.25 * 0.6);
+  position: relative;
+  isolation: isolate;
+  padding-top: var(--peek-visible);
+}
+
+.peek-crew {
+  position: absolute;
+  top: 0;
+  z-index: 0;
+  width: var(--peek-w);
+}
+
+.peek-right .peek-crew {
+  right: clamp(0.75rem, 6%, 4.5rem);
+}
+
+.peek-left .peek-crew {
+  left: clamp(0.75rem, 6%, 4.5rem);
+}
+
+/* The card sits in front and hides the rest of the crew */
+.peek-card {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-art {
+    transform: none !important;
+  }
+}
+
+/* Above the crew, anchored right so it never runs off a phone screen */
+.mascot-bubble-top {
+  top: auto;
+  bottom: 96%;
+  right: 6%;
+  transform-origin: 70% 100%;
+}
+.mascot-bubble-top::after {
+  top: auto;
+  bottom: -0.3rem;
+  right: 1.5rem;
+}

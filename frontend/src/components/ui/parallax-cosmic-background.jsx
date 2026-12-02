@@ -91,7 +91,7 @@ const CosmicParallaxBg = ({
       {/* Main Title - Responsive header */}
       <div className="w-full absolute sm:relative top-[22%] sm:top-auto left-0 right-0 z-30 pointer-events-auto flex justify-center px-3 sm:px-0">
         <h2 id="title" className="select-none mb-0 sm:mb-5 leading-none text-center">
-          {head.toUpperCase()}
+          {head}
         </h2>
       </div>
 

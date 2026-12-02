@@ -33,7 +33,7 @@ export function Services() {
         <p className="font-heading text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-[#885FFF] mb-2 sm:mb-3">
           Our Capabilities & Deliverables
         </p>
-        <h2 className="font-heading text-2xl min-[375px]:text-3xl sm:text-5xl font-extrabold leading-[1.15] tracking-tight mb-2 sm:mb-4">
+        <h2 className="font-heading type-section-title font-extrabold leading-[1.15] tracking-tight mb-2 sm:mb-4">
           Services Built to{" "}
           <span className="bg-gradient-to-r from-[#4100F5] via-[#885FFF] to-[#C4B5FD] bg-clip-text text-transparent">
             Make an Impact.

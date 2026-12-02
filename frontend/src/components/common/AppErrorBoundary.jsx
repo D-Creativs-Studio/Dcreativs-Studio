@@ -31,7 +31,7 @@ export class AppErrorBoundary extends Component {
             id="app-error-heading"
             ref={this.headingRef}
             tabIndex={-1}
-            className="font-heading text-3xl font-extrabold tracking-tight outline-none sm:text-4xl"
+            className="font-heading  font-extrabold tracking-tight outline-none type-page-title"
           >
             Something went wrong.
           </h1>

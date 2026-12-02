@@ -370,14 +370,10 @@ body {
   font-size: clamp(2.8rem, 13.5vw, 6.5rem);
   font-weight: 900;
   letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  background: linear-gradient(135deg, #ffffff 15%, #c4b5fd 55%, #885fff 80%, #4100f5 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+  /* Brand guideline: the wordmark is always one solid palette colour, no effects */
+  color: #ffffff;
   text-align: center;
   line-height: 0.9;
-  filter: drop-shadow(0 0 40px rgba(65, 0, 245, 0.55));
   margin: 0;
   padding: 0 0.5rem;
   white-space: nowrap;
@@ -393,12 +389,8 @@ body {
     max-width: 100%;
     padding: 0;
     font-size: clamp(7.5rem, 16.8vw, 26rem);
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
     line-height: 0.85;
-    -webkit-text-fill-color: transparent;
-    -webkit-background-clip: text;
-    background-clip: text;
-    filter: drop-shadow(0 0 60px rgba(65, 0, 245, 0.55));
   }
 }
 
@@ -476,5 +468,74 @@ body {
   .animate-marquee-reverse {
     animation: none;
     will-change: auto;
+  }
+}
+
+/* ── Shared heading scale ──────────────────────────────────────
+   One size per heading level across every page, so titles never
+   jump in size between pages. Unlayered, so it wins over any older
+   Tailwind text-size utility left on an element. */
+.type-page-title {
+  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.type-section-title {
+  font-size: clamp(1.875rem, 1.35rem + 2.2vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.type-block-title {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* ── Experience polish (WCAG 2.2 AA · NN/g heuristics · HIG / Material) ──
+   Layered as base styles so any component-specific style still wins. */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Short, even lines of body copy; no lonely last words */
+  p, li, figcaption, blockquote {
+    text-wrap: pretty;
+  }
+
+  /* One consistent, clearly visible keyboard focus ring (WCAG 2.4.7 / 2.4.11) */
+  :where(a, button, summary, [role="button"], [tabindex]:not([tabindex="-1"]), input, select, textarea):focus-visible {
+    outline: 2px solid #885FFF;
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+
+  /* Taps respond instantly and without the grey flash on mobile */
+  :where(a, button, summary, label, [role="button"]) {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background: #4100F5;
+    color: #ffffff;
+  }
+}
+
+/* Respect "reduce motion": no smooth-scroll jumps, near-instant transitions */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

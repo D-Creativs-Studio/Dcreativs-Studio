@@ -14,7 +14,6 @@
   z-index: 2;
   width: var(--mascot-width);
   aspect-ratio: 1122 / 1402;
-  pointer-events: none;
   user-select: none;
 }
 
@@ -66,8 +65,9 @@
   }
 
   .about-process-mascot-image {
-    /* The supplied artwork faces inward from the opposite edge. */
-    transform: scaleX(-1);
+    /* The supplied artwork faces inward from the opposite edge.
+       (An individual property, so it combines with the hover motion.) */
+    scale: -1 1;
   }
 }
 

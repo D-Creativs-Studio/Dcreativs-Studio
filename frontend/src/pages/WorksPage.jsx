@@ -434,7 +434,7 @@ function WorksList() {
     <div className="bg-[#F8F8F6] text-[#0A0A0A]">
       <section className="px-5 sm:px-8 pt-28 sm:pt-36 pb-20 sm:pb-28">
         <header className="max-w-[633px] mx-auto">
-          <h1 className="font-heading font-black tracking-tighter leading-none text-[56px] sm:text-[96px]">
+          <h1 className="font-heading font-black type-page-title">
             Works
           </h1>
           <p className="mt-4 max-w-[320px] sm:max-w-[420px] text-sm sm:text-base font-body leading-relaxed text-[#0A0A0A]/70">

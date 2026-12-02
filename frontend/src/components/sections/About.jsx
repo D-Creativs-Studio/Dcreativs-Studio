@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ClipboardList, Eye, PackageCheck } from "lucide-react";
 import { workingTogether } from "@/data/workingTogether";
+import { MascotArt } from "@/components/ui/peeking-mascots";
 import "./about-section.css";
 
 // One icon per step (same order as workingTogether)
@@ -82,7 +83,7 @@ export function About() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
               custom={1}
-              className="font-heading text-3xl min-[375px]:text-4xl sm:text-5xl font-extrabold text-[#030412] leading-[1.15] tracking-tight mb-6 sm:mb-8"
+              className="font-heading type-section-title font-extrabold text-[#030412] mb-6 sm:mb-8"
             >
               We build things{" "}
               <span className="bg-gradient-to-r from-[#4100F5] to-[#885FFF] bg-clip-text text-transparent">
@@ -99,7 +100,7 @@ export function About() {
               custom={2}
               className="font-body text-base sm:text-lg text-slate-600 leading-relaxed"
             >
-              D&apos;Creativs is a creative tech agency built by a team of
+              D’Creativs is a creative tech agency built by a team of
               designers, developers, and storytellers who got tired of watching
               good ideas get lost in bad execution. We started as eight people
               from the same cohort, each pulling a different skill to the table,
@@ -201,20 +202,12 @@ export function About() {
                 ))}
               </div>
             </motion.div>
-            <div
-              aria-hidden="true"
-              className="about-process-mascots"
-            >
-                <img
-                  src="/friendly-mascots.webp"
-                  alt=""
-                  width="1122"
-                  height="1402"
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  className="about-process-mascot-image"
-                />
+            <div aria-hidden="true" className="about-process-mascots">
+              <MascotArt
+                bubble="Hey! We'd love to hear your idea."
+                bubbleSide="top"
+                imgClassName="about-process-mascot-image"
+              />
             </div>
           </div>
         </div>

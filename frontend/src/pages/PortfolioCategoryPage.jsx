@@ -27,7 +27,7 @@ export function PortfolioCategoryPage() {
     return (
       <div className="min-h-screen bg-[#F8F8F6] text-[#030412] flex flex-col items-center justify-center p-6 text-center">
         <SEO title="Portfolio Category Not Found" description="The requested portfolio category could not be found." noindex />
-        <h1 className="text-4xl font-heading font-extrabold mb-4 text-[#4100F5]">Portfolio Category Not Found</h1>
+        <h1 className="type-page-title font-heading font-extrabold mb-4 text-[#4100F5]">Portfolio Category Not Found</h1>
         <p className="text-slate-600 mb-8 max-w-md font-light">
           The requested portfolio category does not exist or has been relocated.
         </p>
@@ -87,7 +87,7 @@ export function PortfolioCategoryPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-3xl min-[375px]:text-4xl sm:text-6xl lg:text-7xl font-heading font-extrabold tracking-tight leading-[1.1] text-[#030412]"
+              className="type-page-title font-heading font-extrabold tracking-tight leading-[1.1] text-[#030412]"
             >
               {category.name.split("&")[0]}
               {category.name.includes("&") && (
@@ -189,13 +189,13 @@ export function PortfolioCategoryPage() {
                 <Layers className="w-4 h-4" />
                 {category.slug === "3d-visual-fx" ? "Interactive 3D Production Portfolio" : "Selected Production Work"}
               </div>
-              <h2 className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight text-[#030412]">
+              <h2 className="type-section-title font-heading font-extrabold tracking-tight text-[#030412]">
                 {category.slug === "3d-visual-fx" ? "Interactive 3D Showroom" : "Featured Case Studies"}
               </h2>
             </div>
             {category.slug !== "3d-visual-fx" && (
               <p className="text-slate-600 text-sm sm:text-base max-w-md font-normal">
-                {category.slug === "brand-identity" ? "Explore each identity through its logos, colour palette, typography, and full presentation board." : "Click any project to inspect the architecture, metrics, and deliverable breakdown."}
+                {category.slug === "brand-identity" ? "Explore each identity through its logo, colour palette, typography and applications, slide by slide." : "Click any project to inspect the architecture, metrics, and deliverable breakdown."}
               </p>
             )}
           </div>
@@ -406,7 +406,7 @@ export function PortfolioCategoryPage() {
             to={`/works/${prevCategory.slug}`}
             className="flex items-center gap-3 text-slate-600 hover:text-[#4100F5] transition-colors group"
           >
-            <div className="w-10 h-10 rounded-full border border-black/15 flex items-center justify-center group-hover:border-[#4100F5] transition-colors text-[#030412] group-hover:text-[#4100F5]">
+            <div className="w-11 h-11 rounded-full border border-black/15 flex items-center justify-center group-hover:border-[#4100F5] transition-colors text-[#030412] group-hover:text-[#4100F5]">
               <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             </div>
             <div className="text-left">
@@ -431,7 +431,7 @@ export function PortfolioCategoryPage() {
               <span className="text-[11px] font-heading font-semibold tracking-widest text-[#4100F5] block">NEXT DISCIPLINE</span>
               <span className="font-heading text-sm font-bold text-[#030412] group-hover:text-[#4100F5] transition-colors">{nextCategory.name}</span>
             </div>
-            <div className="w-10 h-10 rounded-full border border-black/15 flex items-center justify-center group-hover:border-[#4100F5] transition-colors text-[#030412] group-hover:text-[#4100F5]">
+            <div className="w-11 h-11 rounded-full border border-black/15 flex items-center justify-center group-hover:border-[#4100F5] transition-colors text-[#030412] group-hover:text-[#4100F5]">
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </div>
           </Link>

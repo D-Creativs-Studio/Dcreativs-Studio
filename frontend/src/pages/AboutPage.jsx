@@ -17,6 +17,7 @@ import { SEO } from "@/components/common/SEO";
 import { teamMembers } from "@/data/teamData";
 import { servicesData } from "@/data/servicesData";
 import { webDevelopmentCategory } from "@/data/webDevelopmentData";
+import { PeekingMascots } from "@/components/ui/peeking-mascots";
 
 /* ─────────────────────────────────────────────────────────────────
    About page — structure modelled on anakle.com/studio, with
@@ -44,7 +45,7 @@ const primaryBtn =
 const secondaryBtn =
   "inline-flex w-fit items-center justify-center gap-2 rounded-full border border-[#4100F5]/20 bg-white px-6 py-3.5 font-heading text-sm font-semibold text-[#030412] shadow-sm transition-all duration-300 hover:border-[#4100F5]/40 hover:bg-[#F3F0FF] hover:text-[#4100F5]";
 // Section heading size used across the site
-const sectionTitle = "font-heading text-3xl sm:text-5xl font-extrabold tracking-tight";
+const sectionTitle = "font-heading type-section-title font-extrabold";
 
 const featuredProject = webDevelopmentCategory.caseStudies.find((p) => p.id === "web-1");
 
@@ -78,25 +79,16 @@ function RiseTitle({ lines, accentLine }) {
   const reduce = useReducedMotion();
   let index = 0;
   return (
-    <h1 className="font-heading font-black leading-tight tracking-tight text-3xl min-[375px]:text-4xl sm:text-5xl lg:text-6xl">
+    <h1 className="font-heading font-black type-page-title">
       {lines.map((line, lineIndex) => {
         const chars = [...line];
         const accent = lineIndex === accentLine;
         return (
         <span key={line} className="block overflow-hidden pb-[0.08em]">
-          {chars.map((char, charIndex) => {
+          {chars.map((char) => {
             const delay = 0.15 + index++ * 0.045;
-            // Each letter carries its own slice of one continuous purple gradient
-            const accentStyle = accent
-              ? {
-                  backgroundImage: "linear-gradient(90deg,#4100F5,#885FFF)",
-                  backgroundSize: `${chars.length * 100}% 100%`,
-                  backgroundPosition: `${(charIndex / Math.max(chars.length - 1, 1)) * 100}% 0`,
-                  WebkitBackgroundClip: "text",
-                  backgroundClip: "text",
-                  color: "transparent",
-                }
-              : undefined;
+            // Brand guideline: the D’Creativs wordmark is one solid palette colour
+            const accentStyle = accent ? { color: "#4100F5" } : undefined;
             return (
               <motion.span
                 key={`${line}-${index}`}
@@ -504,6 +496,7 @@ export function AboutPage() {
       </section>
 
       {/* ── 10. Call to action — same navy as the footer so the two flow together ── */}
+      <PeekingMascots bubble="Your turn. What are we building?">
       <section aria-labelledby="about-cta-heading" className={`${gutter} relative overflow-clip bg-[#000422] pt-24 pb-20 sm:pt-32 sm:pb-28 text-white`}>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-0 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[#4100F5]/30 blur-[150px]" />
@@ -514,7 +507,7 @@ export function AboutPage() {
             <p className="font-heading text-xs font-semibold uppercase tracking-[0.22em] text-[#C4B5FD]">Let’s build together</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 id="about-cta-heading" className="mt-5 max-w-[20ch] font-heading text-3xl sm:text-5xl font-extrabold leading-[1.15] tracking-tight">
+            <h2 id="about-cta-heading" className="mt-5 max-w-[20ch] font-heading type-section-title font-extrabold">
               Have an idea worth building?{" "}
               <span className="bg-gradient-to-r from-[#C4B5FD] to-[#885FFF] bg-clip-text text-transparent">Let’s make it impossible to ignore.</span>
             </h2>
@@ -542,6 +535,7 @@ export function AboutPage() {
           </Reveal>
         </div>
       </section>
+      </PeekingMascots>
     </div>
   );
 }

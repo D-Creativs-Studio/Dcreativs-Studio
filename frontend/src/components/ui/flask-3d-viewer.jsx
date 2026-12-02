@@ -2,7 +2,7 @@ import { Suspense, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useGLTF, Center, OrbitControls, Float } from "@react-three/drei";
 import * as THREE from "three";
-import { Rotate3d, Sparkles, RefreshCw } from "lucide-react";
+import { Rotate3d, RefreshCw } from "lucide-react";
 
 function FlaskModel({ scale = 1.35 }) {
   const { scene } = useGLTF("/models/flask.glb");

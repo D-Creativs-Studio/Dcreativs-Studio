@@ -53,7 +53,7 @@ export function FAQ() {
           <p className="mb-4 font-heading text-xs font-semibold uppercase tracking-[0.25em] text-[#A78BFA]">
             A few things to know
           </p>
-          <h2 id="faq-heading" className="max-w-md text-balance font-heading text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-5xl">
+          <h2 id="faq-heading" className="max-w-md text-balance font-heading type-section-title font-extrabold">
             Questions? <span className="text-[#C4B5FD]">We’ve got answers.</span>
           </h2>
           <p className="mt-5 max-w-sm font-body text-sm leading-relaxed text-slate-400 sm:text-base">

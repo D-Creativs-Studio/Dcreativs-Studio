@@ -53,7 +53,7 @@ Runs the React app locally, typically at `http://localhost:3000`.
 ### Backend Setup
 
 ```bash
-cd backend
+cd Backend
 python -m venv venv
 venv\Scripts\activate        # Windows
 source venv/bin/activate     # macOS/Linux
@@ -69,16 +69,22 @@ Runs the Django API locally, typically at `http://localhost:8000`.
 
 ## Environment Variables
 
-Create a `.env` file inside `/backend` (never commit this file). At minimum:
+**Website (`frontend/`)**: the contact form's serverless function reads its settings from
+environment variables. Copy `frontend/.env.example` to `frontend/.env.local` for local testing,
+and set the same names in Vercel for production. Never prefix a secret with `VITE_`.
+
+**Django (`Backend/`)**: settings come from the environment (see `Backend/.env.example`).
+Production is the default, so `DJANGO_SECRET_KEY` is required and `DEBUG` is off unless you
+set `DJANGO_DEBUG=true` on your own machine:
 
 ```
-SECRET_KEY=your-django-secret-key
-DEBUG=True
-ALLOWED_HOSTS=localhost,127.0.0.1
-DATABASE_URL=sqlite:///db.sqlite3
+DJANGO_DEBUG=true            # local development only
+DJANGO_SECRET_KEY=...        # required in production
+DJANGO_ALLOWED_HOSTS=...
+DJANGO_ADMIN_PATH=...        # private admin URL; empty = admin disabled
 ```
 
-Update `DATABASE_URL` when moving to PostgreSQL for production.
+Full launch and security notes: [`docs/LAUNCH.md`](docs/LAUNCH.md).
 
 ---
 

@@ -12,6 +12,7 @@ import {
   SceneLoader,
   CreateLineSystem,
   StandardMaterial,
+  CubeTexture,
 } from "@babylonjs/core";
 import "@babylonjs/loaders/glTF/2.0";
 import {
@@ -154,6 +155,8 @@ export function Babylon3DViewer({
   modelUrl,
   modelName = "3D Asset",
   framingExcludeMeshNames,
+  // Optional prefiltered .env studio reflections (for metal / glass materials)
+  environmentUrl = null,
   category = "CGI Production",
   polyCount = "Optimized Tris",
   description = "",
@@ -232,6 +235,7 @@ export function Babylon3DViewer({
     dirLight2.intensity = 2.2;
     dirLight2.diffuse = new Color3(0.53, 0.37, 1);
     lightsRef.current = { hemiLight, dirLight1, dirLight2 };
+
 
     // Viewport state
     const state = {
@@ -505,6 +509,13 @@ export function Babylon3DViewer({
     })
       .then((result) => {
         if (disposed) return;
+        // Studio reflections: metals and glass need something to reflect, or they render dark.
+        // Loaded only once the model is in and this viewer is still open, so a viewer that is
+        // torn down early (e.g. React's dev double-mount) never starts decoding it.
+        if (environmentUrl) {
+          scene.environmentTexture = CubeTexture.CreateFromPrefilteredData(environmentUrl, scene);
+          scene.environmentIntensity = 0.5; // the viewer's lights already add plenty of fill
+        }
         state.meshes = result.meshes || [];
         state.bounds = computeBounds(state.meshes.filter((mesh) => !framingExcludeMeshNames?.includes(mesh.name))) || computeBounds(state.meshes);
         materialsRef.current.originals = new Map(
@@ -539,7 +550,7 @@ export function Babylon3DViewer({
       engine.dispose();
       sceneRef.current = null;
     };
-  }, [modelUrl, reloadKey, framingExcludeMeshNames]);
+  }, [modelUrl, reloadKey, framingExcludeMeshNames, environmentUrl]);
 
   // ── Keyboard: Blender numpad map ────────────────────────────────
   useEffect(() => {

@@ -55,7 +55,7 @@ export function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="font-heading text-3xl min-[375px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] text-balance max-w-5xl mb-6"
+            className="font-heading type-section-title font-extrabold tracking-tight leading-[1.08] text-balance max-w-5xl mb-6"
           >
             Ready to build something{" "}
             <span className="bg-gradient-to-r from-white via-[#C4B5FD] to-[#885FFF] bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(136,95,255,0.4)]">

@@ -4,19 +4,39 @@
  */
 export const models3dCatalog = [
   {
+    id: "potato-n-cola",
+    name: "Pringles & Coca-Cola",
+    subtitle: "Product Visualisation & Materials",
+    category: "Product Modeling",
+    image: "/models/thumbs/potato-n-cola.webp",
+    file: "/models/potato-n-cola.glb",
+    // Metal can tops, the brushed base and the water droplets need studio reflections
+    environment: "/models/env/studio.env",
+    description: "A product scene with a Pringles can and a chilled Coca-Cola can on a brushed-metal stand, complete with label artwork, metal finishes, a frosted lid and condensation droplets.",
+    tags: ["Product Modeling", "PBR Materials", "Label Mapping"],
+    polyCount: "113,140 Tris",
+    textureFormat: "glTF PBR Materials & Image Textures",
+    specs: [
+      { label: "Scene Triangles", value: "113,140" },
+      { label: "Embedded Images", value: "2" },
+      { label: "Animation Clips", value: "0" },
+      { label: "Format", value: "GLB / glTF 2.0" }
+    ]
+  },
+  {
     id: "kitchen",
     name: "Kitchen Interior",
     subtitle: "Cabinetry, Appliances & Interior Layout",
     category: "Spatial Environment",
     image: "/models/thumbs/kitchen.webp",
     file: "/models/Kitchen 3D.glb",
-    description: "A kitchen scene with cabinets, a sink, cooker, refrigerator, and countertop details arranged within a two-wall interior layout.",
+    description: "A kitchen scene with wood-grain cabinets, a sink, cooker, refrigerator and countertop details on a tiled floor, arranged within a two-wall interior layout.",
     tags: ["Interior Modeling", "Kitchen Design", "Appliance Modeling"],
     polyCount: "23,740 Tris",
-    textureFormat: "glTF PBR Materials",
+    textureFormat: "glTF PBR Materials & Image Textures",
     specs: [
       { label: "Scene Triangles", value: "23,740" },
-      { label: "Embedded Images", value: "0" },
+      { label: "Embedded Images", value: "2" },
       { label: "Animation Clips", value: "0" },
       { label: "Format", value: "GLB / glTF 2.0" }
     ]
@@ -82,7 +102,7 @@ export const models3dCatalog = [
     position: [0, -0.4, 0],
     cameraPosition: [4.2, 3.2, 4.2],
     fov: 42,
-    description: "A furnished room scene with a desk setup, storage, appliances and interior props arranged within an open-top layout.",
+    description: "A furnished room with a wooden floor, a desk setup, framed posters, a figure print, perfume boxes, snack and drink cans, storage and appliances, arranged within an open-top layout.",
     tags: ["Interior Modeling", "Furniture", "Spatial Composition"],
     polyCount: "296,644 Tris",
     textureFormat: "glTF PBR Materials & Image Textures",
@@ -93,7 +113,7 @@ export const models3dCatalog = [
       },
       {
         label: "Embedded Images",
-        value: "5"
+        value: "14"
       },
       {
         label: "Format",

@@ -85,7 +85,7 @@ export function Testimonials() {
           {/* Header */}
           <div className="max-w-2xl">
             <p className="mb-3 font-heading text-xs font-semibold uppercase tracking-[0.22em] text-[#C4B5FD]">Client reflections</p>
-            <h2 id="testimonials-heading" className="font-heading text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-5xl">
+            <h2 id="testimonials-heading" className="font-heading type-section-title font-extrabold">
               The experience, <span className="bg-gradient-to-r from-[#C4B5FD] to-[#885FFF] bg-clip-text text-transparent">in their words.</span>
             </h2>
             <p className="mt-4 max-w-lg font-body text-base leading-relaxed text-[#C4B5FD]/80">

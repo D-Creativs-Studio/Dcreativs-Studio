@@ -1,4 +1,3 @@
-import React from "react";
 
 /**
  * Authentic, accurate black-and-white application logos

@@ -11,29 +11,65 @@
  * - NO generic pill badges with status dots
  */
 
-// Simple in-memory IP rate limiter (resets on cold start)
+// In-memory rate limiter, per client IP (per server instance; resets on cold start).
+// For a hard, global limit also add a Vercel Firewall rate-limit rule for /api/contact.
 const ipRateLimitMap = new Map();
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const MAX_REQUESTS_PER_WINDOW = 5;
+const MAX_TRACKED_CLIENTS = 5000;
 
 function isRateLimited(ip) {
-  if (!ip) return false;
   const now = Date.now();
-  const record = ipRateLimitMap.get(ip) || { count: 0, firstRequest: now };
-
-  if (now - record.firstRequest > RATE_LIMIT_WINDOW_MS) {
+  // Drop expired entries so the map can't grow without bound
+  if (ipRateLimitMap.size > MAX_TRACKED_CLIENTS) {
+    for (const [key, record] of ipRateLimitMap) {
+      if (now - record.firstRequest > RATE_LIMIT_WINDOW_MS) ipRateLimitMap.delete(key);
+    }
+    if (ipRateLimitMap.size > MAX_TRACKED_CLIENTS) ipRateLimitMap.clear();
+  }
+  const record = ipRateLimitMap.get(ip);
+  if (!record || now - record.firstRequest > RATE_LIMIT_WINDOW_MS) {
     ipRateLimitMap.set(ip, { count: 1, firstRequest: now });
     return false;
   }
-
-  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
-    return true;
-  }
-
+  if (record.count >= MAX_REQUESTS_PER_WINDOW) return true;
   record.count += 1;
-  ipRateLimitMap.set(ip, record);
   return false;
 }
+
+// The real client IP. On Vercel, x-real-ip / x-forwarded-for are set by the platform.
+function getClientIp(req) {
+  const real = req.headers['x-real-ip'];
+  if (typeof real === 'string' && real) return real.trim();
+  const forwarded = req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded) return forwarded.split(',')[0].trim();
+  return req.socket?.remoteAddress || 'local';
+}
+
+// Only accept submissions from this site (same host) or an explicitly allowed origin.
+// Requests without an Origin header (server-to-server, curl) are still rate limited and validated.
+function isAllowedOrigin(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  let originHost;
+  try { originHost = new URL(origin).host; } catch { return false; }
+  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  if (host && originHost === host) return true;
+  const allowed = String(process.env.ALLOWED_ORIGINS || 'https://dcreativs.com,https://www.dcreativs.com')
+    .split(',').map((o) => o.trim()).filter(Boolean);
+  return allowed.includes(origin);
+}
+
+// Plain text only: strings are trimmed, control characters removed (except new lines and tabs
+// in long text), and length capped. Anything that is not a string becomes ''.
+function cleanText(value, maxLength, { multiline = false } = {}) {
+  if (typeof value !== 'string') return '';
+  // eslint-disable-next-line no-control-regex -- removing control characters is the point
+  const pattern = multiline ? /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g : /[\u0000-\u001F\u007F]/g;
+  return value.replace(pattern, ' ').trim().slice(0, maxLength);
+}
+
+const EMAIL_PATTERN = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 
 // Basic HTML escaping to prevent injection in generated email templates
 function escapeHtml(str) {
@@ -50,13 +86,12 @@ function escapeHtml(str) {
  * Builds the designed confirmation email HTML for the client
  * Adheres strictly to: NO emojis, NO pill badges with status dots.
  */
-function buildClientConfirmationHtml({ name, company, services, budget, timeline, message }) {
+function buildClientConfirmationHtml({ name, company, services, budget, timeline }) {
   const safeName = escapeHtml(name);
   const safeCompany = escapeHtml(company || 'Independent');
   const safeServices = escapeHtml(Array.isArray(services) ? services.join(', ') : services);
   const safeBudget = escapeHtml(budget);
   const safeTimeline = escapeHtml(timeline);
-  const safeMessage = escapeHtml(message);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -97,7 +132,7 @@ function buildClientConfirmationHtml({ name, company, services, budget, timeline
                 Hello <strong style="color: #FFFFFF;">${safeName}</strong>,
               </p>
               <p style="margin: 0 0 28px 0; font-size: 15px; line-height: 1.6; color: #94A3B8;">
-                Thank you for reaching out to D'Creativs Studio. We have safely received your project inquiry. Our strategy and engineering team is reviewing your requirements and will reply within 24 hours.
+                Thank you for reaching out to D'Creativs Studio. We have received your enquiry and will follow up to discuss your goals, the scope, and next steps. Sending an enquiry does not commit you to a project.
               </p>
 
               <!-- Brief Snapshot Card -->
@@ -277,153 +312,215 @@ async function sendViaResend({ apiKey, from, to, subject, html, reply_to }) {
 }
 
 /**
+ * Google Sheets lead capture.
+ * Forwards each enquiry to the team's Apps Script web app (docs/google-sheets-leads/Code.gs),
+ * which appends a row to the "Leads" sheet. Sent server-to-server as form fields, because the
+ * script reads e.parameter; this also avoids Google's redirect/CORS handling in the browser.
+ * Returns true only when the script confirms the row was saved ({ ok: true }).
+ */
+async function saveLeadToSheet(url, lead) {
+  const form = new URLSearchParams({
+    reference: lead.reference,
+    type: 'Inquiry',
+    name: lead.name,
+    email: lead.email,
+    // The sheet requires a phone and consent; the website form keeps phone optional
+    phone: lead.phone || 'Not provided',
+    business: lead.company,
+    service: lead.services.join(', '),
+    scope: lead.message,
+    budget: lead.budget,
+    timeline: lead.timeline,
+    consent: 'Submitted the website enquiry form to be contacted about this project',
+  });
+  // Optional shared secret, matched by SHARED_SECRET in the Apps Script
+  if (process.env.LEADS_SHEET_TOKEN) form.set('token', process.env.LEADS_SHEET_TOKEN);
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: form.toString(),
+    redirect: 'follow', // Apps Script answers via a redirect to script.googleusercontent.com
+    signal: AbortSignal.timeout(10000),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.ok !== true) {
+    throw new Error(`Leads sheet did not accept the enquiry (HTTP ${response.status})`);
+  }
+  return true;
+}
+
+// Short, unique reference for each enquiry (also lets the sheet ignore duplicate submissions)
+function makeReference() {
+  const stamp = Date.now().toString(36).toUpperCase();
+  const random = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return `DC-${stamp}-${random}`;
+}
+
+/**
  * Main Request Handler
  */
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+
   // Allow only POST
   if (req.method !== 'POST') {
-    res.setHeader('Allow', ['POST']);
+    res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
+  if (!isAllowedOrigin(req)) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+
+  // JSON only (also stops plain cross-site HTML form posts)
+  const contentType = String(req.headers['content-type'] || '');
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return res.status(415).json({ error: 'Unsupported content type.' });
+  }
+
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    const {
-      name,
-      company,
-      selectedServices,
-      budget,
-      timeline,
-      message,
-      email,
-      phone,
-      website_trap, // Honeypot
-    } = body;
+    let body = req.body;
+    if (typeof body === 'string') {
+      if (body.length > 20000) return res.status(413).json({ error: 'Your message is too long.' });
+      try { body = JSON.parse(body); } catch { return res.status(400).json({ error: 'Invalid request.' }); }
+    }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return res.status(400).json({ error: 'Invalid request.' });
+    }
 
     // Honeypot spam trap check: silently acknowledge if a bot filled the hidden input
-    if (website_trap) {
+    if (body.website_trap) {
       return res.status(200).json({ success: true, message: 'Transmitted successfully' });
     }
 
     // IP Rate Limiting
-    const clientIp = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'local';
+    const clientIp = getClientIp(req);
     if (isRateLimited(clientIp)) {
+      res.setHeader('Retry-After', String(RATE_LIMIT_WINDOW_MS / 1000));
       return res.status(429).json({
         error: 'Too many submissions from this connection. Please wait 10 minutes before submitting again.',
       });
     }
 
-    // Validation
-    if (!name || !name.trim()) {
+    // Validation and sanitising: every field is reduced to capped plain text
+    const name = cleanText(body.name, 120);
+    const email = cleanText(body.email, 254);
+    const message = cleanText(body.message, 5000, { multiline: true });
+    if (!name) {
       return res.status(400).json({ error: 'Please enter your name.' });
     }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || !emailRegex.test(email.trim())) {
-      return res.status(400).json({ error: 'Please provide a valid work email address.' });
+    if (!EMAIL_PATTERN.test(email)) {
+      return res.status(400).json({ error: 'Please provide a valid email address.' });
     }
-
-    if (!message || !message.trim()) {
+    if (!message) {
       return res.status(400).json({ error: 'Please provide a brief description of your project.' });
     }
 
-    const services = Array.isArray(selectedServices) && selectedServices.length > 0
-      ? selectedServices
-      : ['General Inquiry'];
+    // Older forms send `services` instead of `selectedServices`
+    const requestedServices = Array.isArray(body.selectedServices) && body.selectedServices.length > 0
+      ? body.selectedServices
+      : body.services;
+    const services = (Array.isArray(requestedServices) ? requestedServices : [])
+      .map((item) => cleanText(item, 100))
+      .filter(Boolean)
+      .slice(0, 10);
 
     const inquiryData = {
-      name: name.trim(),
-      company: (company || '').trim(),
-      email: email.trim(),
-      phone: (phone || '').trim(),
-      services,
-      budget: budget || 'Not specified',
-      timeline: timeline || 'Flexible',
-      message: message.trim(),
+      name,
+      company: cleanText(body.company, 200),
+      email,
+      phone: cleanText(body.phone, 50),
+      services: services.length ? services : ['General Inquiry'],
+      budget: cleanText(body.budget, 200) || 'Not specified',
+      timeline: cleanText(body.timeline, 200) || 'Flexible',
+      message,
       ip: clientIp,
+      reference: makeReference(),
     };
 
-    const clientHtml = buildClientConfirmationHtml(inquiryData);
-    const studioHtml = buildStudioNotificationHtml(inquiryData);
+    // 1. Save the lead to Google Sheets (when LEADS_SHEET_URL is set). A failure here is
+    //    logged but never blocks the email notifications below.
+    const sheetUrl = process.env.LEADS_SHEET_URL;
+    let leadSaved = false;
+    if (sheetUrl) {
+      try {
+        leadSaved = await saveLeadToSheet(sheetUrl, inquiryData);
+      } catch (err) {
+        console.error('Failed to save lead to Google Sheets:', err.message);
+      }
+    }
 
     const resendApiKey = process.env.RESEND_API_KEY;
     const studioEmail = process.env.STUDIO_INBOX_EMAIL || 'dcreativs.studio@gmail.com';
     const fromEmail = process.env.FROM_EMAIL || "D'Creativs Studio <onboarding@resend.dev>";
+    const deployed = Boolean(process.env.VERCEL_ENV) || process.env.NODE_ENV === 'production';
 
     if (resendApiKey) {
       let studioSuccess = false;
       let clientSuccess = false;
-      let studioError = null;
-      let clientError = null;
 
-      // 1. Send Internal Studio Notification to dcreativs.studio@gmail.com
+      // 2. Internal studio notification (reply-to set to the client)
       try {
         await sendViaResend({
           apiKey: resendApiKey,
           from: fromEmail,
           to: studioEmail,
           subject: `New Project Inquiry: ${inquiryData.name} (${inquiryData.company || 'Independent'})`,
-          html: studioHtml,
+          html: buildStudioNotificationHtml(inquiryData),
           reply_to: inquiryData.email,
         });
         studioSuccess = true;
       } catch (err) {
-        console.error('Failed to send studio notification email:', err);
-        studioError = err.message;
+        console.error('Failed to send studio notification email:', err.message);
       }
 
-      // 2. Send Client Confirmation Email
+      // 3. Client confirmation email
       try {
         await sendViaResend({
           apiKey: resendApiKey,
           from: fromEmail,
           to: inquiryData.email,
           subject: "Brief Transmitted — D'Creativs Studio",
-          html: clientHtml,
+          html: buildClientConfirmationHtml(inquiryData),
           reply_to: studioEmail,
         });
         clientSuccess = true;
       } catch (err) {
-        console.warn('Failed to send client confirmation email:', err);
-        clientError = err.message;
+        console.warn('Failed to send client confirmation email:', err.message);
       }
 
-      // If at least one succeeded (or studio notification succeeded)
-      if (studioSuccess) {
+      // Success when the team has been told about the lead, by email or in the sheet
+      if (studioSuccess || leadSaved) {
         return res.status(200).json({
           success: true,
           message: 'Project brief securely transmitted.',
           clientConfirmation: clientSuccess ? 'sent' : 'skipped',
-          clientNotice: clientError ? `Client auto-reply notice: ${clientError}` : null,
         });
       }
-
-      // If studio notification failed, return informative error
-      return res.status(500).json({
-        error: `Email delivery failed: ${studioError || clientError || 'Unknown error'}. Please verify your RESEND_API_KEY and verified domain at resend.com.`,
-      });
-    } else {
-      // Dev / Simulated Mode when RESEND_API_KEY is not yet added in .env
-      console.log('--- [CONTACT FORM INQUIRY RECEIVED (SIMULATED DEV MODE)] ---');
-      console.log('Client:', inquiryData.name, `<${inquiryData.email}>`);
-      console.log('Company:', inquiryData.company);
-      console.log('Disciplines:', inquiryData.services.join(', '));
-      console.log('Budget:', inquiryData.budget);
-      console.log('Timeline:', inquiryData.timeline);
-      console.log('Brief:', inquiryData.message);
-      console.log('-> To send live emails, set RESEND_API_KEY in your environment.');
-      console.log('-----------------------------------------------------------');
-
-      return res.status(200).json({
-        success: true,
-        mode: 'dev_simulated',
-        message: 'Brief transmitted successfully (dev simulation: emails logged to console).',
-      });
+      return res.status(502).json({ error: 'We couldn’t send your enquiry just now. Please try again or email dcreativs.studio@gmail.com.' });
     }
+
+    if (leadSaved) {
+      // Sheet only (no email service configured yet)
+      return res.status(200).json({ success: true, message: 'Project brief received.' });
+    }
+
+    if (sheetUrl || deployed) {
+      // On a live deployment an enquiry must never be "accepted" without being stored or sent
+      if (!sheetUrl) console.error('Contact API: neither RESEND_API_KEY nor LEADS_SHEET_URL is configured.');
+      return res.status(503).json({ error: 'We couldn’t send your enquiry just now. Please try again or email dcreativs.studio@gmail.com.' });
+    }
+
+    // Local development only: nothing is configured, so log instead of sending
+    console.log('[contact] Local dev enquiry (not sent):', inquiryData.reference, inquiryData.services.join(', '));
+    return res.status(200).json({
+      success: true,
+      mode: 'dev_simulated',
+      message: 'Brief transmitted successfully (dev simulation: nothing was sent).',
+    });
   } catch (error) {
     console.error('Contact form submission error:', error);
-    return res.status(500).json({
-      error: error.message || 'An error occurred while transmitting your brief. Please try again.',
-    });
+    return res.status(500).json({ error: 'An error occurred while sending your enquiry. Please try again or email dcreativs.studio@gmail.com.' });
   }
 }

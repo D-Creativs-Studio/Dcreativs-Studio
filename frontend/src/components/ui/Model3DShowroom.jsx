@@ -11,14 +11,11 @@ import {
   Zap, 
   Flame, 
   Grid3X3, 
-  Layers, 
   Play, 
   Pause, 
   ChevronRight, 
   ChevronLeft,
   Info,
-  Sliders,
-  CheckCircle2,
   Box,
   Compass
 } from "lucide-react";

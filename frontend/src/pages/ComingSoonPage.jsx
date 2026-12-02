@@ -14,7 +14,6 @@ import {
   ExternalLink,
   Play,
   Pause,
-  Info,
 } from "lucide-react";
 import { SEO } from "@/components/common/SEO";
 
@@ -86,32 +85,6 @@ const ShootingStar = ({ delay, top, left, duration = 2.8, size = 160, angle = 38
         width: `${size}px`,
         boxShadow: "0 0 10px 1px rgba(255, 255, 255, 0.9), 0 0 20px 2px rgba(136, 95, 255, 0.5)",
       }}
-    />
-  </div>
-);
-
-// Minimalist dynamic audio equalizer wave bars
-const Equalizer = ({ isPlaying }) => (
-  <div className="flex items-end gap-[2.5px] h-3.5 px-0.5" aria-hidden="true">
-    <motion.span
-      animate={isPlaying ? { height: ["3px", "13px", "5px", "11px", "3px"] } : { height: "3px" }}
-      transition={isPlaying ? { duration: 1.1, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
-      className="w-[2px] bg-[#885FFF] rounded-full"
-    />
-    <motion.span
-      animate={isPlaying ? { height: ["5px", "14px", "16px", "7px", "5px"] } : { height: "3px" }}
-      transition={isPlaying ? { duration: 0.85, repeat: Infinity, ease: "easeInOut", delay: 0.15 } : { duration: 0.2 }}
-      className="w-[2px] bg-white rounded-full"
-    />
-    <motion.span
-      animate={isPlaying ? { height: ["4px", "15px", "7px", "13px", "4px"] } : { height: "3px" }}
-      transition={isPlaying ? { duration: 1.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 } : { duration: 0.2 }}
-      className="w-[2px] bg-[#885FFF] rounded-full"
-    />
-    <motion.span
-      animate={isPlaying ? { height: ["3px", "9px", "12px", "5px", "3px"] } : { height: "3px" }}
-      transition={isPlaying ? { duration: 0.95, repeat: Infinity, ease: "easeInOut", delay: 0.2 } : { duration: 0.2 }}
-      className="w-[2px] bg-white rounded-full"
     />
   </div>
 );
