@@ -38,14 +38,22 @@ const CATEGORY_ORDER = [
 
 /* ── Canvas metrics: 3 columns x 2 rows, repeated infinitely ── */
 function getCanvasMetrics() {
-  // Generous spacing so no two cards ever crowd each other (min ~320px clear gap)
-  const colPitch = 900; // widest card 580px + 320px gap
-  const rowPitch = 950;
-  const staggerY = 380; // middle column sits well below its neighbours
-  const canvasW = 3 * colPitch; // 2700px
-  const canvasH = 2 * rowPitch; // 1900px
-  return { colPitch, rowPitch, staggerY, canvasW, canvasH, startX: 80, startY: 60 };
+  // Pitches are centre-to-centre. Widest neighbours (580px + 470px) still keep ~155px clear,
+  // and the tallest column (323px + 600px cards) keeps ~140px between rows.
+  const colPitch = 680;
+  const rowPitch = 600;
+  const staggerY = 300; // middle column sits half a row lower: a brick pattern
+  const canvasW = 3 * colPitch; // 2040px
+  const canvasH = 2 * rowPitch; // 1200px
+  // Centre of the first card on screen at load (keeps the web card near the top left)
+  return { colPitch, rowPitch, staggerY, canvasW, canvasH, startX: 370, startY: 240 };
 }
+
+// The canvas is smaller than a large screen, so each card is drawn as a 3x3 block of copies,
+// one canvas apart. Together they tile seamlessly in every direction, and copies outside the
+// viewport are hidden. Copy 4 (the centre one) is the only copy screen readers and Tab see.
+const TILE_OFFSETS = [-1, 0, 1].flatMap((ty) => [-1, 0, 1].map((tx) => [tx, ty]));
+const PRIMARY_TILE = 4;
 
 // One card per category: every project in a category lives under its single card.
 const cardLayout = [
@@ -118,11 +126,11 @@ function WorksCanvas() {
     const halfW = m.canvasW * 0.5;
     const halfH = m.canvasH * 0.5;
 
-    cardRefs.current.forEach((el, i) => {
-      if (!el) return;
-      const layout = cardLayout[i];
+    cardLayout.forEach((layout, i) => {
+      const copies = cardRefs.current[i];
+      if (!copies) return;
 
-      // Calculate base responsive coordinates
+      // Card centre on the canvas
       const isStaggered = layout.col % 2 === 1;
       const baseX = m.startX + layout.col * m.colPitch;
       const baseY = m.startY + layout.row * m.rowPitch + (isStaggered ? m.staggerY : 0);
@@ -131,10 +139,18 @@ function WorksCanvas() {
       const dx = wrap(baseX - ox - cx + halfW, m.canvasW) - halfW;
       const dy = wrap(baseY - oy - cy + halfH, m.canvasH) - halfH;
 
-      const px = cx + dx;
-      const py = cy + dy;
-
-      el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+      TILE_OFFSETS.forEach(([tx, ty], t) => {
+        const el = copies[t];
+        if (!el) return;
+        // Card size comes from CSS (fixed width + aspect ratio), so offsetWidth is stable
+        const w = el.offsetWidth;
+        const h = el.offsetHeight;
+        const px = cx + dx + tx * m.canvasW - w / 2;
+        const py = cy + dy + ty * m.canvasH - h / 2;
+        const visible = px < vw && px + w > 0 && py < vh && py + h > 0;
+        el.style.visibility = visible ? "visible" : "hidden";
+        if (visible) el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+      });
     });
   }, []);
 
@@ -325,15 +341,22 @@ function WorksCanvas() {
           const projectNames =
             (category.caseStudies || []).map((cs) => cs.title).join(" · ") || category.category;
 
-          return (
+          return TILE_OFFSETS.map((_, t) => {
+            const isPrimary = t === PRIMARY_TILE;
+            return (
             <div
-              key={category.slug}
-              ref={(el) => (cardRefs.current[idx] = el)}
+              key={`${category.slug}-${t}`}
+              ref={(el) => {
+                cardRefs.current[idx] ||= [];
+                cardRefs.current[idx][t] = el;
+              }}
+              aria-hidden={isPrimary ? undefined : true}
               className="absolute top-0 left-0 will-change-transform"
-              style={{ transform: `translate3d(-9999px, -9999px, 0)` }}
+              style={{ transform: `translate3d(-9999px, -9999px, 0)`, visibility: "hidden" }}
             >
               <Link
                 to={categoryUrl}
+                tabIndex={isPrimary ? undefined : -1}
                 onClick={(e) => {
                   const dist = Math.hypot(
                     e.clientX - pointerDownPos.current.x,
@@ -378,7 +401,8 @@ function WorksCanvas() {
                 </div>
               </Link>
             </div>
-          );
+            );
+          });
         })}
       </div>
 
