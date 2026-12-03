@@ -18,7 +18,7 @@ export function HomePage() {
       />
       <BackgroundPaths 
         title={<HeroBlockTitle top="Built To Be" bottom="Noticed." />}
-        subtitle="We are a creative technology studio. We design brands, build websites and apps, and create 3D, motion and smart automations that help businesses stand out and grow."
+        subtitle="A creative tech studio for brands, websites, apps, 3D, motion and AI."
       />
       <About />
       <Services />
