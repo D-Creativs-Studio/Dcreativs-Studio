@@ -5,6 +5,16 @@ const serviceLabels = [
   '3D & visual FX', 'Social & marketing', 'AI & automation', 'Not sure yet',
 ];
 
+const NOT_SURE = 'Not sure yet';
+
+// Several services can be picked. "Not sure yet" can't go with a specific service,
+// so choosing it clears the others, and choosing a service clears it.
+function toggleService(selected, service) {
+  if (selected.includes(service)) return selected.filter(item => item !== service);
+  if (service === NOT_SURE) return [NOT_SURE];
+  return [...selected.filter(item => item !== NOT_SURE), service];
+}
+
 export function ContactEnquiryFields({ data, onChange, errors }) {
   const fieldProps = field => ({
     'aria-invalid': Boolean(errors[field]),
@@ -28,18 +38,17 @@ export function ContactEnquiryFields({ data, onChange, errors }) {
         </div>
       </div>
       <fieldset className="contact-service-field" {...fieldProps('selectedServices')}>
-        <legend>What do you need help with?</legend>
+        <legend>What do you need help with? <span className="contact-optional">Choose all that apply</span></legend>
         <div className="contact-service-grid">
           {contactServices.map((service, index) => (
             <label key={service} className="contact-service-choice">
               <input
                 {...fieldProps('selectedServices')}
-                type="radio"
+                type="checkbox"
                 name="selectedServices"
                 value={service}
-                required={index === 0}
-                checked={data.selectedServices[0] === service}
-                onChange={() => onChange('selectedServices', [service])}
+                checked={data.selectedServices.includes(service)}
+                onChange={() => onChange('selectedServices', toggleService(data.selectedServices, service))}
               />
               <span>{serviceLabels[index]}</span>
             </label>
