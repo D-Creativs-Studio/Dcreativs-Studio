@@ -13,7 +13,7 @@ const slidesFor = (slug, captions) =>
 
 export const brandingProjects = [
   {
-    id: "brand-1",
+    id: "rukus",
     title: "RUKUS — Discipline Made Me",
     client: "RUKUS",
     type: "Brand Identity Guidelines",
@@ -58,7 +58,7 @@ export const brandingProjects = [
     presentationUrl: "/projects/branding/rukus-brand-guidelines.pdf",
   },
   {
-    id: "brand-2",
+    id: "prince-food-foundation",
     title: "Prince Food Foundation",
     client: "Prince Food Foundation",
     type: "Brand Identity Guidelines",
@@ -103,7 +103,7 @@ export const brandingProjects = [
     presentationUrl: "/projects/branding/pff-brand-guidelines.pdf",
   },
   {
-    id: "brand-3",
+    id: "duk-global-resources",
     title: "DUK Global Resources",
     client: "DUK Global Resources",
     year: "2026",

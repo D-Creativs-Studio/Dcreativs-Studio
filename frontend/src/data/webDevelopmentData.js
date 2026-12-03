@@ -42,7 +42,7 @@ export const webDevelopmentCategory = {
   ],
   "caseStudies": [
     {
-      "id": "web-1",
+      "id": "rukus",
       "title": "RUKUS",
       "client": "RUKUS",
       "type": "Fashion E-Commerce",
@@ -91,7 +91,7 @@ export const webDevelopmentCategory = {
       ]
     },
     {
-      "id": "web-2",
+      "id": "the-haven-place",
       "title": "The Haven Place",
       "client": "The Haven Place",
       "type": "Hospitality Website",
@@ -141,7 +141,7 @@ export const webDevelopmentCategory = {
       ]
     },
     {
-      "id": "web-3",
+      "id": "ikarisshoes",
       "title": "IkarisShoes™ | The Art of Motion",
       "client": "IkarisShoes™",
       "type": "Footwear E-Commerce & Digital Atelier",
@@ -196,7 +196,7 @@ export const webDevelopmentCategory = {
       ]
     },
     {
-      "id": "web-4",
+      "id": "marvel-driving-school",
       "title": "Marvel Driving School",
       "client": "Marvel Driving School",
       "type": "Education & Training Website",

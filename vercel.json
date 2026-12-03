@@ -1,5 +1,92 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/works/web-development/web-1",
+      "destination": "/works/web-development/rukus",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/web-development/web-2",
+      "destination": "/works/web-development/the-haven-place",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/web-development/web-3",
+      "destination": "/works/web-development/ikarisshoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/web-development/web-4",
+      "destination": "/works/web-development/marvel-driving-school",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/brand-identity/brand-1",
+      "destination": "/works/brand-identity/rukus",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/brand-identity/brand-2",
+      "destination": "/works/brand-identity/prince-food-foundation",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/brand-identity/brand-3",
+      "destination": "/works/brand-identity/duk-global-resources",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/3d-1",
+      "destination": "/works/3d-visual-fx/pringles-coca-cola",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/3d-2",
+      "destination": "/works/3d-visual-fx/kitchen-interior",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/3d-3",
+      "destination": "/works/3d-visual-fx/school-presentation-hall",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/3d-4",
+      "destination": "/works/3d-visual-fx/m4-rifle",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/3d-5",
+      "destination": "/works/3d-visual-fx/dream-room-interior",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/3d-6",
+      "destination": "/works/3d-visual-fx/drinking-flask",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/3d-7",
+      "destination": "/works/3d-visual-fx/chess-set-board",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/3d-8",
+      "destination": "/works/3d-visual-fx/umbrella-character-scene",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/3d-9",
+      "destination": "/works/3d-visual-fx/basketball-character-scene",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/3d-10",
+      "destination": "/works/3d-visual-fx/dual-character-combat-study",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",

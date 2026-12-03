@@ -5,6 +5,8 @@
 export const models3dCatalog = [
   {
     id: "potato-n-cola",
+    // URL of the project page: changing it breaks links, so add a redirect in vercel.json too
+    slug: "pringles-coca-cola",
     name: "Pringles & Coca-Cola",
     subtitle: "Product Visualisation & Materials",
     category: "Product Modeling",
@@ -25,6 +27,7 @@ export const models3dCatalog = [
   },
   {
     id: "kitchen",
+    slug: "kitchen-interior",
     name: "Kitchen Interior",
     subtitle: "Cabinetry, Appliances & Interior Layout",
     category: "Spatial Environment",
@@ -43,6 +46,7 @@ export const models3dCatalog = [
   },
   {
     id: "school-presentation-hall",
+    slug: "school-presentation-hall",
     name: "School Presentation Hall",
     subtitle: "Architectural Space & Presentation Equipment",
     category: "Spatial Environment",
@@ -63,6 +67,7 @@ export const models3dCatalog = [
   },
   {
     id: "m4-rifle",
+    slug: "m4-rifle",
     name: "M4 Rifle",
     subtitle: "Hard-Surface Prop Study",
     category: "Prop Modeling",
@@ -93,6 +98,7 @@ export const models3dCatalog = [
   },
   {
     id: "dream-room",
+    slug: "dream-room-interior",
     name: "Dream Room Interior",
     subtitle: "Furnished Interior & Workspace",
     category: "Spatial Environment",
@@ -123,6 +129,7 @@ export const models3dCatalog = [
   },
   {
     id: "flask-vessel",
+    slug: "drinking-flask",
     name: "Drinking Flask",
     subtitle: "Bottle & Cap Product Study",
     category: "Product CGI",
@@ -153,6 +160,7 @@ export const models3dCatalog = [
   },
   {
     id: "chess-set",
+    slug: "chess-set-board",
     name: "Chess Set & Board",
     subtitle: "Black & White Pieces on a Checkered Board",
     category: "Sculpture & Props",
@@ -183,6 +191,7 @@ export const models3dCatalog = [
   },
   {
     id: "rain-umbrella",
+    slug: "umbrella-character-scene",
     name: "Umbrella Character Scene",
     subtitle: "Stylized Rain Scene & Character Study",
     category: "Character Scene",
@@ -213,6 +222,7 @@ export const models3dCatalog = [
   },
   {
     id: "street-basketball",
+    slug: "basketball-character-scene",
     name: "Basketball Character Scene",
     subtitle: "Sports Character & Hoop Staging",
     category: "Sports Scene",
@@ -243,6 +253,7 @@ export const models3dCatalog = [
   },
   {
     id: "martial-combat",
+    slug: "dual-character-combat-study",
     name: "Dual Character Combat Study",
     subtitle: "Two-Character Rigging & Pose Study",
     category: "Character & Rigging",

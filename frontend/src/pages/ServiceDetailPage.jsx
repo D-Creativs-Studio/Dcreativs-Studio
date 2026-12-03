@@ -8,7 +8,7 @@ import { SEO } from "@/components/common/SEO";
 // Services without their own case studies borrow the closest real project
 const RELATED_WORK_FALLBACK = {
   "social-marketing": { category: "motion-video", project: "awdec-recap" },
-  "ui-ux-design": { category: "web-development", project: "web-1" },
+  "ui-ux-design": { category: "web-development", project: "rukus" },
 };
 
 function getRelatedProject(serviceSlug) {

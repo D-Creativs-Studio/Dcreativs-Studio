@@ -47,7 +47,7 @@ const secondaryBtn =
 // Section heading size used across the site
 const sectionTitle = "font-heading type-section-title font-extrabold";
 
-const featuredProject = webDevelopmentCategory.caseStudies.find((p) => p.id === "web-1");
+const featuredProject = webDevelopmentCategory.caseStudies.find((p) => p.id === "rukus");
 
 const principles = [
   {

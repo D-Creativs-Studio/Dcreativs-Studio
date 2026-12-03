@@ -100,7 +100,7 @@ export const portfolioCategories = [
     technologies: ["Blender", "Babylon.js", "glTF 2.0", "WebGL"],
     // Keep case-study titles, previews and model links aligned with the viewer.
     caseStudies: models3dCatalog.map((model, index) => ({
-      id: `3d-${index + 1}`,
+      id: model.slug,
       modelId: model.id,
       title: model.name,
       client: "3D Model Study",
