@@ -1,5 +1,6 @@
 import { servicesData } from "./servicesData.js";
 import { portfolioCategories } from "./portfolioData.js";
+import { teamMembers } from "./teamData.js";
 
 export const SITE_URL = "https://dcreativs.com";
 export const SITE_NAME = "D'Creativs Studio";
@@ -19,7 +20,7 @@ const serviceCopy = {
 
 export const seoPages = [
   { path: "/", title: "Web Development, Branding & Creative Design", description: "D'Creativs Studio is a creative tech agency in Nigeria offering web development, brand identity, UI/UX design, 3D visuals, and AI automation.", name: "Home" },
-  { path: "/about", title: "About Our Creative Technology Studio", description: "Meet the people behind D'Creativs Studio, explore a website project, and see how we approach scope, feedback, and handover for your website or brand.", name: "About" },
+  { path: "/about", title: "About Our Creative Technology Studio & Team", description: "Meet the D'Creativs Studio team, including co-founders Pleasant Johnson, Morgan Ugonna and Kingsley Okoji, and see how we approach scope, feedback, and handover.", name: "About" },
   { path: "/works", title: "Web Design, Branding & 3D Portfolio", description: "Explore D'Creativs Studio's selected website, branding, UI/UX, motion graphics, 3D, and automation projects. Find inspiration for your next project.", name: "Portfolio" },
   { path: "/contact", title: "Discuss Your Website, Brand or Automation Project", description: "Send a short enquiry to D'Creativs Studio about your website, brand, or automation goals. Budget and timing are optional. Discuss the next steps before committing.", name: "Contact" },
   ...servicesData.map(service => ({
@@ -47,6 +48,39 @@ export const seoPages = [
 const pageMap = new Map(seoPages.map(page => [page.path, page]));
 export const getSeoPage = (path) => pageMap.get(normalizePath(path));
 
+// Pages that show the team, so search engines can connect each person's name to the studio.
+export const TEAM_PAGES = new Set(["/", "/about"]);
+const slugify = (value) => value.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const personId = (member) => `${SITE_URL}/about#${slugify(member.name)}`;
+
+// Only real profile URLs: bare placeholders like "https://linkedin.com" and email links are left out.
+const profileLinks = (socials = {}) =>
+  Object.values(socials).filter(link => {
+    try {
+      const { protocol, pathname } = new URL(link);
+      return protocol === "https:" && pathname.replace(/\/+$/, "").length > 0;
+    } catch {
+      return false;
+    }
+  });
+
+export function getPersonData(member, organizationId) {
+  const sameAs = profileLinks(member.socials);
+  return {
+    "@type": "Person",
+    "@id": personId(member),
+    name: member.name,
+    ...(member.firstName ? { givenName: member.firstName } : {}),
+    jobTitle: member.role,
+    description: member.bio,
+    ...(member.image ? { image: absoluteUrl(member.image) } : {}),
+    ...(member.skills?.length ? { knowsAbout: member.skills } : {}),
+    worksFor: { "@id": organizationId },
+    url: `${SITE_URL}/about`,
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+}
+
 export function getStructuredData(page) {
   const url = absoluteUrl(page.path);
   const organization = { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/android-chrome-512x512.png`, email: "dcreativs.studio@gmail.com" };
@@ -54,6 +88,12 @@ export function getStructuredData(page) {
     { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: `${SITE_URL}/`, publisher: { "@id": organization["@id"] } },
     { "@type": page.path === "/contact" ? "ContactPage" : page.path === "/about" ? "AboutPage" : "WebPage", "@id": `${url}#webpage`, url, name: page.title, description: page.description, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": organization["@id"] } },
   ];
+  if (TEAM_PAGES.has(page.path)) {
+    const founders = teamMembers.filter(member => /co-?founder/i.test(member.role));
+    organization.founder = founders.map(member => ({ "@id": personId(member) }));
+    organization.employee = teamMembers.map(member => ({ "@id": personId(member) }));
+    graph.push(...teamMembers.map(member => getPersonData(member, organization["@id"])));
+  }
   if (page.service) graph.push({ "@type": "Service", "@id": `${url}#service`, name: page.name, description: page.description, url, provider: { "@id": organization["@id"] } });
   if (page.path !== "/") {
     const ancestors = [];

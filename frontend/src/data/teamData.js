@@ -13,7 +13,7 @@ export const teamMembers = [
     bio: "Self-taught full-stack developer and creative director with a background spanning Django, React, PostgreSQL, and Tailwind. Pleasant co-founded D'Creativs alongside TechRise Cohort 2 peers and leads the agency's direction across development, design, and strategy. His independent projects are now part of D'Creativs following its incorporation.",
     skills: ["Django & React", "PostgreSQL & Tailwind", "Full-Stack Architecture", "Creative Direction"],
     socials: {
-      linkedin: "https://linkedin.com",
+      linkedin: "https://www.linkedin.com/in/pleasant-johnson-49a167396/",
       twitter: "https://x.com",
       github: "https://github.com",
     },
@@ -43,7 +43,7 @@ export const teamMembers = [
     name: "Kingsley Okoji",
     role: "Co-founder & CPO",
     discipline: "Product Strategy",
-    image: null, // photo to be uploaded
+    image: "/team/kingsley-okoji.webp",
     initials: "KO",
     accent: "#885FFF",
     darkAccent: "#1a0f3d",

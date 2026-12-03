@@ -1,7 +1,8 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { seoPages, SITE_NAME, DEFAULT_IMAGE, absoluteUrl, getStructuredData } from "../src/data/seoData.js";
+import { seoPages, SITE_NAME, DEFAULT_IMAGE, absoluteUrl, getStructuredData, TEAM_PAGES } from "../src/data/seoData.js";
+import { teamMembers } from "../src/data/teamData.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = resolve(root, "dist");
@@ -14,6 +15,15 @@ const shell = html
   .replace(/<meta\b[^>]*(?:name=["'](?:title|description|keywords|robots|twitter:[^"']+)["']|property=["']og:[^"']+["'])[^>]*>/gi, "")
   .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, "")
   .replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, "");
+
+// Team names, roles and bios written straight into the HTML, so crawlers see them without running
+// JavaScript. React's createRoot replaces this markup with the full page as soon as the app loads.
+const teamMarkup = `<section aria-labelledby="prerender-team-heading" style="max-width:72rem;margin:0 auto;padding:4rem 1.5rem;color:rgba(255,255,255,.75);font-family:system-ui,sans-serif">
+      <h2 id="prerender-team-heading">The ${escape(SITE_NAME)} team</h2>
+      <ul style="list-style:none;padding:0">
+${teamMembers.map(member => `        <li><h3>${escape(member.name)}</h3><p>${escape(member.role)}, ${escape(SITE_NAME)}</p>${member.bio ? `<p>${escape(member.bio)}</p>` : ""}</li>`).join("\n")}
+      </ul>
+    </section>`;
 
 for (const page of seoPages) {
   const title = `${page.title} | ${SITE_NAME}`;
@@ -39,7 +49,12 @@ for (const page of seoPages) {
   `;
   const destination = resolve(output, `.${page.path}`, "index.html");
   await mkdir(dirname(destination), { recursive: true });
-  await writeFile(destination, shell.replace("</head>", `${metadata}</head>`));
+  let pageHtml = shell.replace("</head>", `${metadata}</head>`);
+  if (TEAM_PAGES.has(page.path)) {
+    if (!pageHtml.includes('<div id="root"></div>')) throw new Error('build-seo: <div id="root"></div> not found in dist/index.html');
+    pageHtml = pageHtml.replace('<div id="root"></div>', `<div id="root">${teamMarkup}</div>`);
+  }
+  await writeFile(destination, pageHtml);
 }
 
 // Include every valid service, portfolio category, and project; omit invented modification dates.
