@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ClipboardList, Eye, PackageCheck } from "lucide-react";
 import { workingTogether } from "@/data/workingTogether";
-import { MascotArt } from "@/components/ui/peeking-mascots";
 import "./about-section.css";
 
 // One icon per step (same order as workingTogether)
@@ -203,10 +202,15 @@ export function About() {
               </div>
             </motion.div>
             <div aria-hidden="true" className="about-process-mascots">
-              <MascotArt
-                bubble="Hey! We'd love to hear your idea."
-                bubbleSide="top"
-                imgClassName="about-process-mascot-image"
+              <img
+                src="/friendly-mascots.webp"
+                alt=""
+                width="1122"
+                height="1402"
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="about-process-mascot-image"
               />
             </div>
           </div>

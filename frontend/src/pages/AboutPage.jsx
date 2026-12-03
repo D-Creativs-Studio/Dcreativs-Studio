@@ -496,7 +496,7 @@ export function AboutPage() {
       </section>
 
       {/* ── 10. Call to action — same navy as the footer so the two flow together ── */}
-      <PeekingMascots bubble="Your turn. What are we building?">
+      <PeekingMascots>
       <section aria-labelledby="about-cta-heading" className={`${gutter} relative overflow-clip bg-[#000422] pt-24 pb-20 sm:pt-32 sm:pb-28 text-white`}>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-0 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[#4100F5]/30 blur-[150px]" />

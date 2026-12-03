@@ -66,7 +66,7 @@
 
   .about-process-mascot-image {
     /* The supplied artwork faces inward from the opposite edge.
-       (An individual property, so it combines with the hover motion.) */
+       (An individual property, so it never clashes with a transform.) */
     scale: -1 1;
   }
 }
