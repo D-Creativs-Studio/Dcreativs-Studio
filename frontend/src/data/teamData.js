@@ -28,7 +28,7 @@ export const teamMembers = [
     id: "02",
     firstName: "Morgan",
     name: "Morgan Ugonna",
-    role: "Co-founder & COO | AI Lead",
+    role: "Co-founder & COO",
     discipline: "Operations & AI Systems",
     image: "/team/morgan-ugonna.webp",
     initials: "MU",

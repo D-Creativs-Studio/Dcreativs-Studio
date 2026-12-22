@@ -56,7 +56,7 @@ export const membersMissingLinkedIn = () =>
  */
 export const MEMBER_FOCUS = {
   "01": ["web-app-development", "brand-design", "ui-ux-design"], // Co-founder & CEO: full-stack + creative direction
-  "02": ["ai-automations", "web-app-development"], //               Co-founder & COO, AI Lead
+  "02": ["ai-automations", "web-app-development"], //               Co-founder & COO
   "03": ["brand-design", "ui-ux-design", "web-app-development"], // Co-founder & CPO: product, brand identity
   "04": ["social-marketing", "motion-video"], //                    Content Team Lead
   "05": ["web-app-development", "ui-ux-design"], //                 Full-stack developer & UI/UX designer
