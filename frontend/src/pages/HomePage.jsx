@@ -18,7 +18,7 @@ export function HomePage() {
       />
       <BackgroundPaths 
         title={<HeroBlockTitle top="Built To Be" bottom="Noticed." />}
-        subtitle="We turn ideas into brands, websites and experiences people remember, then use AI to help your business grow."
+        subtitle="We turn ideas into brands, websites and experiences people remember, then help your business grow through content, strategy and smart automations."
       />
       <About />
       <Services />

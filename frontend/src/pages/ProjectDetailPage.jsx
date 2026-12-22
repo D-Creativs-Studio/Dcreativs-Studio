@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Building2,
   CheckCircle2,
   ChevronDown,
   CircleAlert,
@@ -13,7 +12,6 @@ import {
   FileText,
   Gem,
   LayoutDashboard,
-  Layers,
   Lightbulb,
   Navigation,
   Package,
@@ -25,7 +23,6 @@ import {
   ShoppingBag,
   Smile,
   TrendingUp,
-  Users,
   Workflow,
 } from "lucide-react";
 import { getNextProject, getPortfolioByCategory } from "@/data/portfolioData";
@@ -220,7 +217,7 @@ export function ProjectDetailPage() {
           {project.imageCaption && <figcaption className="mt-3 text-sm text-slate-500">{project.imageCaption}</figcaption>}
         </figure>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-10 lg:gap-16 items-start">
+        <div className="max-w-4xl">
           <div className="min-w-0 space-y-10">
             {project.sections?.map((section) => (
               <section key={section.title}>
@@ -248,26 +245,6 @@ export function ProjectDetailPage() {
               </Link>
             )}
           </div>
-
-          <aside className="rounded-2xl border border-black/10 bg-white p-6 space-y-7">
-            <div>
-              <h2 className="mb-2 flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-widest text-[#4100F5]">
-                <IconChip icon={project.audience ? Users : Building2} size="sm" />
-                {project.audience ? "Built for" : "Client"}
-              </h2>
-              <p className="font-semibold">{project.audience || project.client}</p>
-            </div>
-            {project.metrics && <p className="text-sm leading-relaxed text-slate-700">{project.metrics}</p>}
-            <div>
-              <h2 className="mb-3 flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-widest text-[#4100F5]">
-                <IconChip icon={Layers} size="sm" />
-                Tech & Deliverable Scope
-              </h2>
-              <ul className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => <li key={tag} className="px-3 py-1.5 rounded-lg bg-slate-100 text-xs text-slate-700">{tag}</li>)}
-              </ul>
-            </div>
-          </aside>
         </div>
         {/* Brand guideline decks: every slide after the cover, in presentation order */}
         {project.slides?.length > 1 && (
