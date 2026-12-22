@@ -34,7 +34,7 @@ function LoadingSpinner() {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white/70">
       <RefreshCw className="w-6 h-6 animate-spin text-[#885FFF]" />
-      <span className="text-xs font-mono tracking-wider uppercase">Loading 3D Vessel...</span>
+      <span className="text-xs font-body tracking-wider uppercase">Loading 3D Vessel...</span>
     </div>
   );
 }
@@ -61,7 +61,7 @@ export function Flask3DViewer({ className = "" }) {
 
       {/* ── Top Bar Editorial Badges ── */}
       <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/15 text-[11px] font-mono tracking-wider text-white/90">
+        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/15 text-[11px] font-body tracking-wider text-white/90">
           <Rotate3d className="w-3.5 h-3.5 text-[#885FFF]" />
           <span>REAL-TIME 3D WEBGL</span>
         </div>
@@ -133,7 +133,7 @@ export function Flask3DViewer({ className = "" }) {
               Interactive Bottle & Cap Product Study
             </p>
           </div>
-          <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-mono text-white/50 shrink-0">
+          <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-body text-white/50 shrink-0">
             <span>DRAG TO ORBIT</span>
           </div>
         </div>

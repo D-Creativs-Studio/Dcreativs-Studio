@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import { Navbar } from "@/components/layout/Navbar";
 import { HomePage } from "@/pages/HomePage";
 import { AboutPage } from "@/pages/AboutPage";
+import { TeamMemberPage } from "@/pages/TeamMemberPage";
 import { ServiceDetailPage } from "@/pages/ServiceDetailPage";
 import { WorksPage } from "@/pages/WorksPage";
 import { PortfolioCategoryPage } from "@/pages/PortfolioCategoryPage";
@@ -94,8 +95,9 @@ function AppContent() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
-        {/* The standalone team page is closed; full team details live in the homepage Team section */}
-        <Route path="/team" element={<Navigate to={{ pathname: "/", hash: "#team" }} replace />} />
+        {/* Team: the list lives on the About page; each member has a full profile page */}
+        <Route path="/team" element={<Navigate to={{ pathname: "/about", hash: "#team" }} replace />} />
+        <Route path="/team/:memberSlug" element={<TeamMemberPage />} />
         <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
         <Route path="/works" element={<WorksPage />} />
         <Route path="/works/:categoryId" element={<PortfolioCategoryPage />} />

@@ -29,13 +29,13 @@ export function HeroBlockTitle({ top, bottom }) {
     <span className="mx-auto inline-flex w-max max-w-full flex-col items-start">
       <span
         ref={topRef}
-        className="block whitespace-nowrap font-bold leading-[0.95] tracking-[-0.02em] text-white/95"
+        className="block whitespace-nowrap font-extrabold leading-[0.95] tracking-[-0.02em] text-white"
       >
         {top}
       </span>
       <span
         ref={bottomRef}
-        className="block whitespace-nowrap font-extrabold leading-[0.92] tracking-[-0.03em] text-white text-[clamp(3.75rem,17vw,11.5rem)] drop-shadow-[0_0_35px_rgba(255,255,255,0.2)]"
+        className="block whitespace-nowrap font-extrabold leading-[0.92] tracking-[-0.03em] text-white text-[clamp(4rem,19vw,12.5rem)] drop-shadow-[0_0_35px_rgba(255,255,255,0.2)]"
       >
         {bottom}
       </span>

@@ -160,12 +160,11 @@ export function BackgroundPaths({
             <a
               href="#contact"
               className="group relative inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 min-[390px]:px-8 py-3 sm:py-3.5 rounded-full
-              bg-gradient-to-r from-[#4100F5] to-[#885FFF]
+              bg-[#4100F5] hover:bg-[#5212FF]
               text-white font-heading font-semibold text-sm min-[390px]:text-base sm:text-lg
-              shadow-[0_0_25px_rgba(65,0,245,0.45)] hover:shadow-[0_0_40px_rgba(136,95,255,0.65)]
+              shadow-[0_0_25px_rgba(65,0,245,0.45)]
               hover:-translate-y-0.5 active:scale-95
-              transition-all duration-300
-              border border-[#885FFF]/40"
+              transition-all duration-300"
             >
               <span>Start a Project</span>
               <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
@@ -175,9 +174,9 @@ export function BackgroundPaths({
             <a
               href="#portfolio"
               className="group inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 min-[390px]:px-8 py-3 sm:py-3.5 rounded-full
-              bg-white/[0.04] hover:bg-white/[0.10] backdrop-blur-md
+              bg-[#4100F5] hover:bg-[#5212FF]
               text-white font-heading font-semibold text-sm min-[390px]:text-base sm:text-lg
-              border border-white/25 hover:border-white/50
+              border border-[#4100F5]
               hover:-translate-y-0.5 active:scale-95
               transition-all duration-300
               shadow-[0_4px_20px_rgba(0,0,0,0.3)]"

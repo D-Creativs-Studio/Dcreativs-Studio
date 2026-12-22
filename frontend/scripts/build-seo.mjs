@@ -18,7 +18,9 @@ const shell = html
 
 // Team names, roles and bios written straight into the HTML, so crawlers see them without running
 // JavaScript. React's createRoot replaces this markup with the full page as soon as the app loads.
-const teamMarkup = `<section aria-labelledby="prerender-team-heading" style="max-width:72rem;margin:0 auto;padding:4rem 1.5rem;color:rgba(255,255,255,.75);font-family:system-ui,sans-serif">
+// Visually hidden (screen-reader-only pattern) so it never flashes on screen before the app loads,
+// while staying in the HTML for crawlers and assistive technology.
+const teamMarkup = `<section aria-labelledby="prerender-team-heading" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
       <h2 id="prerender-team-heading">The ${escape(SITE_NAME)} team</h2>
       <ul style="list-style:none;padding:0">
 ${teamMembers.map(member => `        <li><h3>${escape(member.name)}</h3><p>${escape(member.role)}, ${escape(SITE_NAME)}</p>${member.bio ? `<p>${escape(member.bio)}</p>` : ""}</li>`).join("\n")}

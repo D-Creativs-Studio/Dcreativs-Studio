@@ -73,17 +73,27 @@
     },
     {
       "source": "/works/3d-visual-fx/3d-8",
-      "destination": "/works/3d-visual-fx/umbrella-character-scene",
+      "destination": "/works/3d-visual-fx",
       "statusCode": 301
     },
     {
       "source": "/works/3d-visual-fx/3d-9",
-      "destination": "/works/3d-visual-fx/basketball-character-scene",
+      "destination": "/works/3d-visual-fx",
       "statusCode": 301
     },
     {
       "source": "/works/3d-visual-fx/3d-10",
       "destination": "/works/3d-visual-fx/dual-character-combat-study",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/umbrella-character-scene",
+      "destination": "/works/3d-visual-fx",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/basketball-character-scene",
+      "destination": "/works/3d-visual-fx",
       "statusCode": 301
     }
   ],
@@ -103,6 +113,10 @@
     {
       "source": "/works",
       "destination": "/works/index.html"
+    },
+    {
+      "source": "/team/:memberSlug",
+      "destination": "/team/:memberSlug/index.html"
     },
     {
       "source": "/services/:serviceId",

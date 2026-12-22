@@ -71,10 +71,10 @@ export function Babylon3DCardGrid({ className = "", initialActiveModelId = null 
 
               {/* Top Editorial Badges */}
               <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider bg-black/60 text-white backdrop-blur-md border border-white/10 shadow-sm">
+                <span className="px-3 py-1 rounded-full text-[11px] font-body font-semibold uppercase tracking-wider bg-black/60 text-white backdrop-blur-md border border-white/10 shadow-sm">
                   {model.category}
                 </span>
-                <span className="text-xs font-mono text-white/90 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-sm border border-white/10">
+                <span className="text-xs font-body text-white/90 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-sm border border-white/10">
                   {model.polyCount}
                 </span>
               </div>
@@ -115,7 +115,7 @@ export function Babylon3DCardGrid({ className = "", initialActiveModelId = null 
                 {/* Primary Button to Open Babylon.js */}
                 <button
                   onClick={() => setActiveModel(model)}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-gradient-to-r from-[#4100F5] to-[#885FFF] hover:from-[#5212FF] hover:to-[#9f7dff] text-white font-heading font-semibold text-xs tracking-wide shadow-[0_4px_18px_rgba(65,0,245,0.25)] hover:shadow-[0_8px_25px_rgba(65,0,245,0.35)] transition-all duration-300 hover:scale-[1.02]"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#4100F5] hover:bg-[#5212FF] text-white font-heading font-semibold text-xs tracking-wide shadow-[0_4px_18px_rgba(65,0,245,0.25)] hover:shadow-[0_8px_25px_rgba(65,0,245,0.35)] transition-all duration-300"
                 >
                   <Rotate3d className="w-4 h-4" />
                   <span>Open in Babylon.js Canvas</span>

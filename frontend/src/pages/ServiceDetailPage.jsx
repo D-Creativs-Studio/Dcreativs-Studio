@@ -108,7 +108,7 @@ export function ServiceDetailPage() {
         <div className="mb-8 sm:mb-10">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-heading font-semibold text-[#030412] hover:text-[#4100F5] bg-black/[0.04] hover:bg-black/[0.08] border border-black/10 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full backdrop-blur-md transition-all duration-300 group shadow-sm"
+            className="inline-flex items-center gap-1.5 sm:gap-2 min-h-11 text-xs sm:text-sm font-heading font-semibold text-white bg-[#4100F5] hover:bg-[#5212FF] px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition-colors duration-300 group"
           >
             <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:-translate-x-1" />
             Back to Home
@@ -150,7 +150,7 @@ export function ServiceDetailPage() {
             <div className="pt-4 flex flex-wrap gap-4">
               <a
                 href="#inquiry"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#4100F5] to-[#885FFF] hover:from-[#5212FF] hover:to-[#9f7dff] text-white font-heading font-bold px-7 py-3.5 rounded-full shadow-[0_8px_25px_rgba(65,0,245,0.25)] transition-all duration-300 hover:scale-105"
+                className="inline-flex items-center gap-2 bg-[#4100F5] hover:bg-[#5212FF] text-white font-heading font-semibold px-7 py-3.5 rounded-full shadow-[0_8px_25px_rgba(65,0,245,0.25)] transition-colors duration-300"
               >
                 <Send className="w-4 h-4" /> Start a Project
               </a>
@@ -256,7 +256,7 @@ export function ServiceDetailPage() {
             <div className="pt-4 flex justify-center">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#4100F5] to-[#885FFF] hover:from-[#5212FF] hover:to-[#9f7dff] text-white font-heading font-extrabold px-8 py-4 rounded-full transition-all duration-300 shadow-[0_8px_25px_rgba(65,0,245,0.25)] hover:scale-105"
+                className="inline-flex items-center gap-2 bg-[#4100F5] hover:bg-[#5212FF] text-white font-heading font-extrabold px-8 py-4 rounded-full transition-all duration-300 shadow-[0_8px_25px_rgba(65,0,245,0.25)]"
               >
                 <Send className="w-4 h-4" /> Discuss Your Project
               </Link>
@@ -271,21 +271,21 @@ export function ServiceDetailPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-8 border-t border-black/[0.08]">
           <Link
             to={`/services/${prevService.slug}`}
-            className="flex items-center gap-4 p-4 rounded-2xl bg-white hover:bg-slate-50 border border-black/10 transition-all duration-300 group shadow-sm"
+            className="flex items-center gap-4 p-4 rounded-2xl bg-[#4100F5]/[0.06] hover:bg-[#4100F5]/[0.12] border border-[#4100F5]/20 transition-all duration-300 group shadow-sm"
           >
             <ArrowLeft className="w-5 h-5 text-[#4100F5] group-hover:-translate-x-1 transition-transform" />
             <div>
-              <span className="text-[10px] font-heading font-medium text-slate-400 uppercase tracking-wider block">Previous Service</span>
+              <span className="text-[10px] font-heading font-semibold text-[#4100F5] uppercase tracking-wider block">Previous Service</span>
               <span className="text-sm font-heading font-bold text-[#030412] group-hover:text-[#4100F5] transition-colors">{prevService.text}</span>
             </div>
           </Link>
 
           <Link
             to={`/services/${nextService.slug}`}
-            className="flex items-center justify-end gap-4 p-4 rounded-2xl bg-white hover:bg-slate-50 border border-black/10 transition-all duration-300 group text-right shadow-sm"
+            className="flex items-center justify-end gap-4 p-4 rounded-2xl bg-[#4100F5]/[0.06] hover:bg-[#4100F5]/[0.12] border border-[#4100F5]/20 transition-all duration-300 group text-right shadow-sm"
           >
             <div>
-              <span className="text-[10px] font-heading font-medium text-slate-400 uppercase tracking-wider block">Next Service</span>
+              <span className="text-[10px] font-heading font-semibold text-[#4100F5] uppercase tracking-wider block">Next Service</span>
               <span className="text-sm font-heading font-bold text-[#030412] group-hover:text-[#4100F5] transition-colors">{nextService.text}</span>
             </div>
             <ArrowRight className="w-5 h-5 text-[#4100F5] group-hover:translate-x-1 transition-transform" />

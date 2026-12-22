@@ -36,35 +36,94 @@ const CATEGORY_ORDER = [
   "ai-automations",
 ];
 
-/* ── Canvas metrics: 3 columns x 2 rows, repeated infinitely ── */
+/* ── Canvas metrics: 6 columns x 4 rows, repeated infinitely ── */
+const GRID_COLS = 6;
+const GRID_ROWS = 4;
+// Slots left empty so the 22 cards spread over the 24-slot grid with breathing room
+const EMPTY_SLOTS = new Set([9, 20]);
+
 function getCanvasMetrics() {
-  // Pitches are centre-to-centre. Widest neighbours (580px + 470px) still keep ~155px clear,
-  // and the tallest column (323px + 600px cards) keeps ~140px between rows.
-  const colPitch = 680;
-  const rowPitch = 600;
-  const staggerY = 300; // middle column sits half a row lower: a brick pattern
-  const canvasW = 3 * colPitch; // 2040px
-  const canvasH = 2 * rowPitch; // 1200px
-  // Centre of the first card on screen at load (keeps the web card near the top left)
-  return { colPitch, rowPitch, staggerY, canvasW, canvasH, startX: 370, startY: 240 };
+  // Pitches are centre-to-centre. The widest card is 400px, so columns keep >=120px clear,
+  // and the tallest card (a 9:16 poster, ~410px) keeps ~90px between rows.
+  const colPitch = 520;
+  const rowPitch = 500;
+  const staggerY = 250; // odd columns sit half a row lower: a brick pattern
+  const canvasW = GRID_COLS * colPitch; // 3120px
+  const canvasH = GRID_ROWS * rowPitch; // 2000px
+  // Centre of the first card on screen at load (keeps it near the top left)
+  return { colPitch, rowPitch, staggerY, canvasW, canvasH, startX: 300, startY: 230 };
 }
 
-// The canvas is smaller than a large screen, so each card is drawn as a 3x3 block of copies,
-// one canvas apart. Together they tile seamlessly in every direction, and copies outside the
-// viewport are hidden. Copy 4 (the centre one) is the only copy screen readers and Tab see.
+// Each card is drawn as a 3x3 block of copies, one canvas apart. Together they tile seamlessly
+// in every direction, and copies outside the viewport are hidden. Copy 4 (the centre one) is
+// the only copy screen readers and Tab see.
 const TILE_OFFSETS = [-1, 0, 1].flatMap((ty) => [-1, 0, 1].map((tx) => [tx, ty]));
 const PRIMARY_TILE = 4;
 
-// One card per category: every project in a category lives under its single card.
-const cardLayout = [
-  // Web card uses a desktop-screen frame to show the desktop hero screenshot
-  { col: 0, row: 0, slug: "web-development", w: "w-[540px] xl:w-[580px]", aspect: "aspect-[16/10]" },
-  { col: 0, row: 1, slug: "brand-identity", w: "w-[450px] xl:w-[480px]", aspect: "aspect-[16/11]" },
-  { col: 1, row: 0, slug: "motion-video", w: "w-[440px] xl:w-[470px]", aspect: "aspect-[16/11]" },
-  { col: 1, row: 1, slug: "3d-visual-fx", w: "w-[410px] xl:w-[450px]", aspect: "aspect-[3/4]" },
-  { col: 2, row: 0, slug: "ui-ux-design", w: "w-[410px] xl:w-[440px]", aspect: "aspect-[4/5]" },
-  { col: 2, row: 1, slug: "ai-automations", w: "w-[450px] xl:w-[480px]", aspect: "aspect-[16/11]" },
-];
+// Card size per category, matched to each category's artwork shape
+const CARD_SIZE = {
+  "web-development": { w: "w-[400px]", aspect: "aspect-[16/10]" },
+  "brand-identity": { w: "w-[380px]", aspect: "aspect-[16/9]" },
+  "motion-video": { w: "w-[230px]", aspect: "aspect-[9/16]" },
+  "3d-visual-fx": { w: "w-[330px]", aspect: "aspect-[4/3]" },
+  "ui-ux-design": { w: "w-[310px]", aspect: "aspect-[9/8]" },
+  "ai-automations": { w: "w-[380px]", aspect: "aspect-[3/2]" },
+};
+
+// One card per project, so no project hides behind another. Categories with no projects yet
+// (UI/UX) get a single card linking to their category page. Projects are spread evenly so
+// neighbouring cards come from different categories.
+function buildCanvasCards() {
+  const items = [];
+  CATEGORY_ORDER.forEach((slug, catIndex) => {
+    const category = portfolioCategories.find((c) => c.slug === slug);
+    if (!category) return;
+    const projects = category.caseStudies || [];
+    const size = CARD_SIZE[slug] || CARD_SIZE["brand-identity"];
+    if (!projects.length) {
+      items.push({
+        key: slug,
+        sort: 0.5,
+        catIndex,
+        to: `/works/${slug}`,
+        image: category.cardImageDesktop || category.image,
+        title: category.name,
+        subtitle: "See the category",
+        top: false,
+        ...size,
+      });
+      return;
+    }
+    projects.forEach((project, i) => {
+      items.push({
+        key: `${slug}/${project.id}`,
+        sort: (i + 0.5) / projects.length,
+        catIndex,
+        to: `/works/${slug}/${project.id}`,
+        image: project.cardImageDesktop || project.image,
+        title: project.title,
+        subtitle: category.name,
+        top: Boolean(project.cardImageDesktop),
+        ...size,
+      });
+    });
+  });
+  items.sort((a, b) => a.sort - b.sort || a.catIndex - b.catIndex);
+
+  const cards = [];
+  let slot = 0;
+  for (const item of items) {
+    while (EMPTY_SLOTS.has(slot)) slot += 1;
+    // Small fixed nudges so the grid reads as scattered; they stay well inside the gaps
+    const jitterX = Math.round(Math.sin(slot * 12.9898) * 40);
+    const jitterY = Math.round(Math.cos(slot * 78.233) * 35);
+    cards.push({ ...item, col: slot % GRID_COLS, row: Math.floor(slot / GRID_COLS), jitterX, jitterY });
+    slot += 1;
+  }
+  return cards;
+}
+
+const cardLayout = buildCanvasCards();
 
 /* ── Modulo wrap helper (always positive result) ─────────── */
 function wrap(value, max) {
@@ -132,8 +191,8 @@ function WorksCanvas() {
 
       // Card centre on the canvas
       const isStaggered = layout.col % 2 === 1;
-      const baseX = m.startX + layout.col * m.colPitch;
-      const baseY = m.startY + layout.row * m.rowPitch + (isStaggered ? m.staggerY : 0);
+      const baseX = m.startX + layout.col * m.colPitch + layout.jitterX;
+      const baseY = m.startY + layout.row * m.rowPitch + (isStaggered ? m.staggerY : 0) + layout.jitterY;
 
       // Symmetrically centered wrapping
       const dx = wrap(baseX - ox - cx + halfW, m.canvasW) - halfW;
@@ -331,21 +390,11 @@ function WorksCanvas() {
       >
         {/* ── Cards — positioned via JS in the animation loop ── */}
         {cardLayout.map((layout, idx) => {
-          const category = portfolioCategories.find((c) => c.slug === layout.slug);
-          if (!category) return null;
-
-          const categoryUrl = `/works/${category.slug}`;
-          // Canvas is desktop-only: prefer desktop card artwork (desktop hero screenshots)
-          const image = category.cardImageDesktop || category.image;
-          // Every project in this category, shown as sub text on hover
-          const projectNames =
-            (category.caseStudies || []).map((cs) => cs.title).join(" · ") || category.category;
-
           return TILE_OFFSETS.map((_, t) => {
             const isPrimary = t === PRIMARY_TILE;
             return (
             <div
-              key={`${category.slug}-${t}`}
+              key={`${layout.key}-${t}`}
               ref={(el) => {
                 cardRefs.current[idx] ||= [];
                 cardRefs.current[idx][t] = el;
@@ -355,7 +404,7 @@ function WorksCanvas() {
               style={{ transform: `translate3d(-9999px, -9999px, 0)`, visibility: "hidden" }}
             >
               <Link
-                to={categoryUrl}
+                to={layout.to}
                 tabIndex={isPrimary ? undefined : -1}
                 onClick={(e) => {
                   const dist = Math.hypot(
@@ -375,9 +424,9 @@ function WorksCanvas() {
                 >
                   {/* Image — sharp, clean rectangle; gentle zoom on hover */}
                   <img
-                    src={image}
-                    alt={category.name}
-                    className={`absolute inset-0 w-full h-full object-cover ${category.cardImageDesktop ? "object-top" : ""} transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]`}
+                    src={layout.image}
+                    alt={layout.title}
+                    className={`absolute inset-0 w-full h-full object-cover ${layout.top ? "object-top" : ""} transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]`}
                     loading="eager"
                     draggable={false}
                   />
@@ -388,13 +437,13 @@ function WorksCanvas() {
                   {/* Hover-only label: category, with project name as sub text */}
                   <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 z-10 pointer-events-none">
                     <div className="overflow-hidden">
-                      <h3 className="translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] text-white text-lg sm:text-2xl font-heading font-bold tracking-tight leading-tight">
-                        {category.name}
+                      <h3 className="translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] text-white text-base sm:text-xl font-heading font-bold tracking-tight leading-tight">
+                        {layout.title}
                       </h3>
                     </div>
                     <div className="overflow-hidden mt-1">
                       <p className="translate-y-full group-hover:translate-y-0 transition-transform duration-500 delay-0 group-hover:delay-75 ease-[cubic-bezier(0.16,1,0.3,1)] text-white/80 text-xs sm:text-sm font-body leading-snug line-clamp-2">
-                        {projectNames}
+                        {layout.subtitle}
                       </p>
                     </div>
                   </div>
@@ -412,52 +461,78 @@ function WorksCanvas() {
 
 /* ─────────────────────────────────────────────────────────────────
    Mobile & Tablet: Vertical List (anakle.com/work pattern)
-   Image wipes open left to right once the card is ~70px into view,
-   followed by the category title and description.
+   One card per project, opening that project directly. The image wipes open
+   left to right once the card is ~70px into view.
    ───────────────────────────────────────────────────────────────── */
 const WIPE_EASE = [0.44, 0, 0.56, 1];
 
-function WorksListCard({ category }) {
+// Card shape per category on phones and tablets, matched to the artwork
+const LIST_ASPECT = {
+  "web-development": "aspect-[4/5]",
+  "brand-identity": "aspect-[16/9]",
+  "motion-video": "aspect-[4/5]",
+  "3d-visual-fx": "aspect-[4/3]",
+  "ui-ux-design": "aspect-[9/8]",
+  "ai-automations": "aspect-[3/2]",
+};
+
+function buildListCards() {
+  return CATEGORY_ORDER.flatMap((slug) => {
+    const category = portfolioCategories.find((c) => c.slug === slug);
+    if (!category) return [];
+    const aspect = LIST_ASPECT[slug] || "aspect-[4/3]";
+    const projects = category.caseStudies || [];
+    if (!projects.length) {
+      return [{ key: slug, to: `/works/${slug}`, image: category.image, title: category.name, label: "Coming soon", aspect, top: false }];
+    }
+    return projects.map((project) => ({
+      key: `${slug}/${project.id}`,
+      to: `/works/${slug}/${project.id}`,
+      image: project.listImage || project.cardImage || project.image,
+      title: project.title,
+      label: category.name,
+      aspect,
+      top: Boolean(project.cardImage),
+    }));
+  });
+}
+
+const listCards = buildListCards();
+
+function WorksListCard({ card }) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <Link to={`/works/${category.slug}`} className="block" draggable={false}>
+    <Link to={card.to} className="block" draggable={false}>
       <motion.div
-        className="relative w-full aspect-[35/48] sm:aspect-[633/640] overflow-hidden bg-[#EDEDEA]"
+        className={`relative w-full ${card.aspect} overflow-hidden bg-[#EDEDEA]`}
         initial={reduceMotion ? false : { clipPath: "inset(0 100% 0 0)" }}
         whileInView={{ clipPath: "inset(0 0% 0 0)" }}
         viewport={{ once: true, margin: "0px 0px -70px 0px" }}
         transition={{ duration: 1.2, ease: WIPE_EASE }}
       >
         <img
-          src={category.listImage || category.cardImage || category.image}
-          alt={category.name}
-          className={`absolute inset-0 w-full h-full object-cover ${category.cardImage && !category.listImage ? "object-top" : ""}`}
+          src={card.image}
+          alt={card.title}
+          className={`absolute inset-0 w-full h-full object-cover ${card.top ? "object-top" : ""}`}
           loading="lazy"
           draggable={false}
         />
       </motion.div>
 
-      <h2 className="mt-6 text-xl sm:text-[28px] font-heading font-bold tracking-tight leading-tight text-[#0A0A0A]">
-        {category.name}
+      <p className="mt-5 text-xs font-body font-semibold uppercase tracking-[0.18em] text-[#4100F5]">{card.label}</p>
+      <h2 className="mt-2 text-xl sm:text-2xl font-heading font-bold tracking-tight leading-tight text-[#0A0A0A]">
+        {card.title}
       </h2>
-      <p className="mt-3 text-sm sm:text-base font-body leading-relaxed text-[#0A0A0A]/70">
-        {category.shortDescription}
-      </p>
     </Link>
   );
 }
 
 function WorksList() {
-  // Same category order as the desktop canvas
-  const categories = CATEGORY_ORDER
-    .map((slug) => portfolioCategories.find((c) => c.slug === slug))
-    .filter(Boolean);
-
   return (
     <div className="bg-[#F8F8F6] text-[#0A0A0A]">
       <section className="px-5 sm:px-8 pt-28 sm:pt-36 pb-20 sm:pb-28">
-        <header className="max-w-[633px] mx-auto">
+        <header className="max-w-[960px] mx-auto">
           <h1 className="font-heading font-black type-page-title">
             Works
           </h1>
@@ -466,9 +541,9 @@ function WorksList() {
           </p>
         </header>
 
-        <div className="max-w-[633px] mx-auto mt-14 sm:mt-20 flex flex-col gap-20">
-          {categories.map((category) => (
-            <WorksListCard key={category.slug} category={category} />
+        <div className="max-w-[960px] mx-auto mt-14 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-14 sm:gap-y-16">
+          {listCards.map((card) => (
+            <WorksListCard key={card.key} card={card} />
           ))}
         </div>
       </section>

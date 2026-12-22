@@ -259,7 +259,7 @@ export function Navbar() {
             transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 32, mass: 0.5 }}
           >
             {lightNav ? (
-              <div className="absolute inset-0 bg-gradient-to-r from-[#4100F5] to-[#885FFF] rounded-full shadow-[0_2px_10px_rgba(65,0,245,0.35)]" />
+              <div className="absolute inset-0 bg-[#4100F5] rounded-full shadow-[0_2px_10px_rgba(65,0,245,0.35)]" />
             ) : (
               <>
                 <div className="absolute inset-0 bg-white/[0.16] backdrop-blur-xl rounded-full border border-white/40 shadow-[inset_0_1.5px_3px_0_rgba(255,255,255,0.8),inset_0_-1.5px_3px_0_rgba(0,0,0,0.3)]" />

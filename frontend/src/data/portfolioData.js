@@ -227,3 +227,21 @@ export const portfolioCategories = [
 export function getPortfolioByCategory(slug) {
   return portfolioCategories.find((item) => item.slug === slug);
 }
+
+// Portfolio order used by the works pages and the "next project" links
+export const PORTFOLIO_ORDER = ["web-development", "brand-identity", "motion-video", "3d-visual-fx", "ui-ux-design", "ai-automations"];
+
+// Every project in portfolio order, each with its category
+export function getAllProjects() {
+  return PORTFOLIO_ORDER.flatMap((slug) => {
+    const category = getPortfolioByCategory(slug);
+    return (category?.caseStudies || []).map((project) => ({ category, project }));
+  });
+}
+
+// The project after this one, moving on to the next category and looping back at the end
+export function getNextProject(categorySlug, projectId) {
+  const all = getAllProjects();
+  const i = all.findIndex((p) => p.category.slug === categorySlug && p.project.id === projectId);
+  return i < 0 || all.length < 2 ? null : all[(i + 1) % all.length];
+}

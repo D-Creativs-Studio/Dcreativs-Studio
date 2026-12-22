@@ -63,7 +63,7 @@ export function PortfolioCategoryPage() {
         <div className="mb-6 sm:mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.08] pb-4 sm:pb-6">
           <Link
             to="/works"
-            className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-heading font-semibold text-[#030412] hover:text-[#4100F5] bg-black/[0.04] hover:bg-black/[0.08] border border-black/10 px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-full backdrop-blur-md transition-all duration-300 group shadow-sm"
+            className="inline-flex items-center gap-1.5 sm:gap-2 min-h-11 text-xs sm:text-sm font-heading font-semibold text-white bg-[#4100F5] hover:bg-[#5212FF] px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition-colors duration-300 group"
           >
             <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4 transition-transform group-hover:-translate-x-1" />
             Back to All Work
@@ -134,7 +134,7 @@ export function PortfolioCategoryPage() {
             >
               <a
                 href="#case-studies"
-                className="inline-flex items-center gap-2 font-heading font-semibold text-sm px-6 py-3.5 rounded-full bg-gradient-to-r from-[#4100F5] to-[#885FFF] hover:from-[#5212FF] hover:to-[#9f7dff] text-white shadow-[0_8px_25px_rgba(65,0,245,0.25)] hover:shadow-[0_12px_30px_rgba(65,0,245,0.35)] transition-all duration-300 hover:scale-105"
+                className="inline-flex items-center gap-2 font-heading font-semibold text-sm px-6 py-3.5 rounded-full bg-[#4100F5] hover:bg-[#5212FF] text-white shadow-[0_8px_25px_rgba(65,0,245,0.25)] hover:shadow-[0_12px_30px_rgba(65,0,245,0.35)] transition-all duration-300"
               >
                 <span>{category.slug === "3d-visual-fx" ? "Explore 3D Assets" : "Explore Case Studies"}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -143,7 +143,7 @@ export function PortfolioCategoryPage() {
               {category.serviceSlug && (
                 <Link
                   to={`/services/${category.serviceSlug}`}
-                  className="inline-flex items-center gap-2 font-heading font-semibold text-sm px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 border border-black/10 text-[#030412] hover:text-[#4100F5] transition-all duration-300 shadow-sm"
+                  className="inline-flex items-center gap-2 font-heading font-semibold text-sm px-6 py-3.5 rounded-full bg-[#4100F5] text-white hover:bg-[#5212FF] border border-[#4100F5] shadow-[0_8px_25px_rgba(65,0,245,0.22)] transition-all duration-300 hover:scale-105"
                 >
                   <span>Service Capabilities</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -224,14 +224,14 @@ export function PortfolioCategoryPage() {
                 {category.serviceSlug && (
                   <Link
                     to={`/services/${category.serviceSlug}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#4100F5] to-[#885FFF] px-6 py-3.5 font-heading text-sm font-semibold text-white shadow-[0_8px_25px_rgba(65,0,245,0.25)] transition-all duration-300 hover:scale-105"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#4100F5] hover:bg-[#5212FF] px-6 py-3.5 font-heading text-sm font-semibold text-white shadow-[0_8px_25px_rgba(65,0,245,0.25)] transition-all duration-300"
                   >
                     View the service <ArrowRight className="h-4 w-4" />
                   </Link>
                 )}
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#4100F5]/20 bg-white px-6 py-3.5 font-heading text-sm font-semibold text-[#030412] transition-all duration-300 hover:border-[#4100F5]/40 hover:text-[#4100F5]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#4100F5] bg-[#4100F5] px-6 py-3.5 font-heading text-sm font-semibold text-white hover:bg-[#5212FF] transition-all duration-300 hover:scale-105"
                 >
                   Start a project <ArrowUpRight className="h-4 w-4" />
                 </Link>
@@ -416,8 +416,8 @@ export function PortfolioCategoryPage() {
           </Link>
 
           <Link
-            to="/#contact"
-            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-[#4100F5] to-[#885FFF] hover:from-[#5212FF] hover:to-[#9f7dff] text-white font-heading font-semibold text-sm transition-all duration-300 shadow-[0_8px_25px_rgba(65,0,245,0.25)] hover:scale-105"
+            to="/contact"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#4100F5] hover:bg-[#5212FF] text-white font-heading font-semibold text-sm transition-colors duration-300 shadow-[0_8px_25px_rgba(65,0,245,0.25)]"
           >
             <Send className="w-4 h-4" />
             <span>Commission a Project</span>

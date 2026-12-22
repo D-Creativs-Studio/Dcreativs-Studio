@@ -120,9 +120,9 @@ export function About() {
               <Link
                 to="/about"
                 className="group inline-flex items-center gap-2 px-6 py-2.5 rounded-full
-                  bg-[#030412]/[0.05] hover:bg-[#4100F5]/10
-                  text-[#030412] font-heading font-semibold text-sm
-                  border border-[#030412]/15 hover:border-[#4100F5]/50
+                  bg-[#4100F5] hover:bg-[#5212FF]
+                  text-white font-heading font-semibold text-sm
+                  border border-[#4100F5]
                   hover:-translate-y-0.5 active:scale-95
                   transition-all duration-300
                   shadow-[0_4px_20px_rgba(0,0,0,0.08)]"

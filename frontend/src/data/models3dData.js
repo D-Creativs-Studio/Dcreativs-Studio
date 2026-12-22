@@ -190,68 +190,6 @@ export const models3dCatalog = [
     ]
   },
   {
-    id: "rain-umbrella",
-    slug: "umbrella-character-scene",
-    name: "Umbrella Character Scene",
-    subtitle: "Stylized Rain Scene & Character Study",
-    category: "Character Scene",
-    image: "/models/thumbs/rain-umbrella.webp",
-    file: "/models/umbrella and rain scene1.glb",
-    scale: 0.9,
-    position: [0, -0.35, 0],
-    cameraPosition: [0, 1.2, 4.4],
-    fov: 42,
-    description: "A stylized scene combining a rigged character, an umbrella and an oversized raindrop form, with an embedded animation clip.",
-    tags: ["Character Rigging", "Umbrella Prop", "Stylized Scene"],
-    polyCount: "36,164 Tris",
-    textureFormat: "glTF PBR Materials & Image Textures",
-    specs: [
-      {
-        label: "Scene Triangles",
-        value: "36,164"
-      },
-      {
-        label: "Embedded Images",
-        value: "4"
-      },
-      {
-        label: "Format",
-        value: "GLB / glTF 2.0"
-      }
-    ]
-  },
-  {
-    id: "street-basketball",
-    slug: "basketball-character-scene",
-    name: "Basketball Character Scene",
-    subtitle: "Sports Character & Hoop Staging",
-    category: "Sports Scene",
-    image: "/models/thumbs/street-basketball.webp",
-    file: "/models/play basket.glb",
-    scale: 0.85,
-    position: [0, -0.5, 0],
-    cameraPosition: [0, 1.5, 4.8],
-    fov: 44,
-    description: "A basketball scene featuring a rigged character and hoop within an enclosed setting, with two embedded animation clips.",
-    tags: ["Sports Scene", "Character Rigging", "Basketball"],
-    polyCount: "46,380 Tris",
-    textureFormat: "glTF PBR Materials & Image Textures",
-    specs: [
-      {
-        label: "Scene Triangles",
-        value: "46,380"
-      },
-      {
-        label: "Embedded Images",
-        value: "4"
-      },
-      {
-        label: "Format",
-        value: "GLB / glTF 2.0"
-      }
-    ]
-  },
-  {
     id: "martial-combat",
     slug: "dual-character-combat-study",
     name: "Dual Character Combat Study",

@@ -63,8 +63,6 @@ export const webDevelopmentCategory = {
       "imageAlt": "RUKUS colour-block cargo shorts from the storefront campaign imagery",
       "imageFit": "contain",
       "imageCaption": "Original imagery featured on the project website.",
-      "previewUrl": "https://rukus.vercel.app/",
-      "previewLabel": "Visit Website",
       "highlight": "The presentation brings catalogue browsing and brand content together, giving a fashion business a consistent place to introduce its identity and merchandise.",
       "sections": [
         {
@@ -113,8 +111,6 @@ export const webDevelopmentCategory = {
       "imageAlt": "The Haven Place accommodation exterior from its website",
       "imageFit": "contain",
       "imageCaption": "Original imagery featured on the project website.",
-      "previewUrl": "https://thehavenplace.vercel.app/",
-      "previewLabel": "Visit Website",
       "highlight": "The website provides a central place to assess the hospitality offering and start a conversation about a stay. Its visible booking journey leads to an enquiry form.",
       "sections": [
         {
@@ -167,8 +163,6 @@ export const webDevelopmentCategory = {
       "imageAlt": "Brown leather footwear featured on the Ikaris Shoes website",
       "imageFit": "contain",
       "imageCaption": "Original imagery featured on the project website.",
-      "previewUrl": "https://ikaris-shoes.vercel.app/",
-      "previewLabel": "Visit Website",
       "highlight": "The Art of Motion: a dialogue between technical innovation and centuries-old tradition, designed for the modern nomad.",
       "sections": [
         {
@@ -218,8 +212,6 @@ export const webDevelopmentCategory = {
       "imageAlt": "Published Marvel Driving School homepage preview with navigation and learner information",
       "imageFit": "contain",
       "imageCaption": "Published website preview.",
-      "previewUrl": "https://marveldrivingschoolng.lovable.app/",
-      "previewLabel": "Visit Website",
       "highlight": "The presentation makes the school’s training offer easier to explore and gives prospective learners several ways to start an enquiry. It provides a useful reference for questions about courses and locations.",
       "sections": [
         {

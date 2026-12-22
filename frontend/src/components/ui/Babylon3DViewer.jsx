@@ -702,7 +702,7 @@ export function Babylon3DViewer({
           </div>
           <div className="min-w-0">
             <h2 className="font-heading font-bold text-sm text-white truncate">{modelName}</h2>
-            <span className="text-[10px] font-mono tracking-wider uppercase text-white/45 block truncate">
+            <span className="text-[10px] font-body tracking-wider uppercase text-white/45 block truncate">
               {category} / {polyCount}
             </span>
           </div>
@@ -720,7 +720,7 @@ export function Babylon3DViewer({
                 key={v}
                 onClick={() => navRef.current?.snap(v)}
                 title={`${label} view (Numpad ${key})`}
-                className="px-2.5 py-1 rounded-md text-[11px] font-mono text-white/65 hover:text-white hover:bg-white/10 transition-colors"
+                className="px-2.5 py-1 rounded-md text-[11px] font-body text-white/65 hover:text-white hover:bg-white/10 transition-colors"
               >
                 {label}
               </button>
@@ -728,7 +728,7 @@ export function Babylon3DViewer({
             <button
               onClick={() => navRef.current?.toggleOrtho()}
               title="Toggle Perspective / Orthographic (Numpad 5)"
-              className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors ${
+              className={`px-2.5 py-1 rounded-md text-[11px] font-body transition-colors ${
                 isOrtho ? "bg-[#4100F5] text-white" : "text-white/65 hover:text-white hover:bg-white/10"
               }`}
             >
@@ -747,7 +747,7 @@ export function Babylon3DViewer({
                 key={m}
                 onClick={() => applyShadingMode(m)}
                 title={`${label} shading`}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors ${
+                className={`px-2.5 py-1 rounded-md text-[11px] font-body transition-colors ${
                   shadingMode === m ? "bg-white/15 text-white" : "text-white/55 hover:text-white"
                 }`}
               >
@@ -806,7 +806,7 @@ export function Babylon3DViewer({
       </div>
 
       {/* ── Blender view label (top-left overlay) ── */}
-      <div className="absolute top-[68px] left-4 sm:left-5 z-10 pointer-events-none font-mono leading-snug">
+      <div className="absolute top-[68px] left-4 sm:left-5 z-10 pointer-events-none font-body leading-snug">
         <div className="text-[12px] text-white/85">{viewLabel}</div>
         <div className="text-[11px] text-white/45">(1) Scene | {modelName}</div>
       </div>
@@ -855,7 +855,7 @@ export function Babylon3DViewer({
                     textAnchor="middle"
                     fontSize="9"
                     fontWeight="700"
-                    fontFamily="ui-monospace, monospace"
+                    fontFamily="Sora, sans-serif"
                     fill="#111"
                     pointerEvents="none"
                     ref={(el) => {
@@ -915,7 +915,7 @@ export function Babylon3DViewer({
 
       {/* ── Controls hint ── */}
       <div className="absolute bottom-3 left-3 right-3 z-10 flex justify-start pointer-events-none">
-        <div className="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-black/45 backdrop-blur-md border border-white/[0.07] text-[10.5px] font-mono text-white/60">
+        <div className="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-black/45 backdrop-blur-md border border-white/[0.07] text-[10.5px] font-body text-white/60">
           <span><b className="text-white/85 font-semibold">MMB</b> Orbit</span>
           <span className="text-white/20">|</span>
           <span><b className="text-white/85 font-semibold">Shift+MMB</b> Pan</span>
@@ -940,7 +940,7 @@ export function Babylon3DViewer({
               <RefreshCw className="w-6 h-6 animate-spin text-[#885FFF]" />
             </div>
             <div className="space-y-1">
-              <span className="text-[11px] font-mono tracking-widest uppercase text-[#885FFF] block">
+              <span className="text-[11px] font-body tracking-widest uppercase text-[#885FFF] block">
                 {category}
               </span>
               <h4 className="text-base font-heading font-bold text-white">{modelName}</h4>
@@ -952,7 +952,7 @@ export function Babylon3DViewer({
                   style={{ width: `${Math.max(loadProgress, 10)}%` }}
                 />
               </div>
-              <div className="flex justify-between text-[10px] font-mono text-white/50">
+              <div className="flex justify-between text-[10px] font-body text-white/50">
                 <span>LOADING VIEWPORT</span>
                 <span>{loadProgress}%</span>
               </div>
@@ -984,7 +984,7 @@ export function Babylon3DViewer({
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
-                <span className="text-[10px] font-mono tracking-widest uppercase text-[#885FFF] block">
+                <span className="text-[10px] font-body tracking-widest uppercase text-[#885FFF] block">
                   Geometry and shader specs
                 </span>
                 <h4 className="font-heading font-bold text-sm text-white">{modelName}</h4>
@@ -999,13 +999,13 @@ export function Babylon3DViewer({
             {description && <p className="text-xs text-white/70 leading-relaxed">{description}</p>}
             <div className="space-y-2.5 pt-2">
               <div className="flex items-center justify-between py-1.5 border-b border-white/5">
-                <span className="text-white/50 font-mono text-[11px]">Poly Count</span>
-                <span className="text-white font-mono text-[11px]">{polyCount}</span>
+                <span className="text-white/50 font-body text-[11px]">Poly Count</span>
+                <span className="text-white font-body text-[11px]">{polyCount}</span>
               </div>
               {specs.map((spec, i) => (
                 <div key={i} className="flex items-center justify-between py-1.5 border-b border-white/5">
-                  <span className="text-white/50 font-mono text-[11px]">{spec.label}</span>
-                  <span className="text-white font-mono text-[11px] text-right truncate max-w-[150px]">
+                  <span className="text-white/50 font-body text-[11px]">{spec.label}</span>
+                  <span className="text-white font-body text-[11px] text-right truncate max-w-[150px]">
                     {spec.value}
                   </span>
                 </div>
@@ -1016,7 +1016,7 @@ export function Babylon3DViewer({
                 {tags.map((tag, i) => (
                   <span
                     key={i}
-                    className="px-2 py-1 rounded bg-white/[0.08] border border-white/10 text-[10px] font-mono text-white/80"
+                    className="px-2 py-1 rounded bg-white/[0.08] border border-white/10 text-[10px] font-body text-white/80"
                   >
                     {tag}
                   </span>
@@ -1026,9 +1026,9 @@ export function Babylon3DViewer({
           </div>
           <div className="pt-4 border-t border-white/10">
             <a
-              href="/#contact"
+              href="/contact"
               onClick={() => onClose?.()}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#4100F5] to-[#885FFF] text-white font-heading font-semibold text-xs"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#4100F5] hover:bg-[#5212FF] transition-colors text-white font-heading font-semibold text-xs"
             >
               <span>Inquire for a similar 3D asset</span>
               <ChevronRight className="w-3.5 h-3.5" />

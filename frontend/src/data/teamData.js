@@ -1,3 +1,9 @@
+/**
+ * Team members. Each one gets a profile page at /team/<name-slug>.
+ *
+ * Social links: put real profile URLs only (e.g. https://www.linkedin.com/in/your-name/).
+ * LinkedIn is shown on every profile: the member's own when set, otherwise the studio page.
+ */
 export const teamMembers = [
   {
     id: "01",

@@ -1,6 +1,7 @@
 import { servicesData } from "./servicesData.js";
 import { portfolioCategories } from "./portfolioData.js";
 import { teamMembers } from "./teamData.js";
+import { memberPath } from "./teamProfiles.js";
 
 export const SITE_URL = "https://dcreativs.com";
 export const SITE_NAME = "D'Creativs Studio";
@@ -43,6 +44,16 @@ export const seoPages = [
       parent: `/works/${category.slug}`,
     })),
   ]),
+  // One profile page per team member, e.g. /team/pleasant-johnson
+  ...teamMembers.map(member => ({
+    path: memberPath(member),
+    title: `${member.name}, ${member.role}`,
+    description: member.bio && member.bio.length > 60 ? member.bio : `${member.name} is ${member.role} at D'Creativs Studio, a creative technology studio for brands, websites, 3D, motion and AI.`,
+    ...(member.image ? { image: absoluteUrl(member.image) } : {}),
+    name: member.name,
+    parent: "/about",
+    person: member,
+  })),
 ];
 
 const pageMap = new Map(seoPages.map(page => [page.path, page]));
@@ -76,7 +87,7 @@ export function getPersonData(member, organizationId) {
     ...(member.image ? { image: absoluteUrl(member.image) } : {}),
     ...(member.skills?.length ? { knowsAbout: member.skills } : {}),
     worksFor: { "@id": organizationId },
-    url: `${SITE_URL}/about`,
+    url: absoluteUrl(memberPath(member)),
     ...(sameAs.length ? { sameAs } : {}),
   };
 }
@@ -86,7 +97,7 @@ export function getStructuredData(page) {
   const organization = { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/android-chrome-512x512.png`, email: "dcreativs.studio@gmail.com" };
   const graph = [organization,
     { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: `${SITE_URL}/`, publisher: { "@id": organization["@id"] } },
-    { "@type": page.path === "/contact" ? "ContactPage" : page.path === "/about" ? "AboutPage" : "WebPage", "@id": `${url}#webpage`, url, name: page.title, description: page.description, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": organization["@id"] } },
+    { "@type": page.person ? "ProfilePage" : page.path === "/contact" ? "ContactPage" : page.path === "/about" ? "AboutPage" : "WebPage", "@id": `${url}#webpage`, url, name: page.title, description: page.description, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": organization["@id"] }, ...(page.person ? { mainEntity: { "@id": personId(page.person) } } : {}) },
   ];
   if (TEAM_PAGES.has(page.path)) {
     const founders = teamMembers.filter(member => /co-?founder/i.test(member.role));
@@ -94,6 +105,7 @@ export function getStructuredData(page) {
     organization.employee = teamMembers.map(member => ({ "@id": personId(member) }));
     graph.push(...teamMembers.map(member => getPersonData(member, organization["@id"])));
   }
+  if (page.person && !TEAM_PAGES.has(page.path)) graph.push(getPersonData(page.person, organization["@id"]));
   if (page.service) graph.push({ "@type": "Service", "@id": `${url}#service`, name: page.name, description: page.description, url, provider: { "@id": organization["@id"] } });
   if (page.path !== "/") {
     const ancestors = [];

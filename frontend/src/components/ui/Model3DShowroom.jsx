@@ -83,7 +83,7 @@ function ModelLoadingOverlay({ modelName, category }) {
         </div>
 
         <div className="space-y-1">
-          <span className="text-[11px] font-mono tracking-widest uppercase text-[#885FFF] block">
+          <span className="text-[11px] font-body tracking-widest uppercase text-[#885FFF] block">
             {category || "3D CGI Asset"}
           </span>
           <h4 className="text-base font-heading font-bold text-white tracking-wide">
@@ -99,7 +99,7 @@ function ModelLoadingOverlay({ modelName, category }) {
               style={{ width: `${Math.max(roundedProgress, 8)}%` }}
             />
           </div>
-          <div className="flex justify-between items-center text-[10px] font-mono text-white/50">
+          <div className="flex justify-between items-center text-[10px] font-body text-white/50">
             <span>STREAMING GEOMETRY</span>
             <span>{roundedProgress}%</span>
           </div>
@@ -301,12 +301,12 @@ export function Model3DShowroom({
       <div className="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
         {/* Left: Model Category & Identifier */}
         <div className="pointer-events-auto flex items-center gap-2">
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/15 text-[11px] font-mono tracking-wider text-white shadow-sm">
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/15 text-[11px] font-body tracking-wider text-white shadow-sm">
             <Rotate3d className="w-3.5 h-3.5 text-[#885FFF]" />
             <span className="font-semibold uppercase tracking-wider">3D WEBGL STUDIO</span>
           </div>
 
-          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-[11px] font-mono text-white/70">
+          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-[11px] font-body text-white/70">
             <span>MODEL {activeModelIndex + 1} / {models3dCatalog.length}</span>
           </div>
         </div>
@@ -354,7 +354,7 @@ export function Model3DShowroom({
           <button
             onClick={() => setIsWireframe((prev) => !prev)}
             title={isWireframe ? "Rendered Shading Mode" : "Wireframe Topology Mode"}
-            className={`px-2.5 py-1.5 rounded-full backdrop-blur-md border text-xs font-mono transition-all flex items-center gap-1.5 ${
+            className={`px-2.5 py-1.5 rounded-full backdrop-blur-md border text-xs font-body transition-all flex items-center gap-1.5 ${
               isWireframe
                 ? "bg-[#885FFF] border-[#885FFF] text-white shadow-[0_0_15px_rgba(136,95,255,0.4)]"
                 : "bg-black/40 border-white/10 text-white/70 hover:text-white hover:bg-white/10"
@@ -493,7 +493,7 @@ export function Model3DShowroom({
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
-                <span className="text-[10px] font-mono tracking-widest uppercase text-[#885FFF] block">
+                <span className="text-[10px] font-body tracking-widest uppercase text-[#885FFF] block">
                   TECHNICAL SPECS
                 </span>
                 <h4 className="font-heading font-bold text-sm text-white">
@@ -514,19 +514,19 @@ export function Model3DShowroom({
 
             <div className="space-y-2.5 pt-2">
               <div className="flex items-center justify-between text-xs py-1.5 border-b border-white/5">
-                <span className="text-white/50 font-mono text-[11px]">Polygon Budget</span>
-                <span className="text-white font-mono font-medium text-[11px]">{currentModel.polyCount}</span>
+                <span className="text-white/50 font-body text-[11px]">Polygon Budget</span>
+                <span className="text-white font-body font-medium text-[11px]">{currentModel.polyCount}</span>
               </div>
               <div className="flex items-center justify-between text-xs py-1.5 border-b border-white/5">
-                <span className="text-white/50 font-mono text-[11px]">Texture Map</span>
-                <span className="text-white font-mono font-medium text-[11px] text-right truncate max-w-[150px]">
+                <span className="text-white/50 font-body text-[11px]">Texture Map</span>
+                <span className="text-white font-body font-medium text-[11px] text-right truncate max-w-[150px]">
                   {currentModel.textureFormat}
                 </span>
               </div>
               {currentModel.specs?.map((spec, i) => (
                 <div key={i} className="flex items-center justify-between text-xs py-1.5 border-b border-white/5">
-                  <span className="text-white/50 font-mono text-[11px]">{spec.label}</span>
-                  <span className="text-white font-mono font-medium text-[11px] text-right truncate max-w-[150px]">
+                  <span className="text-white/50 font-body text-[11px]">{spec.label}</span>
+                  <span className="text-white font-body font-medium text-[11px] text-right truncate max-w-[150px]">
                     {spec.value}
                   </span>
                 </div>
@@ -537,7 +537,7 @@ export function Model3DShowroom({
               {currentModel.tags?.map((tag, i) => (
                 <span
                   key={i}
-                  className="px-2 py-1 rounded bg-white/[0.08] border border-white/10 text-[10px] font-mono text-white/80"
+                  className="px-2 py-1 rounded bg-white/[0.08] border border-white/10 text-[10px] font-body text-white/80"
                 >
                   {tag}
                 </span>
@@ -551,7 +551,7 @@ export function Model3DShowroom({
               onClick={() => {
                 if (isFullscreen) setIsFullscreen(false);
               }}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#4100F5] to-[#885FFF] hover:from-[#5212FF] hover:to-[#9f7dff] text-white font-heading font-semibold text-xs transition-all shadow-md"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#4100F5] hover:bg-[#5212FF] text-white font-heading font-semibold text-xs transition-all shadow-md"
             >
               <span>Inquire for Similar 3D CGI</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -570,7 +570,7 @@ export function Model3DShowroom({
                 {currentModel.category}
               </span>
               <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-white/30" />
-              <span className="hidden sm:inline-block text-[11px] font-mono text-white/50">
+              <span className="hidden sm:inline-block text-[11px] font-body text-white/50">
                 {currentModel.polyCount}
               </span>
             </div>
@@ -580,7 +580,7 @@ export function Model3DShowroom({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden md:flex items-center gap-1.5 text-[10px] font-mono text-white/50 px-2.5 py-1 rounded-md bg-white/5 border border-white/5">
+            <div className="hidden md:flex items-center gap-1.5 text-[10px] font-body text-white/50 px-2.5 py-1 rounded-md bg-white/5 border border-white/5">
               <Compass className="w-3 h-3 text-[#885FFF]" />
               <span>DRAG TO ROTATE • SCROLL TO ZOOM</span>
             </div>
@@ -618,7 +618,7 @@ export function Model3DShowroom({
                     <span className="text-xs font-heading font-bold block leading-tight whitespace-nowrap">
                       {model.name}
                     </span>
-                    <span className="text-[10px] font-mono opacity-70 block leading-tight whitespace-nowrap">
+                    <span className="text-[10px] font-body opacity-70 block leading-tight whitespace-nowrap">
                       {model.category}
                     </span>
                   </div>

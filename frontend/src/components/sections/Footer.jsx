@@ -238,9 +238,8 @@ export function Footer() {
                     href="/contact"
                     id="footer-cta"
                     className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-sm font-semibold
-                               bg-gradient-to-r from-[#4100F5] to-[#885FFF] text-white
-                               hover:from-[#5212FF] hover:to-[#a07fff]
-                               transition-all duration-300 ease-out hover:scale-105 hover:shadow-[0_0_25px_rgba(65,0,245,0.6)]"
+                               bg-[#4100F5] text-white hover:bg-[#5212FF]
+                               transition-colors duration-300"
                   >
                     Start a Project
                     <svg

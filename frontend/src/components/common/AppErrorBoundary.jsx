@@ -42,13 +42,13 @@ export class AppErrorBoundary extends Component {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="rounded-full bg-[#4100F5] px-6 py-3 font-heading text-sm font-semibold transition-colors hover:bg-[#5C1BF6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C4B5FD]"
+              className="rounded-full bg-[#4100F5] px-6 py-3 font-heading text-sm font-semibold transition-colors hover:bg-[#5212FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C4B5FD]"
             >
               Reload page
             </button>
             <a
               href="/"
-              className="rounded-full border border-white/20 px-6 py-3 font-heading text-sm font-semibold transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C4B5FD]"
+              className="rounded-full bg-[#4100F5] px-6 py-3 font-heading text-sm font-semibold transition-colors hover:bg-[#5212FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C4B5FD]"
             >
               Back to home
             </a>

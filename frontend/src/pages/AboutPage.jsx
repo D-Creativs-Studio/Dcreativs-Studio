@@ -15,9 +15,9 @@ import {
 } from "lucide-react";
 import { SEO } from "@/components/common/SEO";
 import { teamMembers } from "@/data/teamData";
+import { memberPath } from "@/data/teamProfiles";
 import { servicesData } from "@/data/servicesData";
 import { webDevelopmentCategory } from "@/data/webDevelopmentData";
-import { PeekingMascots } from "@/components/ui/peeking-mascots";
 
 /* ─────────────────────────────────────────────────────────────────
    About page — structure modelled on anakle.com/studio, with
@@ -41,11 +41,11 @@ const WIPE_EASE = [0.44, 0, 0.56, 1];
 const gutter = "px-[clamp(1rem,4vw,5rem)]";
 // Rounded pill buttons, same style as the portfolio / service pages
 const primaryBtn =
-  "inline-flex w-fit items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#4100F5] to-[#885FFF] px-6 py-3.5 font-heading text-sm font-semibold text-white shadow-[0_8px_25px_rgba(65,0,245,0.25)] transition-all duration-300 hover:scale-105 hover:from-[#5212FF] hover:to-[#9f7dff] hover:shadow-[0_12px_30px_rgba(65,0,245,0.35)]";
+  "inline-flex w-fit items-center justify-center gap-2 rounded-full bg-[#4100F5] hover:bg-[#5212FF] px-6 py-3.5 font-heading text-sm font-semibold text-white shadow-[0_8px_25px_rgba(65,0,245,0.25)] transition-all duration-300 hover:shadow-[0_12px_30px_rgba(65,0,245,0.35)]";
 const secondaryBtn =
-  "inline-flex w-fit items-center justify-center gap-2 rounded-full border border-[#4100F5]/20 bg-white px-6 py-3.5 font-heading text-sm font-semibold text-[#030412] shadow-sm transition-all duration-300 hover:border-[#4100F5]/40 hover:bg-[#F3F0FF] hover:text-[#4100F5]";
+  "inline-flex w-fit items-center justify-center gap-2 rounded-full border border-[#4100F5] bg-[#4100F5] px-6 py-3.5 font-heading text-sm font-semibold text-white shadow-[0_8px_25px_rgba(65,0,245,0.22)] transition-all duration-300 hover:bg-[#5212FF] hover:scale-105";
 // Section heading size used across the site
-const sectionTitle = "font-heading type-section-title font-extrabold";
+const sectionTitle = "font-heading type-section-title font-extrabold text-[#4100F5]";
 
 const featuredProject = webDevelopmentCategory.caseStudies.find((p) => p.id === "rukus");
 
@@ -69,9 +69,9 @@ const principles = [
 ];
 
 const mission = [
-  { lead: "Make creativity", key: "more powerful." },
-  { lead: "Make technology", key: "more accessible." },
-  { lead: "Make innovation", key: "more meaningful." },
+  { lead: "Make Creativity", key: "More Powerful." },
+  { lead: "Make Technology", key: "More Accessible." },
+  { lead: "Make Innovation", key: "More Meaningful." },
 ];
 
 /* ── Title: letters rise from below a clipped edge, one after another ── */
@@ -79,7 +79,9 @@ function RiseTitle({ lines, accentLine }) {
   const reduce = useReducedMotion();
   let index = 0;
   return (
-    <h1 className="font-heading font-black type-page-title">
+    // Letters are animated one by one, so automatic capitalisation would capitalise every
+    // letter; the lines are written in title case instead.
+    <h1 className="font-heading font-black type-page-title" style={{ textTransform: "none" }}>
       {lines.map((line, lineIndex) => {
         const chars = [...line];
         const accent = lineIndex === accentLine;
@@ -219,7 +221,7 @@ function FeaturedProject() {
         </motion.div>
         <motion.div
           style={reduce ? undefined : { x: lineB }}
-          className="mt-2 text-[clamp(3.2rem,9vw,8rem)] text-transparent [-webkit-text-stroke:1.5px_rgba(65,0,245,0.22)]"
+          className="mt-2 text-[clamp(3.2rem,9vw,8rem)] text-[#4100F5]"
         >
           {words.join(" ")}
         </motion.div>
@@ -264,7 +266,7 @@ export function AboutPage() {
       <section className={`${gutter} pt-32 sm:pt-40 pb-16 sm:pb-24`}>
         <div className="site-container mx-auto">
           <p className="mb-6 font-heading text-xs font-semibold uppercase tracking-[0.22em] text-[#4100F5]">About D’Creativs</p>
-          <RiseTitle lines={["We are", "D’Creativs."]} accentLine={1} />
+          <RiseTitle lines={["We Are", "D’Creativs."]} accentLine={1} />
 
           <div className="mt-12 sm:mt-16 grid gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-4 flex flex-col justify-end order-2 lg:order-1">
@@ -299,17 +301,24 @@ export function AboutPage() {
       </section>
 
       {/* ── 2. Team strip (our take on Anakle's group photo) ─── */}
-      <section aria-labelledby="team-heading" className={`${gutter} pb-20 sm:pb-28`}>
+      <section id="team" aria-labelledby="team-heading" className={`${gutter} pb-20 sm:pb-28 scroll-mt-28`}>
         <div className="site-container mx-auto">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <h2 id="team-heading" className="font-heading text-sm font-semibold uppercase tracking-[0.2em] text-[#4100F5]">
               The people behind the work
             </h2>
+            <p className="font-body text-sm text-[#030412]/70">Select anyone to see their full profile.</p>
           </div>
 
           <div className="-mx-[clamp(1rem,4vw,5rem)] px-[clamp(1rem,4vw,5rem)] flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-4 lg:gap-x-4 lg:gap-y-8 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {teamMembers.map((member, i) => (
-              <figure key={member.id} className="group shrink-0 snap-start w-[62vw] sm:w-[38vw] lg:w-auto">
+              <Link
+                key={member.id}
+                to={memberPath(member)}
+                aria-label={`${member.name}, ${member.role}: view profile`}
+                className="group block shrink-0 snap-start w-[62vw] sm:w-[38vw] lg:w-auto rounded-sm"
+              >
+              <figure>
                 <Wipe delay={i * 0.08} className="relative aspect-[3/4] overflow-hidden bg-[#E9E8E3]">
                   {member.image ? (
                     <img
@@ -330,17 +339,17 @@ export function AboutPage() {
                     </div>
                   )}
                 </Wipe>
-                <figcaption className="mt-3">
-                  <p className="font-heading text-sm font-bold leading-snug">{member.name.split(" ").slice(0, 2).join(" ")}</p>
-                  <p className="mt-0.5 font-body text-xs leading-snug text-[#4100F5]">{member.role}</p>
+                <figcaption className="mt-4">
+                  <p className="flex items-center gap-1.5 font-heading text-lg sm:text-xl font-extrabold leading-snug tracking-tight transition-colors group-hover:text-[#4100F5]">
+                    {member.name.split(" ").slice(0, 2).join(" ")}
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-[#4100F5] opacity-0 transition-opacity group-hover:opacity-100 [@media(hover:none)]:opacity-100" />
+                  </p>
+                  <p className="mt-1 font-body text-sm leading-snug text-[#4100F5]">{member.role}</p>
                 </figcaption>
               </figure>
+              </Link>
             ))}
           </div>
-          <Link to={{ pathname: "/", hash: "#team" }} className={`group mt-8 ${secondaryBtn}`}>
-            Full team details
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
         </div>
       </section>
 
@@ -348,7 +357,7 @@ export function AboutPage() {
       <section className={`${gutter} py-20 sm:py-32`}>
         <div className="site-container mx-auto lg:pl-[16%]">
           <ScrollStatement
-            text="We bring together creativity, strategy, design, and technology to help brands stand out, connect with their audiences, and grow with purpose."
+            text="We Bring Together Creativity, Strategy, Design, And Technology To Help Brands Stand Out, Connect With Their Audiences, And Grow With Purpose."
             accents={["creativity", "strategy", "design", "technology"]}
           />
         </div>
@@ -432,7 +441,7 @@ export function AboutPage() {
       <section aria-labelledby="mission-heading" className={`${gutter} relative overflow-clip bg-[#030412] py-24 sm:py-36 text-white`}>
         <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#4100F5]/25 blur-[140px]" />
         <div className="site-container relative mx-auto">
-          <h2 id="mission-heading" className="font-heading text-sm font-semibold uppercase tracking-[0.2em] text-[#B7A2FF]">
+          <h2 id="mission-heading" className="font-heading text-sm font-semibold uppercase tracking-[0.2em] text-[#885FFF]">
             Our mission is simple
           </h2>
           <div className="mt-8 space-y-2 sm:space-y-3">
@@ -483,20 +492,7 @@ export function AboutPage() {
       {/* ── 8. Featured project ─────────────────────────────── */}
       <FeaturedProject />
 
-      {/* ── 9. Closing line ─────────────────────────────────── */}
-      <section className={`${gutter} pt-10 pb-20 sm:pb-28`}>
-        <div className="site-container mx-auto border-t border-[#4100F5]/15 pt-16 sm:pt-24">
-          <Reveal>
-            <p className="max-w-[22ch] font-heading font-extrabold tracking-tight leading-[1.15] text-3xl sm:text-5xl text-[#030412]">
-              We don’t just create for today.{" "}
-              <span className="bg-gradient-to-r from-[#4100F5] to-[#885FFF] bg-clip-text text-transparent">We build for what comes next.</span>
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
       {/* ── 10. Call to action — same navy as the footer so the two flow together ── */}
-      <PeekingMascots>
       <section aria-labelledby="about-cta-heading" className={`${gutter} relative overflow-clip bg-[#000422] pt-24 pb-20 sm:pt-32 sm:pb-28 text-white`}>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-0 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[#4100F5]/30 blur-[150px]" />
@@ -507,9 +503,8 @@ export function AboutPage() {
             <p className="font-heading text-xs font-semibold uppercase tracking-[0.22em] text-[#C4B5FD]">Let’s build together</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 id="about-cta-heading" className="mt-5 max-w-[20ch] font-heading type-section-title font-extrabold">
-              Have an idea worth building?{" "}
-              <span className="bg-gradient-to-r from-[#C4B5FD] to-[#885FFF] bg-clip-text text-transparent">Let’s make it impossible to ignore.</span>
+            <h2 id="about-cta-heading" className="mt-5 max-w-[20ch] font-heading type-section-title font-extrabold text-[#885FFF]">
+              Have an idea worth building? Let’s make it impossible to ignore.
             </h2>
           </Reveal>
           <Reveal delay={0.16}>
@@ -523,7 +518,7 @@ export function AboutPage() {
             </Link>
             <Link
               to="/works"
-              className="inline-flex w-fit items-center justify-center gap-2 rounded-full border border-[#C4B5FD]/40 px-6 py-3.5 font-heading text-sm font-semibold text-white transition-all duration-300 hover:border-[#C4B5FD]/70 hover:bg-white/10"
+              className={secondaryBtn}
             >
               See our work <ArrowUpRight className="h-4 w-4" />
             </Link>
@@ -535,7 +530,6 @@ export function AboutPage() {
           </Reveal>
         </div>
       </section>
-      </PeekingMascots>
     </div>
   );
 }

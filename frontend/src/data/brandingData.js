@@ -55,7 +55,8 @@ export const brandingProjects = [
       "Cream tote bag with the red mascot and ‘Discipline Made Me’",
       "Thank you for viewing closing slide",
     ]),
-    presentationUrl: "/projects/branding/rukus-brand-guidelines.pdf",
+    // One-page brand snapshot shown open above the full deck
+    miniBrief: { src: "/projects/branding/rukus/rukus-mini.webp", width: 853, height: 2364, alt: "RUKUS brand snapshot: wordmark, logo versions, red, black and cream palette, mascot pattern, Publica and Poppins type, signage, neck label and a ‘Discipline Made Me’ billboard" },
   },
   {
     id: "prince-food-foundation",
@@ -100,7 +101,7 @@ export const brandingProjects = [
       "Volunteer ID cards on green lanyards",
       "Thank you for viewing closing slide",
     ]),
-    presentationUrl: "/projects/branding/pff-brand-guidelines.pdf",
+    miniBrief: { src: "/projects/branding/pff/pff-mini.webp", width: 1100, height: 3049, alt: "Prince Food Foundation brand snapshot: primary, secondary and icon logos, green and lime palette, basket pattern, Cinzel and Poppins type, food tray, paper bag, T-shirt and delivery box mockups" },
   },
   {
     id: "duk-global-resources",
@@ -145,7 +146,7 @@ export const brandingProjects = [
       "DUK Global Resources logo on the exterior of a white building",
       "Thank you for viewing closing slide",
     ]),
-    presentationUrl: "/projects/branding/duk-brand-guidelines.pdf",
+    miniBrief: { src: "/projects/branding/duk/duk-mini.webp", width: 1100, height: 6800, alt: "DUK Global Resources brand snapshot: logo and construction, logo variations, red, navy and grey palette, Akira Extended and Raleway type, brand pattern, social media, truck and T-shirt mockups" },
   },
 ];
 
@@ -157,9 +158,9 @@ export const brandingCategory = {
   category: "Identity Systems & Brand Guidelines",
   discipline: "Logos • Brand Guidelines • Applications",
   year: "Selected Work",
-  image: "/projects/branding/rukus-cover.webp",
+  image: "/projects/branding/rukus/rukus-01.webp",
   // Portrait version for the mobile works list, so the full RUKUS logo shows
-  listImage: "/projects/branding/rukus-cover-mobile.webp",
+  listImage: "/projects/branding/rukus-card-mobile.webp",
   accent: "#c084fc",
   glowColor: "rgba(192, 132, 252, 0.35)",
   shortDescription: "Full brand identity guidelines for RUKUS, Prince Food Foundation and DUK Global Resources, from the first mark to packaging, signage and apparel.",

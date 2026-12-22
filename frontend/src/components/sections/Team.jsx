@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { teamMembers } from "@/data/teamData";
-import { Plus, X } from "lucide-react";
+import { ArrowUpRight, Plus, X } from "lucide-react";
+import { Link } from "react-router-dom";
+import { memberPath } from "@/data/teamProfiles";
 
 // Shown until a member's photo is uploaded: brand gradient tile with initials
 function PhotoPlaceholder({ member, large = false }) {
@@ -158,8 +160,11 @@ export function Team() {
                         <PhotoPlaceholder member={member} />
                       )}
                     </div>
-                    {member.quote && <blockquote className="mb-3 max-w-xl font-serif text-lg italic leading-relaxed text-white/95">{member.quote}</blockquote>}
+                    {member.quote && <blockquote className="mb-3 max-w-xl font-body text-lg font-medium italic leading-relaxed text-white/95">{member.quote}</blockquote>}
                     <p className="max-w-xl select-text font-body text-base font-normal leading-relaxed text-white/90">{member.bio}</p>
+                    <Link to={memberPath(member)} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#4100F5] bg-[#4100F5] px-5 font-heading text-sm font-semibold text-white transition-colors hover:bg-[#5212FF]">
+                      View full profile <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                   </div>
                 )}
               </div>
@@ -323,7 +328,7 @@ export function Team() {
                         <div className="px-6 pb-6 sm:px-10 sm:pb-8 lg:px-12 lg:pb-9 pt-0">
                           {/* Editorial Serif Italic Quote */}
                           {member.quote && (
-                          <blockquote className="font-serif italic text-base sm:text-lg lg:text-xl leading-snug text-white/95 my-2.5 sm:my-3 font-normal max-w-xl">
+                          <blockquote className="font-body italic text-base sm:text-lg lg:text-xl leading-snug text-white/95 my-2.5 sm:my-3 font-medium max-w-xl">
                             {member.quote}
                           </blockquote>
                           )}
@@ -332,6 +337,9 @@ export function Team() {
                           <p className="font-body text-xs sm:text-sm lg:text-[14.5px] text-white/85 leading-relaxed max-w-xl font-normal">
                             {member.bio}
                           </p>
+                          <Link to={memberPath(member)} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#4100F5] bg-[#4100F5] px-5 font-heading text-sm font-semibold text-white transition-colors hover:bg-[#5212FF]">
+                            View full profile <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </Link>
                         </div>
                       </motion.div>
                     )}
