@@ -1,4 +1,4 @@
-// Studio projects added December 2026: two UI/UX concepts and three films.
+// Studio projects added December 2026: two UI/UX concepts and four films.
 // The words, sizes, alt text and file paths are kept exactly as supplied. A project's name and address
 // live only here ("title" and "slug"), so renaming one means editing this file and replacing its media.
 const studioProjects = [
@@ -446,6 +446,50 @@ const studioProjects = [
       "width": 1920,
       "height": 1080,
       "alt": "RUKUS embroidered hoodie print beside the words Drop 02"
+    }
+  },
+  {
+    "slug": "dcreativs-brand-intro",
+    "category": "motion-video",
+    "path": "/works/motion-video/dcreativs-brand-intro",
+    "title": "D'Creativs Brand Intro",
+    "label": "Logo Animation",
+    "tag": "Motion Graphics",
+    "summary": "A 9-second animated intro that opens on our line, \"Built To Be Noticed\", and closes on the D'Creativs logo.",
+    "pageTitle": "D'Creativs Brand Intro | Motion & Video | D'Creativs Studio",
+    "metaDescription": "The D'Creativs brand intro is a 9-second motion graphics piece that moves from our line, Built To Be Noticed, to the D'Creativs logo.",
+    "problem": "An intro has only a few seconds to say who a studio is and what it does. This one had to carry our line, our services and our logo without feeling crowded.",
+    "solution": "The words \"Built To Be Noticed\" arrive first, followed by our services in one short line. 3D shapes drift in around them, a cursor glides across, and the words give way to the D'Creativs mark. The name and tagline then slide out beside it.",
+    "designApproach": "- A light background with a fine grid keeps the words easy to read.\n- Our purples run through the type, the 3D shapes and the logo.\n- One idea is on screen at a time: the line, the services, then the name.\n- The logo holds still at the end, so it has time to be read.",
+    "featuresHeading": "Film Details",
+    "features": [
+      "9 seconds, 1920 x 1080, 30 frames a second",
+      "Animated type, 3D shapes and a logo reveal",
+      "Includes sound"
+    ],
+    "cover": {
+      "src": "/project-media/dcreativs-brand-intro/poster.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "The words Built To Be Noticed in navy and purple, surrounded by purple 3D shapes on a light grid"
+    },
+    "video": {
+      "src": "/project-media/dcreativs-brand-intro/film.mp4",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 9,
+      "captions": null,
+      "loop": false
+    },
+    "related": [
+      "built-to-be-noticed"
+    ],
+    "pageNote": null,
+    "card": {
+      "src": "/project-media/dcreativs-brand-intro/poster.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "The words Built To Be Noticed in navy and purple, surrounded by purple 3D shapes on a light grid"
     }
   }
 ];

@@ -252,7 +252,7 @@ export function TeamMemberPage() {
       )}
 
       {/* ── 6. Connect ──────────────────────────────────────────── */}
-      <section aria-labelledby="connect-heading" className={`${gutter} pb-20 sm:pb-28`}>
+      <section aria-labelledby="connect-heading" className={`${gutter} pb-20 sm:pb-28 ${services.length > 0 ? "pt-20 sm:pt-28" : ""}`}>
         <div className="site-container mx-auto">
           <Reveal>
             <div className="relative overflow-clip rounded-[2rem] bg-[#000422] p-8 text-white sm:p-12">
@@ -264,18 +264,18 @@ export function TeamMemberPage() {
                     Follow {firstPoss} work, or start a project with {first} and the D’Creativs team.
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-3">
+                <div className="grid gap-3 sm:flex sm:flex-wrap">
                   {[linkedIn, ...otherLinks].map((link) => (
                     <a
                       key={link.key}
                       href={link.href}
                       {...(link.key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                      className={purpleBtn}
+                      className={`${purpleBtn} max-sm:w-full`}
                     >
                       <SocialIcon name={link.key} /> {link.label}
                     </a>
                   ))}
-                  <Link to="/contact" className={purpleBtn}>
+                  <Link to="/contact" className={`${purpleBtn} max-sm:w-full`}>
                     Start a project <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>

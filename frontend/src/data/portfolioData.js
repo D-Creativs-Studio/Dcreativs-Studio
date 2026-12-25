@@ -43,7 +43,7 @@ export const portfolioCategories = [
     heroTitle: "Motion & Video Production Portfolio",
     heroSubtitle: "Content that moves. Event films, vertical reels, product explainers and brand motion graphics, each shaped for the screen it plays on.",
     stats: [
-      { label: "Featured Films", value: "5" },
+      { label: "Featured Films", value: "6" },
       { label: "Formats", value: "Landscape & Vertical" },
       { label: "Focus", value: "Events, Brand & Product" },
     ],

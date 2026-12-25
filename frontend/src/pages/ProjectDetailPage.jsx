@@ -244,11 +244,11 @@ export function ProjectDetailPage() {
           </figure>
         )}
 
-        {/* A vertical film sits beside the text on wide screens; everything else runs down the page */}
-        <div className={project.videoBesideText ? "lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start lg:gap-14 xl:gap-20" : ""}>
+        {/* A vertical film sits to the right of the text on wide screens; everything else runs down the page */}
+        <div className={project.videoBesideText ? "lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-14 xl:gap-20" : ""}>
         {/* Video projects: playable film at its true proportions (landscape or vertical reel) */}
         {project.video && (
-          <figure className={`mb-12 sm:mb-16 ${project.videoBesideText ? "lg:sticky lg:top-28 lg:mb-0" : ""}`}>
+          <figure className={`mb-12 sm:mb-16 ${project.videoBesideText ? "lg:order-2 lg:sticky lg:top-28 lg:mb-0" : ""}`}>
             <div
               className={`relative mx-auto overflow-hidden rounded-2xl sm:rounded-3xl border border-black/10 bg-black ${
                 project.videoBesideText ? "w-full aspect-[9/16] md:max-w-[400px]" : project.videoOrientation === "portrait" ? "w-full max-w-[420px] aspect-[9/16]" : "w-full aspect-video"
