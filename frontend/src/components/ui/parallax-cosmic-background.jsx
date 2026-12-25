@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
-import { BlindsText } from '@/components/ui/blinds-text';
 
 /**
  * CosmicParallaxBg
  * A cosmic hero background featuring:
  *  • Starfield + Earth atmosphere glow
- *  • Large D'Creativs wordmark that plays a window-blind sweep on hover
+ *  • Large static D'Creativs wordmark spanning almost the full screen width
  */
 const CosmicParallaxBg = ({
   head,
@@ -75,7 +74,7 @@ const CosmicParallaxBg = ({
       {/* Main Title - Responsive header */}
       <div className="w-full absolute sm:relative top-[22%] sm:top-auto left-0 right-0 z-30 pointer-events-auto flex justify-center px-3 sm:px-0 sm:pb-8">
         <h2 id="title" className="select-none leading-none text-center">
-          <BlindsText>{head}</BlindsText>
+          {head}
         </h2>
       </div>
     </div>

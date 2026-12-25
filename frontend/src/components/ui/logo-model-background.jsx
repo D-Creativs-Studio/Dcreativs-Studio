@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useRef } from "react";
 import { useInView } from "framer-motion";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useGLTF, Float, Center } from "@react-three/drei";
+import { useGLTF, Center } from "@react-three/drei";
 import * as THREE from "three";
 
 /* The canvas floats above the headline and buttons, so it ignores the pointer itself.
@@ -26,29 +26,53 @@ function useHeroPointer(areaRef) {
   return pointer;
 }
 
+// The logo always starts in this exact pose, because the still image it replaces shows the same one.
+// If the pose, camera, lights or scale change, capture public/hero-logo*.webp again.
+const START_ANGLE = Math.PI - 0.45; // facing front, about to turn through face-on
+const EASE_IN = 1.2; // seconds to get up to speed, so it starts moving from rest
+
 function Model({ scale, pointer, onReady }) {
   const { scene } = useGLTF("/models/logo.glb");
-  const modelRef = useRef();
+  const floatRef = useRef();
+  const spinRef = useRef();
   const frames = useRef(0);
+  const elapsed = useRef(0);
+  const time = useRef(0);
 
-  useFrame((_, delta) => {
-    // By the third frame the logo has really been drawn, so the still image can fade out
+  useFrame((_, rawDelta) => {
+    const float = floatRef.current;
+    const spin = spinRef.current;
+    if (!float || !spin) return;
+
+    // By the third frame the logo has really been drawn, so it can take over from the still image.
+    // Until then it holds the starting pose.
     frames.current += 1;
     if (frames.current === 3) onReady?.();
+    if (frames.current > 3) {
+      const delta = Math.min(rawDelta, 0.05); // no jump after a slow frame or a pause
+      elapsed.current += delta;
+      time.current += delta * Math.min(elapsed.current / EASE_IN, 1);
+    }
 
-    const model = modelRef.current;
-    if (!model) return;
+    // Slow floating
+    const phase = time.current * 0.625;
+    float.rotation.set(Math.cos(phase) * 0.1875, Math.sin(phase) * 0.1875, Math.sin(phase) * 0.075);
+    float.position.y = Math.sin(phase) * 0.2;
 
     // Continuous auto-rotation, with a gentle tilt towards the mouse
-    model.rotation.y += delta * 0.5;
-    model.rotation.x = THREE.MathUtils.lerp(model.rotation.x, pointer.current.y * 0.45, 0.06);
-    model.rotation.z = THREE.MathUtils.lerp(model.rotation.z, -pointer.current.x * 0.35, 0.06);
+    spin.rotation.y = START_ANGLE + time.current * 0.5;
+    spin.rotation.x = THREE.MathUtils.lerp(spin.rotation.x, pointer.current.y * 0.45, 0.06);
+    spin.rotation.z = THREE.MathUtils.lerp(spin.rotation.z, -pointer.current.x * 0.35, 0.06);
   });
 
   return (
-    <Center>
-      <primitive ref={modelRef} object={scene} scale={scale} />
-    </Center>
+    <group ref={floatRef}>
+      <group ref={spinRef}>
+        <Center cacheKey={scale}>
+          <primitive object={scene} scale={scale} />
+        </Center>
+      </group>
+    </group>
   );
 }
 
@@ -77,9 +101,7 @@ export function LogoModelBackground({ className = "opacity-75", scale = 4.2, onR
         <directionalLight position={[-5, -5, -2]} intensity={2.2} color="#4100F5" />
         <pointLight position={[0, 2, 4]} intensity={2.5} color="#ffffff" />
         <Suspense fallback={null}>
-          <Float speed={2.5} rotationIntensity={1.5} floatIntensity={2}>
-            <Model scale={scale} pointer={pointer} onReady={onReady} />
-          </Float>
+          <Model scale={scale} pointer={pointer} onReady={onReady} />
         </Suspense>
       </Canvas>
     </div>

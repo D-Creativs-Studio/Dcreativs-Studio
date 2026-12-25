@@ -13,6 +13,7 @@ function prefersReducedMotion() {
 const REDUCED_PERSPECTIVE = "4800px";
 
 const MOBILE_BREAKPOINT = 640;
+const STEADY_GLOW_BREAKPOINT = 768; // Tailwind's md, matching the max-md glow classes on the card
 const TABLET_BREAKPOINT = 1025;
 
 const MOBILE_STEP = 1.2;
@@ -242,6 +243,9 @@ export default function CardsRotateSlider({
     const isMobile = window.innerWidth < MOBILE_BREAKPOINT;
     const isTablet = window.innerWidth >= MOBILE_BREAKPOINT && window.innerWidth < TABLET_BREAKPOINT;
 
+    // On phones the cards keep full brightness, so their glow never fades while scrolling
+    const sideOpacity = window.innerWidth < STEADY_GLOW_BREAKPOINT ? 1 : 0.75;
+
     const context = gsap.context(() => {
       const getTravel = () => track.scrollWidth - window.innerWidth;
 
@@ -303,7 +307,7 @@ export default function CardsRotateSlider({
           {
             rotateY: rotateInValue,
             rotateX: rotateXValue,
-            opacity: 0.75,
+            opacity: sideOpacity,
             y: `${offset}vh`,
             force3D: true,
           },
@@ -317,7 +321,7 @@ export default function CardsRotateSlider({
           },
         ).to(card, {
           rotateY: rotateOutValue,
-          opacity: 0.75,
+          opacity: sideOpacity,
           y: `${-offset}vh`,
           ease: "none",
           force3D: true,
@@ -392,7 +396,7 @@ const RotationCard = forwardRef(({ src, index, total, text, subtitle, tags, slug
       ref={ref}
       to={slug ? `/services/${slug}` : "#services"}
       draggable={false}
-      className="pointer-events-auto absolute inset-0 h-full w-full origin-right overflow-hidden rounded-3xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] group bg-[#0A0C22] cursor-pointer hover:border-[#885FFF]/70 hover:shadow-[0_20px_50px_rgba(136,95,255,0.3)] will-change-transform transform-gpu"
+      className="pointer-events-auto absolute inset-0 h-full w-full origin-right overflow-hidden rounded-3xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] group bg-[#0A0C22] cursor-pointer hover:border-[#885FFF]/70 hover:shadow-[0_20px_50px_rgba(136,95,255,0.3)] max-md:border-[#885FFF]/70 max-md:shadow-[0_20px_50px_rgba(136,95,255,0.3)] will-change-transform transform-gpu"
       style={{
         // Flatten decorative layers onto the link so its painted and clickable surfaces match.
         transformStyle: "flat",

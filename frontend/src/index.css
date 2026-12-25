@@ -381,7 +381,9 @@ body {
     width: 100%;
     max-width: 100%;
     padding: 0;
-    font-size: clamp(7.5rem, 16.8vw, 26rem);
+    /* Lettering fills about 97% of the screen width; the offset evens out the side gaps */
+    font-size: 19vw;
+    left: -0.04em;
     letter-spacing: -0.03em;
     line-height: 0.85;
   }

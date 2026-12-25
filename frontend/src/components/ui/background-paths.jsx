@@ -34,7 +34,8 @@ function useLoad3D() {
   return ready;
 }
 
-// The camera frames the logo by height, so each still lines up with the live logo that replaces it.
+// The live logo starts in the same pose as the still, so the swap is instant and invisible (a cross-fade
+// would make the logo dim halfway). The camera frames the logo by height, so each still lines up with the live logo that replaces it.
 // Phones: large and centred behind the text. Desktop: whole logo on the right, in front of the headline.
 // Its canvas is 20% larger than the still (and the scale smaller to match), leaving room to turn at any angle.
 const LOGO_SCALE = { mobile: 4.2, desktop: 2.75 };
@@ -64,8 +65,8 @@ function HeroLogo() {
           alt=""
           width="900"
           height="900"
-          decoding="async"
-          className={`absolute left-1/2 top-0 h-full w-auto max-w-none -translate-x-1/2 transition-opacity duration-700 ${live ? "opacity-0" : "opacity-100"}`}
+          decoding="sync"
+          className={`absolute left-1/2 top-0 h-full w-auto max-w-none -translate-x-1/2 ${live ? "invisible" : ""}`}
         />
       </picture>
       {load3D && (
@@ -73,7 +74,7 @@ function HeroLogo() {
           <div className="absolute inset-0 lg:-inset-[10%]">
             <LogoModelBackground
               scale={isDesktop ? LOGO_SCALE.desktop : LOGO_SCALE.mobile}
-              className={`transition-opacity duration-700 ${live ? "opacity-100" : "opacity-0"}`}
+              className={live ? "" : "opacity-0"}
               onReady={() => setLive(true)}
             />
           </div>
