@@ -36,7 +36,7 @@ import { models3dCatalog } from "@/data/models3dData";
 import { Model3DLauncher } from "@/components/ui/Model3DLauncher";
 import { siteWalkthroughs } from "@/data/siteWalkthroughs";
 import { SiteWalkthrough } from "@/components/ui/SiteWalkthrough";
-import { ImageSet, PrototypeViewer, RelatedProjects, ScreenWalkthrough } from "@/components/ui/ProjectShowcase";
+import { FilmCuts, ImageSet, PrototypeViewer, RelatedProjects, ScreenWalkthrough } from "@/components/ui/ProjectShowcase";
 import { SEO } from "@/components/common/SEO";
 
 // Icon for each project section heading (matched case-insensitively by title)
@@ -298,6 +298,7 @@ export function ProjectDetailPage() {
         {project.screens?.length > 0 && <WideSection icon={Smartphone} title="Screen By Screen"><ScreenWalkthrough screens={project.screens} title={project.title} /></WideSection>}
         {project.featuresSection && !project.video && <div className="mt-14 max-w-4xl sm:mt-20"><TextSection section={project.featuresSection} /></div>}
         {project.prototype && <WideSection icon={MousePointerClick} title="Try The Prototype"><PrototypeViewer prototype={project.prototype} /></WideSection>}
+        {project.cuts?.length > 0 && <WideSection icon={Clapperboard} title="Another Cut"><FilmCuts cuts={project.cuts} title={project.title} /></WideSection>}
         {project.gallery?.length > 0 && <WideSection icon={Images} title="Gallery"><ImageSet images={project.gallery} /></WideSection>}
         {project.pageNote && (
           <div className="mt-14 flex max-w-4xl items-start gap-3 rounded-2xl border border-black/10 bg-white p-6 sm:mt-20">

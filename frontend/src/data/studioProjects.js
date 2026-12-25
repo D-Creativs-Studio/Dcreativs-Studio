@@ -450,6 +450,16 @@ const studioProjects = [
   }
 ];
 
+// Shorter and reshaped versions of a film, shown further down its page
+const CUTS = {
+  "built-to-be-noticed": [
+    { src: "/project-media/built-to-be-noticed/film-6s.mp4", poster: "/project-media/built-to-be-noticed/poster-6s.webp", width: 1280, height: 720, label: "6-second cut" },
+  ],
+  "rukus-drop-02": [
+    { src: "/project-media/rukus-drop-02/film-square.mp4", poster: "/project-media/rukus-drop-02/poster-square.webp", width: 1080, height: 1080, label: "Square cut", loop: true },
+  ],
+};
+
 // Turns a supplied project into the shape every portfolio page already uses
 function toCaseStudy(project) {
   const { slug, video, cover, card } = project;
@@ -466,7 +476,6 @@ function toCaseStudy(project) {
     image: card.src,
     imageAlt: card.alt,
     cardIsLandscape: card.width / card.height >= 1.5,
-    showOnProfiles: false, // not credited to individual team members
     sections: [
       { title: "The Problem", body: project.problem },
       { title: "The Solution", body: project.solution },
@@ -477,6 +486,7 @@ function toCaseStudy(project) {
     process: project.process,
     screens: project.screens,
     gallery: project.gallery,
+    cuts: CUTS[slug],
     prototype: project.prototype,
     relatedIds: project.related,
     pageNote: project.pageNote,

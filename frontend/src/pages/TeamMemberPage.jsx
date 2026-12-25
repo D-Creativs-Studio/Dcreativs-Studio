@@ -4,14 +4,13 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Mail, Sparkles, Users } from "luci
 import { SEO } from "@/components/common/SEO";
 import { teamMembers } from "@/data/teamData";
 import { servicesData } from "@/data/servicesData";
-import { portfolioCategories } from "@/data/portfolioData";
-import { getFocusServices, getMemberBySlug, getProfileLinks, getStudioWork, isCoFounder, MEMBER_WORK, memberPath } from "@/data/teamProfiles";
+import { getFocusServices, getMemberBySlug, getProfileLinks, isCoFounder, memberPath } from "@/data/teamProfiles";
 
 /* ─────────────────────────────────────────────────────────────────
    Team member profile: an editorial page about one person and their
    place at D’Creativs. Deliberately different from the homepage Team
    accordion: dark hero, quote band, "at the studio" facts, the services
-   they work across, studio work in those areas, and the rest of the team.
+   they work across, and the rest of the team.
    ───────────────────────────────────────────────────────────────── */
 
 const EASE_OUT = [0.16, 1, 0.3, 1];
@@ -101,10 +100,8 @@ export function TeamMemberPage() {
   const firstPoss = /s$/i.test(first) ? `${first}’` : `${first}’s`; // Martins’, Pleasant’s
   const founder = isCoFounder(member);
   const services = getFocusServices(member, servicesData);
-  const work = getStudioWork(member, portfolioCategories);
   // Very long single words (e.g. Chimnaemeiheukwu) get a smaller size so they fit a phone screen
   const longName = Math.max(...member.name.split(/\s+/).map((w) => w.length)) > 12;
-  const hasOwnWork = (MEMBER_WORK[member.id] || []).length > 0;
   const links = getProfileLinks(member);
   const [linkedIn, ...otherLinks] = links;
   const others = teamMembers.filter((m) => m.id !== member.id);
@@ -254,40 +251,7 @@ export function TeamMemberPage() {
         </section>
       )}
 
-      {/* ── 6. Studio work in their areas ───────────────────────── */}
-      {work.length > 0 && (
-        <section aria-labelledby="work-heading" className={`${gutter} py-20 sm:py-28`}>
-          <div className="site-container mx-auto">
-            <Reveal>
-              <h2 id="work-heading" className="type-section-title font-heading font-extrabold text-[#4100F5]">{hasOwnWork ? `${firstPoss} Work` : `Studio Work In ${firstPoss} Areas`}</h2>
-              <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-[#030412]/70">{hasOwnWork ? `A project ${first} worked on at D’Creativs.` : `A D’Creativs project from the disciplines ${first} works across.`}</p>
-            </Reveal>
-            <div className="mt-10 max-w-2xl">
-              {work.map(({ category, project }, i) => (
-                <Reveal key={`${category.slug}-${project.id}`} delay={i * 0.08}>
-                  <Link to={`/works/${category.slug}/${project.id}`} className="group block h-full overflow-hidden rounded-3xl border border-black/[0.08] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#4100F5]/40 hover:shadow-[0_20px_45px_rgba(65,0,245,0.1)]">
-                    <div className="relative aspect-[16/10] overflow-hidden bg-[#0b0b14]">
-                      <img
-                        src={project.cardImageDesktop || project.image}
-                        alt={project.imageAlt || project.title}
-                        loading="lazy"
-                        decoding="async"
-                        className={`absolute inset-0 h-full w-full ${project.imageFit === "contain" ? "object-contain" : "object-cover object-top"} transition-transform duration-700 group-hover:scale-105`}
-                      />
-                    </div>
-                    <div className="p-6">
-                      <p className="font-heading text-xs font-semibold uppercase tracking-widest text-[#4100F5]">{category.name}</p>
-                      <h3 className="mt-2 font-heading text-lg font-bold text-[#030412] group-hover:text-[#4100F5]">{project.title}</h3>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ── 7. Connect ──────────────────────────────────────────── */}
+      {/* ── 6. Connect ──────────────────────────────────────────── */}
       <section aria-labelledby="connect-heading" className={`${gutter} pb-20 sm:pb-28`}>
         <div className="site-container mx-auto">
           <Reveal>

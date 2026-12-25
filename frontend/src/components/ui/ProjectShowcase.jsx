@@ -63,6 +63,27 @@ export function ScreenWalkthrough({ screens, title }) {
   );
 }
 
+/* Other versions of a film, each at its own shape */
+export function FilmCuts({ cuts, title }) {
+  return cuts.map((cut) => (
+    <figure key={cut.src} className={cut.width > cut.height ? "max-w-3xl" : "max-w-[30rem]"}>
+      <video
+        src={cut.src}
+        poster={cut.poster}
+        width={cut.width}
+        height={cut.height}
+        controls
+        playsInline
+        loop={cut.loop}
+        preload="none"
+        aria-label={`${title}, ${cut.label}`}
+        className="block h-auto w-full rounded-2xl border border-black/10 bg-black sm:rounded-3xl"
+      />
+      <figcaption className={caption}>{cut.label}</figcaption>
+    </figure>
+  ));
+}
+
 const button = "inline-flex items-center gap-2 rounded-full bg-[#4100F5] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5212FF]";
 
 /* Runs inside the page on tablets and desktops; on phones it opens in its own tab.
