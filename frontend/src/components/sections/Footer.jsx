@@ -264,14 +264,14 @@ export function Footer() {
             <p>© {currentYear} D’Creativs Studio. All rights reserved.</p>
             <div className="flex items-center gap-4 font-body">
               <a
-                href="#privacy"
+                href="/privacy"
                 className="hover:text-slate-300 transition-colors duration-200"
               >
                 Privacy Policy
               </a>
               <span className="text-slate-700">•</span>
               <a
-                href="#terms"
+                href="/terms"
                 className="hover:text-slate-300 transition-colors duration-200"
               >
                 Terms of Service

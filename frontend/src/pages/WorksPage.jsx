@@ -466,8 +466,31 @@ const LIST_ASPECT = {
   "ai-automations": "aspect-[3/2]",
 };
 
+// The order projects appear in on phones and tablets. Anything not named here follows, in category order.
+const LIST_ORDER = [
+  "web-development/rukus",
+  "web-development/ikarisshoes",
+  "ui-ux-design/kwado",
+  "motion-video/kwado-explainer",
+  "brand-identity/rukus",
+  "motion-video/awdec-recap",
+  "motion-video/built-to-be-noticed",
+  "3d-visual-fx/dream-room-interior",
+  "3d-visual-fx/m4-rifle",
+  "motion-video/dcreativs-brand-intro",
+  "motion-video/rukus-drop-02",
+  "3d-visual-fx/pringles-coca-cola",
+  "ui-ux-design/radia",
+  "3d-visual-fx/chess-set-board",
+  "brand-identity/prince-food-foundation",
+  "brand-identity/duk-global-resources",
+  "web-development/marvel-driving-school",
+  "web-development/the-haven-place",
+];
+const listRank = ({ key }) => (LIST_ORDER.includes(key) ? LIST_ORDER.indexOf(key) : LIST_ORDER.length);
+
 function buildListCards() {
-  return CATEGORY_ORDER.flatMap((slug) => {
+  const cards = CATEGORY_ORDER.flatMap((slug) => {
     const category = portfolioCategories.find((c) => c.slug === slug);
     if (!category) return [];
     const aspect = LIST_ASPECT[slug] || "aspect-[4/3]";
@@ -485,6 +508,7 @@ function buildListCards() {
       top: Boolean(project.cardImage),
     }));
   });
+  return cards.sort((a, b) => listRank(a) - listRank(b));
 }
 
 const listCards = buildListCards();

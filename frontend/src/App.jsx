@@ -15,6 +15,7 @@ const PortfolioCategoryPage = lazy(() => import("@/pages/PortfolioCategoryPage")
 const ProjectDetailPage = lazy(() => import("@/pages/ProjectDetailPage").then((m) => ({ default: m.ProjectDetailPage })));
 const ContactPage = lazy(() => import("@/pages/ContactPage").then((m) => ({ default: m.ContactPage })));
 const ComingSoonPage = lazy(() => import("@/pages/ComingSoonPage").then((m) => ({ default: m.ComingSoonPage })));
+const LegalPage = lazy(() => import("@/pages/LegalPage").then((m) => ({ default: m.LegalPage })));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })));
 
 // Set to false when ready for permanent public unveil
@@ -106,6 +107,8 @@ function AppContent() {
           <Route path="/works/:categoryId" element={<PortfolioCategoryPage />} />
           <Route path="/works/:categoryId/:projectId" element={<ProjectDetailPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy" element={<LegalPage path="/privacy" />} />
+          <Route path="/terms" element={<LegalPage path="/terms" />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

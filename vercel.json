@@ -111,6 +111,14 @@
       "destination": "/contact/index.html"
     },
     {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
       "source": "/works",
       "destination": "/works/index.html"
     },

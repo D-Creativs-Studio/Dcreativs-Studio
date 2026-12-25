@@ -2,6 +2,7 @@ import { servicesData } from "./servicesData.js";
 import { portfolioCategories } from "./portfolioData.js";
 import { teamMembers } from "./teamData.js";
 import { memberPath } from "./teamProfiles.js";
+import { legalPages } from "./legalData.js";
 
 export const SITE_URL = "https://dcreativs.com";
 export const SITE_NAME = "D'Creativs Studio";
@@ -54,6 +55,7 @@ export const seoPages = [
     parent: "/about",
     person: member,
   })),
+  ...legalPages.map(({ path, title, description }) => ({ path, title, description, name: title })),
 ];
 
 const pageMap = new Map(seoPages.map(page => [page.path, page]));

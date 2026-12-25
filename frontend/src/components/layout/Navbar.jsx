@@ -33,7 +33,9 @@ export function Navbar() {
   const [indicator, setIndicator] = useState(null);
   const reducedMotion = useReducedMotion();
   // Resolve subpage selection during render, before scroll effects can run.
-  const routeTab = location.pathname.startsWith("/works") || location.pathname.startsWith("/portfolio")
+  // The legal pages are light and belong to no menu item
+  const isLegalPage = ["/privacy", "/terms"].includes(location.pathname.replace(/\/+$/, ""));
+  const routeTab = isLegalPage ? null : location.pathname.startsWith("/works") || location.pathname.startsWith("/portfolio")
     ? "Portfolio"
     : location.pathname.startsWith("/services") ? "Services"
     : location.pathname.startsWith("/about") || location.pathname.startsWith("/team") ? "About"
@@ -42,7 +44,7 @@ export function Navbar() {
   const selectedTab = !isDesktop && ["Team", "Testimonials", "FAQ"].includes(currentTab)
     ? (currentTab === "FAQ" ? "Contact" : "Portfolio")
     : currentTab;
-  const lightNav = isSubPage ? ["Portfolio", "Services", "About"].includes(routeTab) : isLightSection;
+  const lightNav = isSubPage ? isLegalPage || ["Portfolio", "Services", "About"].includes(routeTab) : isLightSection;
 
   useLayoutEffect(() => {
     const nav = navRef.current;
