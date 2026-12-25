@@ -249,10 +249,10 @@ export function PortfolioCategoryPage() {
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   to={`/works/${category.slug}/${study.id}`}
                   aria-label={`View project: ${study.title}`}
-                  className="group block"
+                  className="group block rounded-3xl"
                 >
                   {/* Phone frame below 1024px, desktop-screen frame from 1024px up */}
-                  <div className={`relative aspect-[390/844] ${study.cardImageDesktop ? "lg:aspect-[16/10]" : ""} w-full overflow-hidden bg-[#EDEDEA]`}>
+                  <div className={`relative aspect-[390/844] ${study.cardImageDesktop ? "lg:aspect-[16/10]" : ""} w-full overflow-hidden rounded-3xl bg-[#EDEDEA]`}>
                     <picture>
                       {study.cardImageDesktop && <source media="(min-width: 1024px)" srcSet={study.cardImageDesktop} />}
                       <img
@@ -379,7 +379,7 @@ export function PortfolioCategoryPage() {
         <div className="mb-24 p-8 sm:p-10 rounded-3xl bg-white border border-black/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div>
-              <span className="text-xs font-heading font-semibold uppercase tracking-widest text-slate-500 block mb-1">
+              <span className="text-xs font-heading font-semibold uppercase tracking-widest text-slate-600 block mb-1">
                 Engineering & Creative Arsenal
               </span>
               <h4 className="font-heading text-xl sm:text-2xl font-bold text-[#030412]">

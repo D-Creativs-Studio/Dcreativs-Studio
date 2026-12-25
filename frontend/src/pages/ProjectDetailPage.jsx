@@ -162,7 +162,7 @@ export function ProjectDetailPage() {
         {/* Mobile & tablet: a second page of the live site, captured at phone size */}
         {project.introImage && !walkthrough && (
           <figure className="mb-12 sm:mb-16 lg:hidden">
-            <div className="relative w-full max-w-[420px] mx-auto aspect-[390/844] overflow-hidden bg-[#EDEDEA] border border-black/10">
+            <div className="relative w-full max-w-[420px] mx-auto aspect-[390/844] overflow-hidden rounded-3xl bg-[#EDEDEA] border border-black/10">
               <img
                 src={project.introImage}
                 alt={project.introImageAlt || project.title}
@@ -170,7 +170,7 @@ export function ProjectDetailPage() {
               />
             </div>
             {project.introImageCaption && (
-              <figcaption className="mt-3 max-w-[420px] mx-auto text-sm text-slate-500">{project.introImageCaption}</figcaption>
+              <figcaption className="mt-3 max-w-[420px] mx-auto text-sm text-slate-600">{project.introImageCaption}</figcaption>
             )}
           </figure>
         )}
@@ -178,7 +178,7 @@ export function ProjectDetailPage() {
         {/* Desktop: a second page of the live site, captured at desktop size */}
         {project.introImageDesktop && !walkthrough && (
           <figure className="mb-16 hidden lg:block">
-            <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#EDEDEA] border border-black/10">
+            <div className="relative w-full aspect-[16/10] overflow-hidden rounded-3xl bg-[#EDEDEA] border border-black/10">
               <img
                 src={project.introImageDesktop}
                 alt={project.introImageAlt?.replace("on mobile", "on desktop") || project.title}
@@ -186,7 +186,7 @@ export function ProjectDetailPage() {
               />
             </div>
             {project.introImageCaption && (
-              <figcaption className="mt-3 text-sm text-slate-500">{project.introImageCaption.replace("mobile view", "desktop view")}</figcaption>
+              <figcaption className="mt-3 text-sm text-slate-600">{project.introImageCaption.replace("mobile view", "desktop view")}</figcaption>
             )}
           </figure>
         )}
@@ -195,7 +195,7 @@ export function ProjectDetailPage() {
         {project.video && (
           <figure className="mb-12 sm:mb-16">
             <div
-              className={`relative mx-auto overflow-hidden border border-black/10 bg-black ${
+              className={`relative mx-auto overflow-hidden rounded-2xl sm:rounded-3xl border border-black/10 bg-black ${
                 project.videoOrientation === "portrait" ? "w-full max-w-[420px] aspect-[9/16]" : "w-full aspect-video"
               }`}
             >
@@ -214,7 +214,7 @@ export function ProjectDetailPage() {
 
         <figure className={`mb-12 sm:mb-16 ${project.video || project.introImageDesktop || project.miniBrief || walkthrough || model ? "hidden" : project.introImage ? "hidden lg:block" : ""}`}>
           <img src={project.image} alt={project.imageAlt || project.title} loading="lazy" decoding="async" className={`block w-full h-auto rounded-2xl sm:rounded-3xl border border-black/10 ${project.imageCaption ? "max-h-[680px] object-contain bg-white" : ""}`} />
-          {project.imageCaption && <figcaption className="mt-3 text-sm text-slate-500">{project.imageCaption}</figcaption>}
+          {project.imageCaption && <figcaption className="mt-3 text-sm text-slate-600">{project.imageCaption}</figcaption>}
         </figure>
 
         <div className="max-w-4xl">
@@ -323,7 +323,7 @@ export function ProjectDetailPage() {
                 {nextProject.type && <p className="mt-3 text-slate-600 text-base sm:text-lg">{nextProject.type}</p>}
               </div>
 
-              <div className={`relative w-full overflow-hidden bg-[#EDEDEA] border border-black/10 ${nextProject.cardImage ? "aspect-[4/5] sm:aspect-[3/2] lg:aspect-[16/10]" : "aspect-[16/10]"}`}>
+              <div className={`relative w-full overflow-hidden rounded-3xl bg-[#EDEDEA] border border-black/10 ${nextProject.cardImage ? "aspect-[4/5] sm:aspect-[3/2] lg:aspect-[16/10]" : "aspect-[16/10]"}`}>
                 <picture>
                   {nextProject.cardImageDesktop && <source media="(min-width: 1024px)" srcSet={nextProject.cardImageDesktop} />}
                   <img

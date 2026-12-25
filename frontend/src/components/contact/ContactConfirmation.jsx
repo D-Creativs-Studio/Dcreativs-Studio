@@ -7,7 +7,7 @@ export function ContactConfirmation({ data, simulated, headingRef }) {
     <>
       <div className="contact-receipt-status">
         <span className="contact-receipt-check">
-          <Check size={17} strokeWidth={1.8} aria-hidden="true" />
+          <Check size={22} strokeWidth={2.4} aria-hidden="true" />
         </span>
         <span>{simulated ? 'Enquiry preview' : 'Enquiry received'}</span>
       </div>
@@ -46,7 +46,7 @@ export function ContactConfirmation({ data, simulated, headingRef }) {
 
       <div className="contact-receipt-next">
         <span className="contact-receipt-next-icon" aria-hidden="true">
-          <ArrowRight size={16} />
+          <ArrowRight size={20} />
         </span>
         <div>
           <h3>{simulated ? 'Preview only' : 'What happens next'}</h3>
@@ -66,7 +66,7 @@ export function ContactConfirmation({ data, simulated, headingRef }) {
       <div className="contact-success-actions">
         <Link to="/works" className="contact-primary">
           View our work
-          <ArrowUpRight size={16} aria-hidden="true" />
+          <ArrowUpRight size={20} aria-hidden="true" />
         </Link>
         <Link to="/" className="contact-home-link">
           Back to home

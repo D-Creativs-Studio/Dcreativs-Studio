@@ -6,7 +6,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative w-full bg-[#000422] text-white pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 lg:pb-28 overflow-hidden select-none"
+      className="relative w-full bg-[#000422] text-white pt-24 sm:pt-32 lg:pt-36 pb-16 md:pb-10 overflow-hidden select-none"
     >
       {/* ── Background Film Grain Overlay ───────────────────────── */}
       <div className="absolute inset-0 bg-grain pointer-events-none z-10 opacity-30" />

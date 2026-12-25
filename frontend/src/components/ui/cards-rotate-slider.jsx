@@ -361,7 +361,7 @@ export default function CardsRotateSlider({
               ref={(element) => {
                 wrappersRef.current[index] = element;
               }}
-              className="pointer-events-none relative flex h-[50vh] w-[40vw] shrink-0 items-center justify-center max-[1025px]:h-[46vh] max-[1025px]:w-[58vw] max-md:h-[60vh] max-md:w-[86vw]"
+              className="pointer-events-none relative flex h-[50vh] w-[40vw] shrink-0 items-center justify-center max-[1025px]:h-[46vh] max-[1025px]:w-[58vw] max-md:h-[60vh] max-md:w-[86vw] [@media(max-height:500px)]:h-[66vh]"
               style={{ transformStyle: "preserve-3d" }}
             >
               <RotationCard
@@ -416,7 +416,7 @@ const RotationCard = forwardRef(({ src, index, total, text, subtitle, tags, slug
       </div>
 
       {showCaptions && (
-        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-end p-4 sm:p-6 md:p-8">
+        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-end p-4 sm:p-6 md:p-8 [@media(max-height:500px)]:p-4">
           <div className="mb-2 flex items-center justify-end">
             <span className="rounded-full bg-[#4100F5]/30 group-hover:bg-[#4100F5] border border-[#4100F5]/60 group-hover:border-white px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-xs font-heading text-white transition-all duration-300 flex items-center gap-1">
               View Service →
@@ -425,7 +425,7 @@ const RotationCard = forwardRef(({ src, index, total, text, subtitle, tags, slug
 
           {text && (
             <h3
-              className="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white mb-1.5 sm:mb-2 group-hover:text-[#C4B5FD] transition-colors duration-300"
+              className="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-4xl [@media(max-height:500px)]:text-2xl text-white mb-1.5 sm:mb-2 group-hover:text-[#C4B5FD] transition-colors duration-300"
               style={{
                 color: textColor,
                 textShadow: "0 0.15vw 0.35vw rgba(0,0,0,0.5)",
@@ -436,7 +436,7 @@ const RotationCard = forwardRef(({ src, index, total, text, subtitle, tags, slug
           )}
 
           {subtitle && (
-            <p className="font-body text-[11px] sm:text-xs md:text-sm text-slate-300 leading-snug sm:leading-relaxed mb-3 sm:mb-4 max-w-lg line-clamp-3">
+            <p className="font-body text-[11px] sm:text-xs md:text-sm text-slate-300 leading-snug sm:leading-relaxed mb-3 sm:mb-4 max-w-lg line-clamp-3 [@media(max-height:500px)]:line-clamp-2">
               {subtitle}
             </p>
           )}

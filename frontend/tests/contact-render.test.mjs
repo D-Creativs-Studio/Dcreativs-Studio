@@ -40,10 +40,10 @@ test('initial page shows one short form with all essentials and a direct email a
   assert.doesNotMatch(html, /Step <strong>|contact-progress-track|<canvas|\$3,000|contact-artwork|<select/);
 });
 
-test('only four fields are required and additional details are collapsed by default', () => {
+test('only the essential fields are required and additional details are collapsed by default', () => {
   const tree = ContactEnquiryFields({ data: initialContactForm, onChange() {}, errors: {} });
   const controls = [...elements(tree, 'input'), ...elements(tree, 'select'), ...elements(tree, 'textarea')];
-  assert.deepEqual(controls.filter(control => control.props.required).map(control => control.props.name).sort(), ['email', 'message', 'name', 'selectedServices']);
+  assert.deepEqual(controls.filter(control => control.props.required).map(control => control.props.name).sort(), ['email', 'message', 'name']);
   for (const name of ['budget', 'timeline', 'company', 'phone']) assert.ok(!controls.find(control => control.props.name === name).props.required);
   assert.equal(elements(tree, 'details')[0].props.open, undefined);
   const trap = controls.find(control => control.props.name === 'website_trap');
@@ -57,8 +57,15 @@ test('each field retains its value and emits edits, including an undecided servi
   const tree = ContactEnquiryFields({ data, onChange: (...args) => { change = args; }, errors: {} });
   assert.equal(elements(tree, 'input').find(control => control.props.name === 'budget').props.value, 'NGN 500000');
   const services = elements(tree, 'input').filter(control => control.props.name === 'selectedServices');
-  assert.ok(services.every(control => control.props.type === 'radio'));
+  assert.ok(services.every(control => control.props.type === 'checkbox'));
   services.find(control => control.props.value === 'Not sure yet').props.onChange();
+  assert.deepEqual(change, ['selectedServices', ['Not sure yet']]);
+  const picked = { ...data, selectedServices: ['Brand Identity & Design'] };
+  const withService = ContactEnquiryFields({ data: picked, onChange: (...args) => { change = args; }, errors: {} });
+  const pick = value => elements(withService, 'input').find(control => control.props.value === value).props.onChange();
+  pick('Motion & Video');
+  assert.deepEqual(change, ['selectedServices', ['Brand Identity & Design', 'Motion & Video']]);
+  pick('Not sure yet');
   assert.deepEqual(change, ['selectedServices', ['Not sure yet']]);
   elements(tree, 'textarea')[0].props.onChange({ target: { value: 'An online store.' } });
   assert.deepEqual(change, ['message', 'An online store.']);

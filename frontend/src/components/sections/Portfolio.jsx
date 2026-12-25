@@ -149,14 +149,13 @@ export function Portfolio() {
           <Link
             ref={cardAreaRef}
             to="/works"
-            aria-label="Explore Full Portfolio Index"
             onMouseEnter={(e) => {
               setIsHovered(true);
               handleMouseMove(e);
             }}
             onMouseMove={handleMouseMove}
             onMouseLeave={() => setIsHovered(false)}
-            className="group relative block w-[68vw] sm:w-[44vw] md:w-[32vw] lg:w-[24vw] min-w-[240px] max-w-[380px] aspect-[3/4.2] z-10 cursor-none overflow-visible"
+            className="group relative block w-[68vw] sm:w-[44vw] md:w-[32vw] lg:w-[24vw] min-w-[240px] max-w-[380px] [@media(max-height:500px)]:w-[40vh] [@media(max-height:500px)]:min-w-0 aspect-[3/4.2] z-10 cursor-none overflow-visible"
           >
             {stackLayers.map((layer) => {
               const currentRotate = isHovered ? layer.hoverRotate : layer.baseRotate;
@@ -186,9 +185,12 @@ export function Portfolio() {
                   ) : (
                     <img
                       src={layer.image}
-                      alt={layer.title}
+                      alt="" // decorative: the link is named by its "Curated Works, Explore Portfolio" text
                       className={`w-full h-full object-cover ${layer.imageTop ? "object-top" : ""} select-none pointer-events-none`}
+                      width="600"
+                      height="840"
                       loading="lazy"
+                      decoding="async"
                     />
                   )}
 
@@ -235,7 +237,7 @@ export function Portfolio() {
           </Link>
 
           {/* ── Giant Base Typography: "PORTFOLIO" Directly Under The Stacked Cards ── */}
-          <div className="relative mt-6 sm:-mt-24 md:-mt-28 pointer-events-none select-none z-0 w-full leading-none">
+          <div className="relative mt-6 sm:-mt-24 md:-mt-28 [@media(max-height:500px)]:-mt-14 pointer-events-none select-none z-0 w-full leading-none">
             <h2 className="flex items-baseline justify-center w-full font-heading font-black text-[14vw] sm:text-[15vw] md:text-[16vw] lg:text-[17vw] text-[#885FFF] leading-none tracking-[-0.06em]" aria-hidden="true">
               PORTFOLIO
             </h2>

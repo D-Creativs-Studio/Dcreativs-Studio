@@ -1,5 +1,38 @@
 @import "tailwindcss";
 
+/* Sora variable font (weights 300-800), self-hosted so no other domain delays the first paint */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fonts/sora-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fonts/sora-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Shown for the moment before Sora arrives: a system font scaled to Sora's width, so text does not
+   re-wrap or jump when it swaps (Arial on Windows / Apple, Roboto on Android) */
+@font-face {
+  font-family: 'Sora Fallback';
+  font-weight: 300 500;
+  src: local('Arial'), local('Roboto');
+  size-adjust: 113%;
+}
+@font-face {
+  font-family: 'Sora Fallback';
+  font-weight: 600 800;
+  src: local('Arial Bold'), local('Roboto Bold'), local('Arial');
+  size-adjust: 116%;
+}
+
 :root {
   --page-gutter: clamp(1rem, 4vw, 5rem);
 }
@@ -18,12 +51,12 @@
   --color-lilac: #885FFF;
   --color-brand-white: #FFFFFF;
 
-  --font-sora: 'Sora', sans-serif;
+  --font-sora: 'Sora', 'Sora Fallback', sans-serif;
   --font-raleway: 'Raleway', sans-serif;
-  --font-heading: 'Sora', sans-serif;
-  --font-body: 'Sora', sans-serif;
+  --font-heading: 'Sora', 'Sora Fallback', sans-serif;
+  --font-body: 'Sora', 'Sora Fallback', sans-serif;
   
-  font-family: 'Sora', sans-serif;
+  font-family: 'Sora', 'Sora Fallback', sans-serif;
   line-height: 1.5;
   font-weight: 400;
   color-scheme: dark;
@@ -37,17 +70,17 @@
   --color-lilac: #885FFF;
   --color-brand-white: #FFFFFF;
 
-  --font-sora: 'Sora', sans-serif;
+  --font-sora: 'Sora', 'Sora Fallback', sans-serif;
   --font-raleway: 'Raleway', sans-serif;
-  --font-heading: 'Sora', sans-serif;
-  --font-body: 'Sora', sans-serif;
+  --font-heading: 'Sora', 'Sora Fallback', sans-serif;
+  --font-body: 'Sora', 'Sora Fallback', sans-serif;
 }
 
 /* Typography: Sora everywhere; headings are told apart by weight (bold/extra bold) and size.
    :not(#title) leaves the footer's D'Creativs wordmark to its own rule, and the ID-level
    specificity lets this rule win over component font classes on headings. */
 :is(h1, h2, h3, h4, h5, h6):not(#title) {
-  font-family: 'Sora', sans-serif;
+  font-family: 'Sora', 'Sora Fallback', sans-serif;
   /* Every heading is title case: each word capitalised */
   text-transform: capitalize;
 }
@@ -83,7 +116,7 @@ body {
   min-height: 100vh;
   background-color: #000422;
   color: #ffffff;
-  font-family: 'Sora', sans-serif;
+  font-family: 'Sora', 'Sora Fallback', sans-serif;
   overflow-x: clip;
   max-width: 100vw;
 }
@@ -137,35 +170,11 @@ body {
   --animation-iteration: infinite;
 }
 
-/* ── Keyframes for sequential subtitle animation ────────────────── */
+/* ── Footer star drift ────────────────── */
 
 @keyframes animStar {
   from { transform: translateY(0px); }
   to   { transform: translateY(-2000px); }
-}
-
-@keyframes animGravity {
-  0%          { transform: translateY(-16px); opacity: 0; filter: blur(4px); }
-  25%, 80%    { transform: translateY(0px); opacity: 1; filter: blur(0px); }
-  92%, 100%   { transform: translateY(-8px); opacity: 0; filter: blur(2px); }
-}
-
-@keyframes animDont {
-  0%, 15%     { transform: translateY(-16px); opacity: 0; filter: blur(4px); }
-  35%, 80%    { transform: translateY(0px); opacity: 1; filter: blur(0px); }
-  92%, 100%   { transform: translateY(-8px); opacity: 0; filter: blur(2px); }
-}
-
-@keyframes animLet {
-  0%, 25%     { transform: translateY(-16px); opacity: 0; filter: blur(4px); }
-  45%, 80%    { transform: translateY(0px); opacity: 1; filter: blur(0px); }
-  92%, 100%   { transform: translateY(-8px); opacity: 0; filter: blur(2px); }
-}
-
-@keyframes animGo {
-  0%, 35%     { transform: translateY(-16px); opacity: 0; filter: blur(4px); }
-  55%, 80%    { transform: translateY(0px); opacity: 1; filter: blur(0px); }
-  92%, 100%   { transform: translateY(-8px); opacity: 0; filter: blur(2px); }
 }
 
 /* ── Marquee Keyframes ───────────────────────────────────────────── */
@@ -216,7 +225,8 @@ body {
 .cosmic-parallax-container {
   position: relative;
   width: 100%;
-  height: 780px;
+  /* As tall as the wordmark, plus room above it for the planet's curve */
+  padding-top: 22.5rem;
   background: radial-gradient(ellipse at 50% 100%, #0d1536 0%, #000422 75%);
   overflow: hidden;
   display: flex;
@@ -303,7 +313,7 @@ body {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 520px;
+  height: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -324,7 +334,7 @@ body {
 
 #earth {
   position: absolute;
-  bottom: -2020px;
+  top: 11rem;
   left: 50%;
   transform: translate3d(-50%, 0, 0);
   width: 2500px;
@@ -345,51 +355,11 @@ body {
   z-index: 2;
 }
 
-/* ── Content Wrapper (Flex Column Layout) ─────────────────────── */
-
-/* Hold 1-0-1-0 for 2.5s, reveal the delayed pair over 1.5s,
-   then hold all four before the next slow cycle. Opacity keeps spacing stable. */
-@keyframes cosmic-subtitle-first {
-  0%, 65%, 100% { opacity: 1; transform: translateY(0); }
-  80%, 90% { opacity: 0; transform: translateY(6px); }
-}
-
-@keyframes cosmic-subtitle-delayed {
-  0%, 25%, 80%, 100% { opacity: 0; transform: translateY(6px); }
-  40%, 65% { opacity: 1; transform: translateY(0); }
-}
-
-.cosmic-subtitle-word {
-  animation-duration: 10s;
-  animation-timing-function: ease-in-out;
-  animation-fill-mode: forwards;
-}
-
-.cosmic-subtitle-word-first { animation-name: cosmic-subtitle-first; }
-.cosmic-subtitle-word-delayed { animation-name: cosmic-subtitle-delayed; }
-
-@media (prefers-reduced-motion: reduce) {
-  .cosmic-subtitle-word { animation: none; opacity: 1; transform: none; }
-}
-
-.cosmic-content-wrapper {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  width: 100%;
-  max-width: 100%;
-  gap: 1.5rem;
-  padding: 0 0.5rem 0.5rem 0.5rem;
-}
-
 /* ── Heading ───────────────────────────────────────────────────── */
 
 #title {
   position: relative;
-  font-family: 'Sora', sans-serif;
+  font-family: 'Sora', 'Sora Fallback', sans-serif;
   font-size: clamp(2.8rem, 13.5vw, 6.5rem);
   font-weight: 900;
   letter-spacing: -0.04em;
@@ -417,43 +387,6 @@ body {
   }
 }
 
-
-/* ── Subtitle ──────────────────────────────────────────────────── */
-
-#subtitle {
-  position: relative;
-  font-family: 'Sora', sans-serif;
-  font-size: clamp(0.75rem, 1.8vw, 0.95rem);
-  font-weight: 700;
-  letter-spacing: 0.35em;
-  color: #c4b5fd;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-}
-
-/* Subtitle part animations */
-.subtitle-part-1 {
-  display: inline-block;
-  animation: animGravity 8s ease-in-out var(--animation-iteration);
-}
-.subtitle-part-2 {
-  display: inline-block;
-  animation: animDont 8s ease-in-out var(--animation-iteration);
-}
-.subtitle-part-3 {
-  display: inline-block;
-  animation: animLet 8s ease-in-out var(--animation-iteration);
-}
-.subtitle-part-4 {
-  display: inline-block;
-  animation: animGo 8s ease-in-out var(--animation-iteration);
-}
 
 /* ── Film Grain Noise Overlay ────────────────────────────── */
 .bg-grain {
@@ -571,4 +504,60 @@ body {
   user-select: none;
   -webkit-touch-callout: none;
   -webkit-user-drag: none;
+}
+
+/* ── Home hero headline ─────────────────────────────────────────── */
+.hero-title {
+  --hero-size: clamp(4rem, 19vw, 11rem);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: max-content;
+  max-width: 100%;
+  font-weight: 800;
+  text-align: left;
+  white-space: nowrap;
+}
+@media (min-width: 1024px) {
+  /* Also limited by height, so the buttons stay on screen on short laptops */
+  .hero-title {
+    --hero-size: clamp(6rem, min(12.6vw, 25vh), 15rem);
+    --hero-fade: #45454f;
+    margin-left: calc(var(--hero-size) * -0.045); /* letters line up with the text and buttons below */
+  }
+}
+.hero-title-top,
+.hero-title-bottom {
+  display: block;
+  letter-spacing: -0.055em;
+  /* Room for the last letter, which negative spacing pushes past the box */
+  padding-right: 0.055em;
+}
+.hero-title-top {
+  font-size: calc(var(--hero-size) * 0.861);
+  line-height: 0.98;
+  color: transparent;
+  background: linear-gradient(90deg, var(--hero-fade, #6d6d78) 0%, #a3a3ab 32%, #ffffff 48%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* White text with a thin white outline, covered by the purple gradient so only the outline shows */
+.hero-title-bottom {
+  position: relative;
+  margin-top: -0.115em; /* sits close under the top line */
+  font-size: var(--hero-size);
+  line-height: 0.94;
+  color: #ffffff;
+  -webkit-text-stroke: 2.5px #ffffff;
+}
+.hero-title-bottom::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  background: linear-gradient(90deg, #885FFF 0%, #4100F5 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
 }

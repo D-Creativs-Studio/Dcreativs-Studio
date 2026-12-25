@@ -236,7 +236,7 @@ export function SiteWalkthrough({ title, pages }) {
           </button>
         </div>
       </div>
-      <p className="mt-3 text-sm text-slate-500">
+      <p className="mt-3 text-sm text-slate-600">
         A guided tour of the live site. It plays on its own; scroll inside it, pick a page, or switch to the phone view to explore.
       </p>
     </section>

@@ -113,7 +113,6 @@ export function Footer() {
       <div className="hidden md:block">
         <CosmicParallaxBg
           head="D’Creativs"
-          text="Creative, Bold, Impactful, Unforgettable"
           loop={true}
         />
       </div>

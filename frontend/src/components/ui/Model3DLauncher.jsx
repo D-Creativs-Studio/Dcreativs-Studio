@@ -45,7 +45,7 @@ export function Model3DLauncher({ model }) {
           </span>
         </span>
       </button>
-      <figcaption className="mt-3 text-sm text-slate-500">
+      <figcaption className="mt-3 text-sm text-slate-600">
         Rotate, zoom and inspect the model, its materials and wireframe in the interactive viewer.
       </figcaption>
 

@@ -1,13 +1,40 @@
+import { lazy, Suspense, useLayoutEffect, useRef } from "react";
 import { SEO } from "@/components/common/SEO";
-import { BackgroundPaths } from "@/components/ui/background-paths";
-import { HeroBlockTitle } from "@/components/ui/hero-block-title";
+import { HomeHero } from "@/components/sections/HomeHero";
 import { About } from "@/components/sections/About";
-import { Services } from "@/components/sections/Services";
-import { Portfolio } from "@/components/sections/Portfolio";
-import { Team } from "@/components/sections/Team";
-import { Contact } from "@/components/sections/Contact";
-import { FAQ } from "@/components/sections/FAQ";
-import { Testimonials } from "@/components/sections/Testimonials";
+
+const HomeSections = lazy(() => import("@/components/sections/HomeSections"));
+
+/* The hero stays pinned while the About section slides up over it like a curtain.
+   When the hero is taller than the screen (short phones, landscape) it scrolls to its end first. */
+function HeroCurtain() {
+  const heroRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const hero = heroRef.current;
+    const measure = () => hero.style.setProperty("--hero-height", `${hero.offsetHeight}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <>
+      {/* The extra screen of height keeps the hero pinned exactly until it is covered. After that it
+          scrolls away, which also lets the 3D logo stop rendering. */}
+      <div className="relative z-0">
+        <div ref={heroRef} className="sticky top-[min(0px,calc(100svh-var(--hero-height,100svh)))]">
+          <HomeHero />
+        </div>
+        <div aria-hidden="true" className="h-[100svh]" />
+      </div>
+      <div className="relative z-10 -mt-[100svh] flex min-h-screen flex-col justify-center overflow-hidden rounded-t-[2rem] bg-[#F8F8F6] shadow-[0_-30px_80px_rgba(2,1,12,0.55)] sm:rounded-t-[3rem]">
+        <About />
+      </div>
+    </>
+  );
+}
 
 export function HomePage() {
   return (
@@ -16,18 +43,10 @@ export function HomePage() {
         title="Digital Experience & Brand Innovation"
         description="D'Creativs Studio crafts bespoke digital experiences, high-performance web platforms, 3D motion graphics, and scalable brand identity systems that captivate and convert."
       />
-      <BackgroundPaths 
-        title={<HeroBlockTitle top="Built To Be" bottom="Noticed." />}
-        subtitle="We turn ideas into brands, websites and experiences people remember, then help your business grow through content, strategy and smart automations."
-      />
-      <About />
-      <Services />
-      <Portfolio />
-      <Team />
-      <Testimonials />
-      <FAQ />
-      <Contact />
+      <HeroCurtain />
+      <Suspense fallback={<div className="min-h-screen bg-[#030412]" />}>
+        <HomeSections />
+      </Suspense>
     </>
   );
 }
-

@@ -1,19 +1,21 @@
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/layout/Navbar";
 import { HomePage } from "@/pages/HomePage";
-import { AboutPage } from "@/pages/AboutPage";
-import { TeamMemberPage } from "@/pages/TeamMemberPage";
-import { ServiceDetailPage } from "@/pages/ServiceDetailPage";
-import { WorksPage } from "@/pages/WorksPage";
-import { PortfolioCategoryPage } from "@/pages/PortfolioCategoryPage";
-import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
-import { ContactPage } from "@/pages/ContactPage";
-import { ComingSoonPage } from "@/pages/ComingSoonPage";
-import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ScrollToTop } from "@/components/utils/ScrollToTop";
 import { Footer } from "@/components/sections/Footer";
 import { Lock } from "lucide-react";
+
+// The home page ships in the main bundle; every other page downloads when it is visited
+const AboutPage = lazy(() => import("@/pages/AboutPage").then((m) => ({ default: m.AboutPage })));
+const TeamMemberPage = lazy(() => import("@/pages/TeamMemberPage").then((m) => ({ default: m.TeamMemberPage })));
+const ServiceDetailPage = lazy(() => import("@/pages/ServiceDetailPage").then((m) => ({ default: m.ServiceDetailPage })));
+const WorksPage = lazy(() => import("@/pages/WorksPage").then((m) => ({ default: m.WorksPage })));
+const PortfolioCategoryPage = lazy(() => import("@/pages/PortfolioCategoryPage").then((m) => ({ default: m.PortfolioCategoryPage })));
+const ProjectDetailPage = lazy(() => import("@/pages/ProjectDetailPage").then((m) => ({ default: m.ProjectDetailPage })));
+const ContactPage = lazy(() => import("@/pages/ContactPage").then((m) => ({ default: m.ContactPage })));
+const ComingSoonPage = lazy(() => import("@/pages/ComingSoonPage").then((m) => ({ default: m.ComingSoonPage })));
+const NotFoundPage = lazy(() => import("@/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })));
 
 // Set to false when ready for permanent public unveil
 const COMING_SOON_ACTIVE = false;
@@ -69,7 +71,7 @@ function AppContent() {
 
   // If Coming Soon is active and visitor is not in authorized preview mode
   if (COMING_SOON_ACTIVE && !isPreviewUnlocked) {
-    return <ComingSoonPage onUnlockPreview={handleUnlock} />;
+    return <Suspense fallback={null}><ComingSoonPage onUnlockPreview={handleUnlock} /></Suspense>;
   }
 
   const isWorksCanvas = location.pathname === "/works";
@@ -92,19 +94,21 @@ function AppContent() {
       )}
 
       <Navbar />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        {/* Team: the list lives on the About page; each member has a full profile page */}
-        <Route path="/team" element={<Navigate to={{ pathname: "/about", hash: "#team" }} replace />} />
-        <Route path="/team/:memberSlug" element={<TeamMemberPage />} />
-        <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
-        <Route path="/works" element={<WorksPage />} />
-        <Route path="/works/:categoryId" element={<PortfolioCategoryPage />} />
-        <Route path="/works/:categoryId/:projectId" element={<ProjectDetailPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+      <Suspense fallback={<div className="min-h-screen" />}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          {/* Team: the list lives on the About page; each member has a full profile page */}
+          <Route path="/team" element={<Navigate to={{ pathname: "/about", hash: "#team" }} replace />} />
+          <Route path="/team/:memberSlug" element={<TeamMemberPage />} />
+          <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
+          <Route path="/works" element={<WorksPage />} />
+          <Route path="/works/:categoryId" element={<PortfolioCategoryPage />} />
+          <Route path="/works/:categoryId/:projectId" element={<ProjectDetailPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
       {!isWorksCanvas && !isContactPage && <Footer />}
     </main>
   );

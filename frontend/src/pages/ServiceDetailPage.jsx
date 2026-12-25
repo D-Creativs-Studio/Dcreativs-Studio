@@ -20,11 +20,22 @@ function getRelatedProject(serviceSlug) {
   return { category, project };
 }
 
+// Frame shape per category, matched to the artwork so nothing is cropped or stretched as screens widen
+const RELATED_ASPECT = {
+  "web-development": "aspect-[16/10]",
+  "brand-identity": "aspect-[16/9]",
+  "motion-video": "aspect-[16/9]",
+  "3d-visual-fx": "aspect-[4/3]",
+  "ai-automations": "aspect-[3/2]",
+};
+
 function RelatedProject({ serviceSlug }) {
   const related = getRelatedProject(serviceSlug);
   if (!related) return null;
   const { category, project } = related;
   const image = project.cardImageDesktop || project.image;
+  const portrait = project.videoOrientation === "portrait";
+  const contain = portrait || project.imageFit === "contain";
   return (
     <section aria-labelledby="related-work-heading" className="mb-16">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -40,13 +51,15 @@ function RelatedProject({ serviceSlug }) {
         to={`/works/${category.slug}/${project.id}`}
         className="group grid overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition-all duration-300 hover:border-[#4100F5]/40 hover:shadow-[0_15px_40px_rgba(65,0,245,0.08)] md:grid-cols-2"
       >
-        <div className="relative aspect-[16/10] overflow-hidden bg-[#0b0b14] md:aspect-auto md:min-h-[280px]">
+        <div className={`relative w-full self-stretch overflow-hidden bg-[#0b0b14] ${RELATED_ASPECT[category.slug] || "aspect-[16/10]"}`}>
+          {/* Vertical posters are shown whole, over a blurred copy of themselves */}
+          {portrait && <img src={image} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl" />}
           <img
             src={image}
             alt={project.imageAlt || project.title}
             loading="lazy"
             decoding="async"
-            className={`absolute inset-0 h-full w-full ${project.imageFit === "contain" ? "object-contain" : "object-cover object-top"} transition-transform duration-700 group-hover:scale-[1.04]`}
+            className={`absolute inset-0 h-full w-full ${contain && !project.cardImageDesktop ? "object-contain" : "object-cover object-top"} transition-transform duration-700 group-hover:scale-[1.04]`}
           />
         </div>
         <div className="flex flex-col justify-center gap-3 p-6 sm:p-8">

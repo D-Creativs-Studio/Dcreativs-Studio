@@ -45,15 +45,16 @@ function SocialIcon({ name }) {
   );
 }
 
-function Reveal({ children, delay = 0, className = "", onView = true }) {
+function Reveal({ children, delay = 0, className = "", onView = true, as = "div" }) {
+  const Tag = motion[as];
   const reduce = useReducedMotion();
   const motionProps = onView
     ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "0px 0px -60px 0px" } }
     : { animate: { opacity: 1, y: 0 } };
   return (
-    <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 26 }} {...motionProps} transition={{ duration: 0.75, delay, ease: EASE_OUT }}>
+    <Tag className={className} initial={reduce ? false : { opacity: 0, y: 26 }} {...motionProps} transition={{ duration: 0.75, delay, ease: EASE_OUT }}>
       {children}
-    </motion.div>
+    </Tag>
   );
 }
 
@@ -65,8 +66,8 @@ function Portrait({ member, className = "" }) {
           src={member.image}
           alt={member.name}
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: member.imagePosition || "center top" }}
+          className="absolute inset-0 h-full w-full object-cover [object-position:var(--focus)] lg:[object-position:var(--focus-wide)]"
+          style={{ "--focus": member.imagePosition || "center top", "--focus-wide": member.imagePositionWide || member.imagePosition || "center top" }}
         />
       ) : (
         <div role="img" aria-label={`${member.name} (photo coming soon)`} className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#4100F5] via-[#2a0f8f] to-[#0a0624]">
@@ -123,27 +124,29 @@ export function TeamMemberPage() {
       />
 
       {/* ── 1. Dark hero: name, role and portrait ───────────────── */}
-      <header className={`${gutter} relative overflow-clip bg-[#000422] pt-28 pb-16 text-white sm:pt-36 sm:pb-24`}>
+      <header className={`${gutter} relative overflow-clip bg-[#000422] pt-28 pb-16 text-white sm:pt-36 sm:pb-24 lg:pt-28 lg:pb-20`}>
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full bg-[#4100F5]/30 blur-[140px]" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full bg-[#885FFF]/15 blur-[130px]" />
         <div className="site-container relative mx-auto">
           <Link
             to={{ pathname: "/about", hash: "#team" }}
-            className={`mb-10 ${purpleBtn}`}
+            className={`mb-10 lg:mb-8 ${purpleBtn}`}
           >
             <ArrowLeft className="h-4 w-4" /> Back to the team
           </Link>
 
-          <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-10 lg:grid-cols-12 lg:gap-16">
-            <Reveal onView={false} className="order-2 min-w-0 lg:order-1 lg:col-span-7">
+          {/* Desktop: the portrait stretches to the text column, so its top lines up with the badge
+              and its bottom with the buttons, on the same grid columns as the card below */}
+          <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-16">
+            <Reveal onView={false} className="order-2 min-w-0 lg:order-1 lg:col-span-7 lg:flex lg:flex-col lg:items-start">
               <p className={`${eyebrow} mb-5 inline-flex items-center gap-2 rounded-full bg-[#4100F5]/25 px-4 py-2 text-[#C4B5FD]`}>
                 {founder ? <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> : <Users className="h-3.5 w-3.5" aria-hidden="true" />}
                 {founder ? "Co-founder of D’Creativs" : "D’Creativs core team"}
               </p>
-              <h1 className={`font-heading font-extrabold leading-[1.02] tracking-tight [overflow-wrap:anywhere] ${longName ? "text-[clamp(1.875rem,6.5vw,5.5rem)]" : "text-[clamp(2.25rem,7vw,6rem)]"} text-white`}>{member.name}</h1>
+              <h1 className={`font-heading font-extrabold leading-[1.02] tracking-tight [overflow-wrap:anywhere] ${longName ? "text-[clamp(1.875rem,6.5vw,5.5rem)] lg:text-[clamp(3rem,4.6vw,5rem)]" : "text-[clamp(2.25rem,7vw,6rem)]"} text-white`}>{member.name}</h1>
               <p className="mt-5 font-heading text-xl font-semibold text-[#885FFF] sm:text-2xl">{member.role}</p>
               {member.discipline && <p className="mt-2 font-body text-base text-white/70">{member.discipline}</p>}
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
                 <a href={linkedIn.href} target="_blank" rel="noopener noreferrer" className={purpleBtn}>
                   <SocialIcon name="linkedin" /> {linkedIn.label}
                   <span className="sr-only"> (opens in a new tab)</span>
@@ -153,8 +156,8 @@ export function TeamMemberPage() {
                 </Link>
               </div>
             </Reveal>
-            <Reveal onView={false} delay={0.1} className="order-1 lg:order-2 lg:col-span-5">
-              <Portrait member={member} className="mx-auto aspect-[4/5] w-full max-w-sm rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(65,0,245,0.6)] ring-1 ring-white/10 lg:max-w-none" />
+            <Reveal onView={false} delay={0.1} className="order-1 lg:order-2 lg:col-span-5 lg:h-full">
+              <Portrait member={member} className="mx-auto aspect-[4/5] w-full max-w-sm rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(65,0,245,0.6)] ring-1 ring-white/10 lg:aspect-auto lg:h-full lg:min-h-[24rem] 2xl:min-h-[28rem] lg:max-w-none" />
             </Reveal>
           </div>
         </div>
@@ -209,11 +212,11 @@ export function TeamMemberPage() {
             </Reveal>
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {member.skills.map((skill, i) => (
-                <Reveal key={skill} delay={i * 0.06}>
-                  <li className="flex h-full flex-col justify-between gap-6 rounded-3xl border border-[#4100F5]/15 bg-white p-6 transition-colors hover:border-[#4100F5]/40">
+                <Reveal key={skill} as="li" delay={i * 0.06}>
+                  <div className="flex h-full flex-col justify-between gap-6 rounded-3xl border border-[#4100F5]/15 bg-white p-6 transition-colors hover:border-[#4100F5]/40">
                     <span className="font-heading text-3xl font-extrabold text-[#4100F5]/25">{String(i + 1).padStart(2, "0")}</span>
                     <span className="font-heading text-lg font-bold leading-snug text-[#030412]">{skill}</span>
-                  </li>
+                  </div>
                 </Reveal>
               ))}
             </ol>
@@ -322,7 +325,7 @@ export function TeamMemberPage() {
       <section aria-labelledby="others-heading" className={`${gutter} border-t border-[#4100F5]/10 py-20 sm:py-24`}>
         <div className="site-container mx-auto">
           <h2 id="others-heading" className="type-block-title font-heading font-bold text-[#4100F5]">Meet The Rest Of The Team</h2>
-          <ul className="-mx-[clamp(1rem,4vw,5rem)] mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1rem,4vw,5rem)] pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+          <ul className="-mx-[clamp(1rem,4vw,5rem)] mt-8 flex snap-x snap-mandatory scroll-px-[clamp(1rem,4vw,5rem)] gap-4 overflow-x-auto px-[clamp(1rem,4vw,5rem)] pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
             {others.map((other) => (
               <li key={other.id} className="w-36 shrink-0 snap-start lg:w-auto">
                 <Link to={memberPath(other)} className="group block">

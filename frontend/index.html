@@ -3,9 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <!-- Google Analytics 4: enhanced measurement handles browser-history page views. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZCYT1P7E6"></script>
     <!-- Analytics setup lives in a file so the Content Security Policy needs no inline scripts -->
-    <script src="/gtag-init.js"></script>
+    <script defer src="/gtag-init.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     
     <!-- Primary Page Metadata -->
@@ -98,13 +97,8 @@
 }
     </script>
 
-    <!-- Google Fonts: Sora (the only typeface on the site) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Sora (the only typeface on the site), served from our own domain; @font-face is in src/index.css -->
+    <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body class="bg-[#000422] text-white font-body selection:bg-[#4100F5] selection:text-white antialiased">
     <div id="root"></div>

@@ -189,7 +189,7 @@ export function Testimonials() {
 
               {/* Mobile / tablet dots */}
               {total > 1 && (
-                <div className="mt-10 flex items-center gap-2 lg:hidden">
+                <div className="-ml-2 mt-8 flex items-center lg:hidden">
                   {entries.map((item, i) => (
                     <button
                       key={item.id}
@@ -197,8 +197,10 @@ export function Testimonials() {
                       onClick={() => setIndex(i)}
                       aria-label={`Show testimonial ${i + 1} of ${total}`}
                       aria-current={i === index ? "true" : undefined}
-                      className={`h-2 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-gradient-to-r from-[#4100F5] to-[#885FFF]" : "w-2 bg-[#C4B5FD]/30"}`}
-                    />
+                      className="flex h-6 min-w-6 items-center justify-center"
+                    >
+                      <span className={`h-2 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-gradient-to-r from-[#4100F5] to-[#885FFF]" : "w-2 bg-[#C4B5FD]/30"}`} />
+                    </button>
                   ))}
                 </div>
               )}

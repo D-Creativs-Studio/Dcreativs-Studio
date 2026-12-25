@@ -137,6 +137,7 @@ export const teamMembers = [
     discipline: "Content & AI Strategy",
     image: "/team/precious-nwaigwe.webp",
     imagePosition: "center 85%",
+    imagePositionWide: "center 62%", // wide profile portrait: keeps the whole head in frame
     initials: "NP",
     accent: "#4100F5",
     darkAccent: "#0a0624",

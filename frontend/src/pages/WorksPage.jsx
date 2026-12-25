@@ -36,23 +36,10 @@ const CATEGORY_ORDER = [
   "ai-automations",
 ];
 
-/* ── Canvas metrics: 6 columns x 4 rows, repeated infinitely ── */
-const GRID_COLS = 6;
-const GRID_ROWS = 4;
-// Slots left empty so the 22 cards spread over the 24-slot grid with breathing room
-const EMPTY_SLOTS = new Set([9, 20]);
-
-function getCanvasMetrics() {
-  // Pitches are centre-to-centre. The widest card is 400px, so columns keep >=120px clear,
-  // and the tallest card (a 9:16 poster, ~410px) keeps ~90px between rows.
-  const colPitch = 520;
-  const rowPitch = 500;
-  const staggerY = 250; // odd columns sit half a row lower: a brick pattern
-  const canvasW = GRID_COLS * colPitch; // 3120px
-  const canvasH = GRID_ROWS * rowPitch; // 2000px
-  // Centre of the first card on screen at load (keeps it near the top left)
-  return { colPitch, rowPitch, staggerY, canvasW, canvasH, startX: 300, startY: 230 };
-}
+/* ── Canvas metrics: cards are packed into columns, then the whole block repeats infinitely ── */
+const GRID_COLS = 5;
+const CARD_GAP = 36; // clear space between columns, and the smallest space between stacked cards
+const COLUMN_W = 400; // the widest card
 
 // Each card is drawn as a 3x3 block of copies, one canvas apart. Together they tile seamlessly
 // in every direction, and copies outside the viewport are hidden. Copy 4 (the centre one) is
@@ -62,12 +49,12 @@ const PRIMARY_TILE = 4;
 
 // Card size per category, matched to each category's artwork shape
 const CARD_SIZE = {
-  "web-development": { w: "w-[400px]", aspect: "aspect-[16/10]" },
-  "brand-identity": { w: "w-[380px]", aspect: "aspect-[16/9]" },
-  "motion-video": { w: "w-[230px]", aspect: "aspect-[9/16]" },
-  "3d-visual-fx": { w: "w-[330px]", aspect: "aspect-[4/3]" },
-  "ui-ux-design": { w: "w-[310px]", aspect: "aspect-[9/8]" },
-  "ai-automations": { w: "w-[380px]", aspect: "aspect-[3/2]" },
+  "web-development": { w: 400, h: 250 }, // 16:10
+  "brand-identity": { w: 400, h: 225 }, // 16:9
+  "motion-video": { w: 230, h: 409 }, // 9:16
+  "3d-visual-fx": { w: 360, h: 270 }, // 4:3
+  "ui-ux-design": { w: 342, h: 304 }, // 9:8
+  "ai-automations": { w: 390, h: 260 }, // 3:2
 };
 
 // One card per project, so no project hides behind another. Categories with no projects yet
@@ -104,26 +91,38 @@ function buildCanvasCards() {
         title: project.title,
         subtitle: category.name,
         top: Boolean(project.cardImageDesktop),
-        ...size,
+        ...(project.videoOrientation === "landscape" ? { w: 400, h: 225 } : size),
       });
     });
   });
   items.sort((a, b) => a.sort - b.sort || a.catIndex - b.catIndex);
 
-  const cards = [];
-  let slot = 0;
+  // Each project goes into whichever column is shortest so far, so the columns end up close in height
+  const columns = Array.from({ length: GRID_COLS }, () => ({ height: 0, cards: [] }));
   for (const item of items) {
-    while (EMPTY_SLOTS.has(slot)) slot += 1;
-    // Small fixed nudges so the grid reads as scattered; they stay well inside the gaps
-    const jitterX = Math.round(Math.sin(slot * 12.9898) * 40);
-    const jitterY = Math.round(Math.cos(slot * 78.233) * 35);
-    cards.push({ ...item, col: slot % GRID_COLS, row: Math.floor(slot / GRID_COLS), jitterX, jitterY });
-    slot += 1;
+    const column = columns.reduce((shortest, c) => (c.height < shortest.height ? c : shortest));
+    column.cards.push(item);
+    column.height += item.h + CARD_GAP;
   }
-  return cards;
+  const canvasH = Math.max(...columns.map((c) => c.height));
+  const pitch = COLUMN_W + CARD_GAP;
+
+  const cards = columns.flatMap((column, col) => {
+    // Shorter columns share their spare height evenly, so every column repeats without a hole
+    const gap = CARD_GAP + (canvasH - column.height) / column.cards.length;
+    // Alternate columns start lower, and narrow cards sit off-centre, so the block reads as scattered
+    let y = 105 + (col % 2 === 1 ? 140 : 0);
+    return column.cards.map((item, row) => {
+      const slack = (COLUMN_W - item.w) / 2;
+      const card = { ...item, x: 240 + col * pitch + Math.sin((col * 4 + row) * 12.9898) * slack * 0.8, y: y + item.h / 2 };
+      y += item.h + gap;
+      return card;
+    });
+  });
+  return { cards, canvasW: GRID_COLS * pitch, canvasH };
 }
 
-const cardLayout = buildCanvasCards();
+const { cards: cardLayout, canvasW: CANVAS_W, canvasH: CANVAS_H } = buildCanvasCards();
 
 /* ── Modulo wrap helper (always positive result) ─────────── */
 function wrap(value, max) {
@@ -141,7 +140,6 @@ function WorksCanvas() {
   const currentOffset = useRef({ x: 0, y: 0 });
   const dragVelocity = useRef({ x: 0, y: 0 });
   const lastTime = useRef(performance.now());
-  const metricsRef = useRef(getCanvasMetrics());
 
   const isDragging = useRef(false);
   const lastPointer = useRef({ x: 0, y: 0 });
@@ -166,7 +164,6 @@ function WorksCanvas() {
       setIsTouchDevice(
         window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window
       );
-      metricsRef.current = getCanvasMetrics();
     };
     handleResize();
     window.addEventListener("resize", handleResize);
@@ -177,35 +174,27 @@ function WorksCanvas() {
   const updateCards = useCallback((ox, oy) => {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const m = metricsRef.current;
 
     // Viewport center
     const cx = vw * 0.5;
     const cy = vh * 0.5;
-    const halfW = m.canvasW * 0.5;
-    const halfH = m.canvasH * 0.5;
+    const halfW = CANVAS_W * 0.5;
+    const halfH = CANVAS_H * 0.5;
 
     cardLayout.forEach((layout, i) => {
       const copies = cardRefs.current[i];
       if (!copies) return;
 
-      // Card centre on the canvas
-      const isStaggered = layout.col % 2 === 1;
-      const baseX = m.startX + layout.col * m.colPitch + layout.jitterX;
-      const baseY = m.startY + layout.row * m.rowPitch + (isStaggered ? m.staggerY : 0) + layout.jitterY;
-
       // Symmetrically centered wrapping
-      const dx = wrap(baseX - ox - cx + halfW, m.canvasW) - halfW;
-      const dy = wrap(baseY - oy - cy + halfH, m.canvasH) - halfH;
+      const dx = wrap(layout.x - ox - cx + halfW, CANVAS_W) - halfW;
+      const dy = wrap(layout.y - oy - cy + halfH, CANVAS_H) - halfH;
 
       TILE_OFFSETS.forEach(([tx, ty], t) => {
         const el = copies[t];
         if (!el) return;
-        // Card size comes from CSS (fixed width + aspect ratio), so offsetWidth is stable
-        const w = el.offsetWidth;
-        const h = el.offsetHeight;
-        const px = cx + dx + tx * m.canvasW - w / 2;
-        const py = cy + dy + ty * m.canvasH - h / 2;
+        const { w, h } = layout;
+        const px = cx + dx + tx * CANVAS_W - w / 2;
+        const py = cy + dy + ty * CANVAS_H - h / 2;
         const visible = px < vw && px + w > 0 && py < vh && py + h > 0;
         el.style.visibility = visible ? "visible" : "hidden";
         if (visible) el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
@@ -416,13 +405,14 @@ function WorksCanvas() {
                   // otherwise the Link navigates to the category page.
                   if (dist > 25 || elapsed > 700) e.preventDefault();
                 }}
-                className="block group cursor-pointer"
+                className="block group cursor-pointer rounded-3xl"
                 draggable={false}
               >
                 <div
-                  className={`${layout.w} ${layout.aspect} relative overflow-hidden bg-[#EDEDEA]`}
+                  className="relative overflow-hidden rounded-3xl bg-[#EDEDEA]"
+                  style={{ width: layout.w, height: layout.h }}
                 >
-                  {/* Image — sharp, clean rectangle; gentle zoom on hover */}
+                  {/* Image — gentle zoom on hover */}
                   <img
                     src={layout.image}
                     alt={layout.title}
@@ -505,7 +495,7 @@ function WorksListCard({ card }) {
   return (
     <Link to={card.to} className="block" draggable={false}>
       <motion.div
-        className={`relative w-full ${card.aspect} overflow-hidden bg-[#EDEDEA]`}
+        className={`relative w-full ${card.aspect} overflow-hidden rounded-3xl bg-[#EDEDEA]`}
         initial={reduceMotion ? false : { clipPath: "inset(0 100% 0 0)" }}
         whileInView={{ clipPath: "inset(0 0% 0 0)" }}
         viewport={{ once: true, margin: "0px 0px -70px 0px" }}

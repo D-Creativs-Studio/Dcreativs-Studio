@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, LoaderCircle, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { SEO } from '@/components/common/SEO';
 import { ContactEnquiryFields } from '@/components/contact/ContactEnquiryFields';
 import { ContactConfirmation } from '@/components/contact/ContactConfirmation';
@@ -13,7 +13,7 @@ function ContactDirectLink() {
   return (
     <div className="contact-direct">
       <span>Prefer email?</span>
-      <a href="mailto:dcreativs.studio@gmail.com">dcreativs.studio@gmail.com <ArrowUpRight size={16} aria-hidden="true" /></a>
+      <a href="mailto:dcreativs.studio@gmail.com">dcreativs.studio@gmail.com <ArrowUpRight size={18} aria-hidden="true" /></a>
     </div>
   );
 }
@@ -72,18 +72,17 @@ export function ContactPage() {
       <div className="contact-ambient" aria-hidden="true" />
       <div className="contact-layout">
         <section className="contact-intro" aria-labelledby="contact-title">
-          <h1 id="contact-title">Let’s plan your next <span>website, brand, or automation.</span></h1>
+          <p className="contact-eyebrow">Start a project</p>
+          <h1 id="contact-title" className="type-page-title">Let’s plan your next <span>website, brand, or automation.</span></h1>
           <p className="contact-intro-copy">Tell us what you want to achieve. We’ll discuss the fit, scope, and next steps before you commit.</p>
-          <div className="contact-next-steps">
-            <Link to="/works/web-development">Explore website projects <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          <div className="contact-intro-links">
+            <ContactDirectLink />
+            <div className="contact-explore">
+              <Link to="/works/web-development">Explore website projects <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            </div>
           </div>
-          <ContactDirectLink />
         </section>
         <section className="contact-console" aria-label="Project enquiry">
-          <div className="contact-console-topline">
-            <span>{showingConfirmation ? 'YOUR ENQUIRY' : 'LET’S TALK ABOUT YOUR PROJECT'}</span>
-            <span><ArrowUpRight size={13} aria-hidden="true" /></span>
-          </div>
           <AnimatePresence mode="wait">
             {showingConfirmation ? (
               <motion.div key="success" className="contact-success" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reducedMotion ? 0 : 0.2 }} onAnimationComplete={() => successRef.current?.focus({ preventScroll: true })}>
@@ -101,21 +100,20 @@ export function ContactPage() {
                 </fieldset>
                 {Object.values(errors).some(Boolean) && <p className="contact-error" role="alert">Please check the highlighted fields.</p>}
                 {errorMsg && <p className="contact-error" role="alert">{errorMsg}</p>}
-                <p className="contact-field-note">We’ll use these details to respond to your enquiry.</p>
                 <div className="contact-form-actions">
+                  <p>We’ll use these details to respond to your enquiry. No commitment, just a conversation.</p>
                   <button className="contact-primary" type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? <>Sending <LoaderCircle size={17} className="contact-spinner" aria-hidden="true" /></> : <>Send enquiry <ArrowRight size={17} aria-hidden="true" /></>}
+                    {isSubmitting ? <>Sending <LoaderCircle size={20} className="contact-spinner" aria-hidden="true" /></> : <>Send enquiry <ArrowRight size={20} aria-hidden="true" /></>}
                   </button>
                 </div>
               </form>
             )}
           </AnimatePresence>
-          {!showingConfirmation && <div className="contact-console-note"><Mail size={14} aria-hidden="true" /><span>No commitment to a project. Just a conversation.</span></div>}
         </section>
       </div>
       <footer className="contact-footer">
         <span>© {new Date().getFullYear()} D’Creativs Studio</span>
-        <span>Built to be noticed. <ArrowUpRight size={13} aria-hidden="true" /></span>
+        <span>Built to be noticed.</span>
       </footer>
     </div>
   );

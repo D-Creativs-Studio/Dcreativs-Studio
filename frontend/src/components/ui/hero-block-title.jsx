@@ -2,7 +2,9 @@ import { useLayoutEffect, useRef } from "react";
 
 /* Two-line block title: the short top line is scaled so it is exactly as wide
    as the large bottom line, so together they form a clean rectangle.
-   Re-measured on resize and once the brand font has loaded. */
+   Re-measured on resize and once the brand font has loaded. Both lines take their
+   size from --hero-size (see .hero-title in index.css); the top line starts at the
+   ratio that is already right for "Built To Be / Noticed.", so nothing jumps. */
 export function HeroBlockTitle({ top, bottom }) {
   const topRef = useRef(null);
   const bottomRef = useRef(null);
@@ -26,19 +28,9 @@ export function HeroBlockTitle({ top, bottom }) {
   }, [top, bottom]);
 
   return (
-    <span className="mx-auto inline-flex w-max max-w-full flex-col items-start">
-      <span
-        ref={topRef}
-        className="block whitespace-nowrap font-extrabold leading-[0.95] tracking-[-0.02em] text-white"
-      >
-        {top}
-      </span>
-      <span
-        ref={bottomRef}
-        className="block whitespace-nowrap font-extrabold leading-[0.92] tracking-[-0.03em] text-white text-[clamp(4rem,19vw,12.5rem)] drop-shadow-[0_0_35px_rgba(255,255,255,0.2)]"
-      >
-        {bottom}
-      </span>
+    <span className="hero-title">
+      <span ref={topRef} className="hero-title-top">{top}</span>{" "}
+      <span ref={bottomRef} data-text={bottom} className="hero-title-bottom">{bottom}</span>
     </span>
   );
 }

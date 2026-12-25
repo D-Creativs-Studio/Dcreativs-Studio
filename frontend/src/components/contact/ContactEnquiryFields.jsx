@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { contactServices } from '@/data/contactForm';
 
 const serviceLabels = [
@@ -28,7 +29,7 @@ export function ContactEnquiryFields({ data, onChange, errors }) {
       <div className="contact-field-row">
         <div className="contact-field">
           <label htmlFor="contact-name">Your name</label>
-          <input {...fieldProps('name')} id="contact-name" name="name" autoComplete="name" required maxLength={200} value={data.name} onChange={event => onChange('name', event.target.value)} />
+          <input {...fieldProps('name')} id="contact-name" name="name" autoComplete="name" required maxLength={120} value={data.name} onChange={event => onChange('name', event.target.value)} />
           {error('name')}
         </div>
         <div className="contact-field">
@@ -58,21 +59,21 @@ export function ContactEnquiryFields({ data, onChange, errors }) {
       </fieldset>
       <div className="contact-field">
         <label htmlFor="contact-message">What would you like to achieve?</label>
-        <textarea {...fieldProps('message')} id="contact-message" name="message" required rows={4} maxLength={10000} value={data.message} placeholder="Tell us what you’re building or what you’d like to improve." onChange={event => onChange('message', event.target.value)} />
+        <textarea {...fieldProps('message')} id="contact-message" name="message" required rows={4} maxLength={5000} value={data.message} placeholder="Tell us what you’re building or what you’d like to improve." onChange={event => onChange('message', event.target.value)} />
         {error('message')}
         <p className="contact-field-note">A few sentences are enough. No polished brief needed.</p>
       </div>
       <details className="contact-extra-details">
-        <summary>Add extra details <span className="contact-optional">Optional</span></summary>
+        <summary>Add extra details <span className="contact-optional">Optional</span><ChevronDown size={20} aria-hidden="true" /></summary>
         <p className="contact-field-note">Budget, timing, and other details can also be discussed when we follow up.</p>
         <div className="contact-field-row">
           <div className="contact-field">
             <label htmlFor="contact-budget">Budget <span className="contact-optional">Optional</span></label>
-            <input id="contact-budget" name="budget" value={data.budget} maxLength={200} placeholder="Amount or range, with currency" onChange={event => onChange('budget', event.target.value)} />
+            <input id="contact-budget" name="budget" value={data.budget} maxLength={200} placeholder="e.g. ₦500,000" onChange={event => onChange('budget', event.target.value)} />
           </div>
           <div className="contact-field">
             <label htmlFor="contact-timeline">Preferred timeline <span className="contact-optional">Optional</span></label>
-            <input id="contact-timeline" name="timeline" value={data.timeline} maxLength={200} placeholder="A date, timeframe, or not sure yet" onChange={event => onChange('timeline', event.target.value)} />
+            <input id="contact-timeline" name="timeline" value={data.timeline} maxLength={200} placeholder="e.g. 6 weeks" onChange={event => onChange('timeline', event.target.value)} />
           </div>
           <div className="contact-field">
             <label htmlFor="contact-company">Company or project <span className="contact-optional">Optional</span></label>
@@ -80,7 +81,7 @@ export function ContactEnquiryFields({ data, onChange, errors }) {
           </div>
           <div className="contact-field">
             <label htmlFor="contact-phone">Phone / WhatsApp <span className="contact-optional">Optional</span></label>
-            <input id="contact-phone" name="phone" type="tel" autoComplete="tel" value={data.phone} maxLength={50} placeholder="Include your country code" onChange={event => onChange('phone', event.target.value)} />
+            <input id="contact-phone" name="phone" type="tel" autoComplete="tel" value={data.phone} maxLength={50} placeholder="+234 …" onChange={event => onChange('phone', event.target.value)} />
           </div>
         </div>
       </details>

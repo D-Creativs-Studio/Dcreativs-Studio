@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { teamMembers } from "@/data/teamData";
 import { ArrowUpRight, Plus, X } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -28,14 +28,18 @@ export function Team() {
   const expandedId = selection.expanded ? selection.id : null;
 
   // ── PREFETCH TEAM IMAGES FOR ZERO-LATENCY INSTANT SWITCHING ────
+  // Only for the desktop spotlight, and only once the section is close: phones load a portrait when it is opened.
+  const sectionRef = useRef(null);
+  const isNear = useInView(sectionRef, { once: true, margin: "800px 0px" });
   useEffect(() => {
+    if (!isNear || !window.matchMedia("(min-width: 1024px)").matches) return;
     teamMembers.forEach((member) => {
       if (member.image) {
         const img = new Image();
         img.src = member.image;
       }
     });
-  }, []);
+  }, [isNear]);
 
   const activeMember =
     teamMembers.find((m) => m.id === selection.id) || teamMembers[0];
@@ -55,6 +59,7 @@ export function Team() {
 
   return (
     <section
+      ref={sectionRef}
       id="team"
       className="relative bg-[#000422] text-white pt-20 sm:pt-28 select-none"
     >
@@ -208,9 +213,8 @@ export function Team() {
                       objectPosition: activeMember.imagePosition || "center top",
                       ...activeMember.imageStyle,
                     }}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
-                    fetchPriority="high"
                   />
                   ) : (
                     <PhotoPlaceholder member={activeMember} large />
@@ -354,10 +358,10 @@ export function Team() {
       {/* ── Crossing Marquee Capability Tapes (100% Full Bleed Edge-to-Edge, Zero Margins) ── */}
       <div className="relative w-full mt-20 sm:mt-28 py-6 sm:py-8 overflow-hidden select-none pointer-events-none z-20">
         {[
-          { direction: 'animate-marquee', tape: 'rotate-[-2deg] bg-[#4100F5]', items: ['SYSTEM ARCHITECTURE', 'WEBGL 3D & GLSL SHADERS', 'BRAND IDENTITY DESIGN', 'NEXT.JS & DISTRIBUTED APIS', 'CGI CINEMATIC MOTION', 'GENERATIVE AI AGENTS'] },
-          { direction: 'animate-marquee-reverse', tape: 'rotate-[2deg] -mt-4 sm:-mt-6 bg-[#885FFF]', items: ['DIGITAL PRODUCT DESIGN', 'INTERACTION PROTOTYPING', 'DESIGN TOKENS & SYSTEMS', 'THOUGHTFULLY CRAFTED INTERFACES', 'HIGH-PERFORMANCE FRONTENDS'] },
+          { direction: 'animate-marquee', tape: 'rotate-[-2deg] bg-[#4100F5] text-white', items: ['SYSTEM ARCHITECTURE', 'WEBGL 3D & GLSL SHADERS', 'BRAND IDENTITY DESIGN', 'NEXT.JS & DISTRIBUTED APIS', 'CGI CINEMATIC MOTION', 'GENERATIVE AI AGENTS'] },
+          { direction: 'animate-marquee-reverse', tape: 'rotate-[2deg] -mt-4 sm:-mt-6 bg-[#885FFF] text-[#000422]', items: ['DIGITAL PRODUCT DESIGN', 'INTERACTION PROTOTYPING', 'DESIGN TOKENS & SYSTEMS', 'THOUGHTFULLY CRAFTED INTERFACES', 'HIGH-PERFORMANCE FRONTENDS'] },
         ].map(({ direction, tape, items }) => (
-          <div key={direction} className={`${tape} w-[120vw] -ml-[10vw] text-white py-3 sm:py-4 shadow-2xl origin-center`}>
+          <div key={direction} className={`${tape} w-[120vw] -ml-[10vw] py-3 sm:py-4 shadow-2xl origin-center`}>
             <div className={`${direction} whitespace-nowrap font-heading font-black text-xs sm:text-base md:text-lg tracking-wider uppercase`}>
               {[0, 1].map(copy => (
                 <div key={copy} className="marquee-group" aria-hidden={copy === 1 ? true : undefined}>

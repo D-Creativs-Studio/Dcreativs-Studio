@@ -3,6 +3,10 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { seoPages, SITE_NAME, DEFAULT_IMAGE, absoluteUrl, getStructuredData, TEAM_PAGES } from "../src/data/seoData.js";
 import { teamMembers } from "../src/data/teamData.js";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createServer } from "vite";
+import react from "@vitejs/plugin-react";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = resolve(root, "dist");
@@ -26,6 +30,27 @@ const teamMarkup = `<section aria-labelledby="prerender-team-heading" style="pos
 ${teamMembers.map(member => `        <li><h3>${escape(member.name)}</h3><p>${escape(member.role)}, ${escape(SITE_NAME)}</p>${member.bio ? `<p>${escape(member.bio)}</p>` : ""}</li>`).join("\n")}
       </ul>
     </section>`;
+
+// The home hero as static HTML: visitors read the headline as soon as the stylesheet arrives, instead
+// of waiting for the JavaScript. React renders the same markup in its place when the app loads.
+const vite = await createServer({
+  configFile: false,
+  root,
+  cacheDir: "node_modules/.vite-prerender",
+  resolve: { alias: { "@": resolve(root, "src") } },
+  plugins: [react()],
+  appType: "custom",
+  logLevel: "error",
+  server: { middlewareMode: true, hmr: false, ws: false },
+  optimizeDeps: { noDiscovery: true },
+});
+let heroMarkup;
+try {
+  const { HomeHero } = await vite.ssrLoadModule("/src/components/sections/HomeHero.jsx");
+  heroMarkup = `<main class="min-h-screen bg-[#030412] text-white font-body">${renderToStaticMarkup(createElement(HomeHero))}</main>`;
+} finally {
+  await vite.close();
+}
 
 for (const page of seoPages) {
   const title = `${page.title} | ${SITE_NAME}`;
@@ -55,6 +80,12 @@ for (const page of seoPages) {
   if (TEAM_PAGES.has(page.path)) {
     if (!pageHtml.includes('<div id="root"></div>')) throw new Error('build-seo: <div id="root"></div> not found in dist/index.html');
     pageHtml = pageHtml.replace('<div id="root"></div>', `<div id="root">${teamMarkup}</div>`);
+  }
+  if (page.path === "/") {
+    // Unknown addresses get the same page without the hero, so it never flashes before "not found"
+    await writeFile(resolve(output, "shell.html"), pageHtml);
+    if (!pageHtml.includes('<div id="root">')) throw new Error('build-seo: <div id="root"> not found in dist/index.html');
+    pageHtml = pageHtml.replace(/<div id="root">/, () => `<div id="root">${heroMarkup}`);
   }
   await writeFile(destination, pageHtml);
 }

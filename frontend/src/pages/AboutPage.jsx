@@ -168,14 +168,16 @@ function ScrollStatement({ text, accents }) {
 function Wipe({ children, delay = 0, className = "" }) {
   const reduce = useReducedMotion();
   return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-      whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-      transition={{ duration: 1.1, delay, ease: WIPE_EASE }}
-    >
-      {children}
+    // The outer box is what gets observed: a fully clipped element touching the screen edge
+    // counts as off screen, so its photo would never be revealed
+    <motion.div initial={reduce ? false : "hidden"} whileInView="shown" viewport={{ once: true, margin: "0px 0px -60px 0px" }}>
+      <motion.div
+        className={className}
+        variants={{ hidden: { clipPath: "inset(0 100% 0 0)" }, shown: { clipPath: "inset(0 0% 0 0)" } }}
+        transition={{ duration: 1.1, delay, ease: WIPE_EASE }}
+      >
+        {children}
+      </motion.div>
     </motion.div>
   );
 }
@@ -197,7 +199,8 @@ function Reveal({ children, delay = 0, className = "", as = "div" }) {
   );
 }
 
-/* ── Featured project: giant marquee moves with scroll, phone drifts across ── */
+/* ── Featured project: giant marquee moves with scroll, a device drifts across:
+      a laptop from 1024px up, a phone below that ── */
 function FeaturedProject() {
   const ref = useRef(null);
   const reduce = useReducedMotion();
@@ -206,6 +209,8 @@ function FeaturedProject() {
   const lineB = useTransform(scrollYProgress, [0, 1], ["-45%", "0%"]);
   const phoneY = useTransform(scrollYProgress, [0, 1], ["18%", "-18%"]);
   const phoneRotate = useTransform(scrollYProgress, [0, 1], [-6, 6]);
+  const laptopY = useTransform(scrollYProgress, [0, 1], ["12%", "-12%"]);
+  const laptopRotate = useTransform(scrollYProgress, [0, 1], [-3, 3]);
   const words = Array.from({ length: 6 }, () => "Featured Project.");
 
   return (
@@ -234,7 +239,7 @@ function FeaturedProject() {
       >
         <motion.div
           style={reduce ? undefined : { y: phoneY, rotate: phoneRotate }}
-          className="mx-auto w-[42vw] max-w-[230px] sm:max-w-[260px] rounded-[2.2rem] bg-[#0b0b10] p-2.5 shadow-[0_40px_80px_-20px_rgba(3,4,18,0.55)]"
+          className="mx-auto w-[42vw] max-w-[230px] sm:max-w-[260px] lg:hidden rounded-[2.2rem] bg-[#0b0b10] p-2.5 shadow-[0_40px_80px_-20px_rgba(3,4,18,0.55)]"
         >
           <div className="relative aspect-[390/844] overflow-hidden rounded-[1.7rem] bg-black">
             <img
@@ -243,6 +248,27 @@ function FeaturedProject() {
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
             />
+          </div>
+        </motion.div>
+        <motion.div
+          style={reduce ? undefined : { y: laptopY, rotate: laptopRotate }}
+          className="mx-auto hidden w-[min(54vw,820px)] lg:block"
+        >
+          {/* Screen */}
+          <div className="mx-[6%] rounded-t-[1.4rem] bg-[#0b0b10] p-3 pb-4 shadow-[0_40px_80px_-20px_rgba(3,4,18,0.55)]">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-black">
+              <img
+                src={featuredProject.cardImageDesktop}
+                alt={`${featuredProject.title} website on a laptop`}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+              />
+            </div>
+          </div>
+          {/* Keyboard base, with the notch used to open the lid */}
+          <div className="relative h-4 rounded-b-2xl rounded-t-sm bg-gradient-to-b from-[#3a3a46] to-[#15151c] shadow-[0_30px_50px_-15px_rgba(3,4,18,0.5)]">
+            <span className="absolute left-1/2 top-0 h-1.5 w-[14%] -translate-x-1/2 rounded-b-md bg-[#0b0b10]" />
           </div>
         </motion.div>
         <span className="mx-auto mt-5 flex w-[80vw] max-w-sm flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-heading text-sm font-semibold text-[#030412]">
@@ -310,16 +336,16 @@ export function AboutPage() {
             <p className="font-body text-sm text-[#030412]/70">Select anyone to see their full profile.</p>
           </div>
 
-          <div className="-mx-[clamp(1rem,4vw,5rem)] px-[clamp(1rem,4vw,5rem)] flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-4 lg:gap-x-4 lg:gap-y-8 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="-mx-[clamp(1rem,4vw,5rem)] px-[clamp(1rem,4vw,5rem)] flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-[clamp(1rem,4vw,5rem)] pb-2 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-4 lg:gap-x-4 lg:gap-y-8 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {teamMembers.map((member, i) => (
               <Link
                 key={member.id}
                 to={memberPath(member)}
                 aria-label={`${member.name}, ${member.role}: view profile`}
-                className="group block shrink-0 snap-start w-[62vw] sm:w-[38vw] lg:w-auto rounded-sm"
+                className="group block shrink-0 snap-start w-[62vw] sm:w-[38vw] lg:w-auto rounded-3xl"
               >
               <figure>
-                <Wipe delay={i * 0.08} className="relative aspect-[3/4] overflow-hidden bg-[#E9E8E3]">
+                <Wipe delay={i * 0.08} className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-[#E9E8E3]">
                   {member.image ? (
                     <img
                       src={member.image}
@@ -392,7 +418,7 @@ export function AboutPage() {
                   </span>
                   <span className="flex items-center gap-6">
                     <span className="hidden xl:block font-body text-sm text-[#4100F5]/70">{service.tags.slice(0, 3).join(" · ")}</span>
-                    <span className="pointer-events-none hidden lg:block absolute right-16 top-1/2 h-24 w-36 -translate-y-1/2 overflow-hidden opacity-0 [clip-path:inset(0_100%_0_0)] transition-[clip-path,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:[clip-path:inset(0_0%_0_0)]">
+                    <span className="pointer-events-none hidden lg:block absolute right-16 top-1/2 h-24 w-36 -translate-y-1/2 overflow-hidden rounded-2xl opacity-0 [clip-path:inset(0_100%_0_0)] transition-[clip-path,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:[clip-path:inset(0_0%_0_0)]">
                       <img src={service.src} alt="" loading="lazy" className="h-full w-full object-cover" />
                     </span>
                     <ArrowUpRight className="h-5 w-5 sm:h-6 sm:w-6 text-[#885FFF] transition-all duration-300 group-hover:rotate-45 group-hover:text-[#4100F5]" />

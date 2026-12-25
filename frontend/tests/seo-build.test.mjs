@@ -27,7 +27,9 @@ test("every sitemap URL has a built HTML page with its own canonical and valid s
     const webpage = data["@graph"].find(item => item["@id"] === `${absoluteUrl(page.path)}#webpage`);
     assert.equal(webpage.url, absoluteUrl(page.path));
     assert.equal(webpage.description, page.description);
-    assert.equal((html.match(/googletagmanager\.com\/gtag\/js/g) || []).length, 1);
+    // gtag-init.js is the only analytics entry point; it loads the Google library itself
+    assert.equal((html.match(/src="\/gtag-init\.js"/g) || []).length, 1);
+    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js/);
     for (const breadcrumb of data["@graph"].find(item => item["@type"] === "BreadcrumbList")?.itemListElement || []) {
       assert.ok(locations.includes(breadcrumb.item));
     }
