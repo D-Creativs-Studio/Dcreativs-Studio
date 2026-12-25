@@ -597,3 +597,14 @@ video,
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* ── Pre-rendered pages ─────────────────────────────────────────────
+   Content waiting for its scroll-in animation is shown plainly until the script that animates it runs */
+[data-waiting] [style*="opacity:0;"],
+[data-waiting] [style$="opacity:0"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+[data-waiting] [style*="clip-path:inset(0 100%"] {
+  clip-path: none !important;
+}

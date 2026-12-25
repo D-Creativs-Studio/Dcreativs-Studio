@@ -57,3 +57,25 @@ test("hosting rules serve the generated page for every public route", async () =
   assert.equal(getSeoPage("/works/not-a-category"), undefined);
   assert.equal(getSeoPage("/contact/").path, "/contact");
 });
+
+test("every public page is finished HTML, with its text there before any script runs", async () => {
+  for (const page of seoPages) {
+    const html = await read(`dist${page.path === "/" ? "" : page.path}/index.html`);
+    const body = html.slice(html.indexOf('<div id="root">'));
+    const words = body.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, " ").trim().split(/\s+/);
+    assert.ok(words.length > 100, `${page.path} has only ${words.length} words`);
+    assert.equal((body.match(/<h1\b/g) || []).length, 1, `${page.path} needs one h1`);
+    assert.match(body, /©/, `${page.path} stops before the end of the page`);
+    // Inline scripts are blocked by the Content Security Policy, so nothing may depend on one
+    assert.doesNotMatch(body, /<script(?![^>]*\bsrc=)|<div hidden id="S:/, page.path);
+  }
+  assert.match(await read("dist/shell.html"), /<div id="root"><\/div>/);
+});
+
+test("RUKUS is shown as an in-house brand and never as a client quote", async () => {
+  const quotes = await read("src/data/testimonialsData.js");
+  assert.doesNotMatch(quotes, /id: 'rukus'/);
+  for (const path of ["web-development/rukus", "brand-identity/rukus"]) {
+    assert.match(await read(`dist/works/${path}/index.html`), /In-house brand/, path);
+  }
+});

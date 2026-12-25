@@ -5,15 +5,8 @@
 //   - role:    shown underneath (here, the service delivered)
 //   - country: optional two-letter code such as "NG" (shown as a flag)
 //
-// Only genuine, client-approved feedback belongs here.
+// Only genuine, client-approved feedback belongs here. RUKUS is our own brand, so it has no quote.
 export const testimonials = [
-  {
-    id: 'rukus',
-    name: 'RUKUS',
-    role: 'Website Development & Brand Identity',
-    quote:
-      "Working with D’Creativs was a great experience. They understood our vision and translated it into a brand identity that truly represents who we are. The website was equally impressive, with a clean design and a professional feel. They didn't just give us a website; they helped us build a stronger brand presence.",
-  },
   {
     id: 'ikarisshoes',
     name: 'IkarisShoes',

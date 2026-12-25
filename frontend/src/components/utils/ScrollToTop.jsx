@@ -3,7 +3,8 @@ import { useLocation } from "react-router-dom";
 import { startAnchorScroll } from "./anchorScroll";
 
 export function ScrollToTop() {
-  const { pathname, hash, key } = useLocation();
+  const { pathname, hash, key, state } = useLocation();
+  const keepScroll = Boolean(state?.keepScroll); // set by the project filters on phones
   const previousPath = useRef(null);
 
   useEffect(() => {
@@ -13,11 +14,11 @@ export function ScrollToTop() {
       // Cross-page navigation should land at the destination after layout
       // settles; same-page section navigation can keep its smooth movement.
       return startAnchorScroll(hash, changedPage ? "instant" : "smooth");
-    } else {
+    } else if (changedPage || !keepScroll) {
       // Override global smooth scrolling when entering a new page.
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
-  }, [pathname, hash, key]);
+  }, [pathname, hash, key, keepScroll]);
 
   return null;
 }

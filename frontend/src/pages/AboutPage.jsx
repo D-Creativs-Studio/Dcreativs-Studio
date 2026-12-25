@@ -272,7 +272,7 @@ function FeaturedProject() {
           </div>
         </motion.div>
         <span className="mx-auto mt-5 flex w-[80vw] max-w-sm flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-heading text-sm font-semibold text-[#030412]">
-          {featuredProject.title} <span className="font-normal text-[#4100F5]">· {featuredProject.type}</span>
+          {featuredProject.title} <span className="font-normal text-[#4100F5]">· {featuredProject.type} · {featuredProject.tag}</span>
           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </span>
       </Link>

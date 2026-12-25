@@ -1,6 +1,8 @@
 import { useRef, useState, useEffect, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import { useIsHydrating, useMediaQuery } from "@/components/utils/hydration";
+import { BelowFold } from "@/components/common/FirstLoad";
 import { portfolioCategories } from "@/data/portfolioData";
 import { SEO } from "@/components/common/SEO";
 import { Footer } from "@/components/sections/Footer";
@@ -12,18 +14,37 @@ import { Footer } from "@/components/sections/Footer";
    ───────────────────────────────────────────────────────────────── */
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
-function useIsDesktop() {
-  const [isDesktop, setIsDesktop] = useState(
-    () => typeof window !== "undefined" && window.matchMedia(DESKTOP_QUERY).matches
+/* ── Category filters, kept in the address (/works?category=motion-video) so a view can be shared ── */
+const FILTERS = [
+  { slug: "all", label: "All" },
+  { slug: "web-development", label: "Web" },
+  { slug: "brand-identity", label: "Branding" },
+  { slug: "motion-video", label: "Motion" },
+  { slug: "3d-visual-fx", label: "3D" },
+  { slug: "ui-ux-design", label: "UI/UX" },
+  { slug: "ai-automations", label: "AI" },
+];
+
+function FilterBar({ active, onChange, className = "" }) {
+  return (
+    <div role="group" aria-label="Filter projects by category" className={className}>
+      {FILTERS.map(({ slug, label }) => (
+        <button
+          key={slug}
+          type="button"
+          aria-pressed={active === slug}
+          onClick={() => onChange(slug)}
+          className={`min-h-11 rounded-full border px-4 font-heading text-sm font-semibold transition-colors lg:min-h-9 ${
+            active === slug
+              ? "border-[#4100F5] bg-[#4100F5] text-white"
+              : "border-[#4100F5]/20 bg-white text-[#030412] hover:border-[#4100F5] hover:text-[#4100F5]"
+          }`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
   );
-  useEffect(() => {
-    const media = window.matchMedia(DESKTOP_QUERY);
-    const onChange = () => setIsDesktop(media.matches);
-    onChange();
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, []);
-  return isDesktop;
 }
 
 // Category order used by the mobile list and for interleaving canvas cards
@@ -133,6 +154,8 @@ function wrap(value, max) {
    Desktop: Infinite Canvas
    ───────────────────────────────────────────────────────────────── */
 function WorksCanvas() {
+  const hydrating = useIsHydrating();
+  const Heading = hydrating ? "div" : "h1"; // the list already gives the ready-made HTML its one h1
   const containerRef = useRef(null);
 
   // Smooth fluid camera coordinates: target vs current (Lerp)
@@ -323,7 +346,7 @@ function WorksCanvas() {
 
       {/* ── FIXED "WORKS" Heading — stays centered, cards flow around it ── */}
       <div className="fixed inset-0 z-[1] flex flex-col items-center justify-center pointer-events-none select-none">
-        <h1
+        <Heading
           className="font-heading font-black tracking-tighter leading-none text-[#885FFF] inline-flex items-center justify-center"
           style={{
             fontSize: "clamp(72px, 18vw, 260px)",
@@ -331,7 +354,7 @@ function WorksCanvas() {
           }}
         >
           <span>WORKS</span>
-        </h1>
+        </Heading>
         <p
           className="mt-1 sm:mt-3 text-xs sm:text-sm font-body font-medium tracking-[0.3em] uppercase"
           style={{ color: "rgba(136, 95, 255, 0.25)" }}
@@ -381,6 +404,8 @@ function WorksCanvas() {
         {cardLayout.map((layout, idx) => {
           return TILE_OFFSETS.map((_, t) => {
             const isPrimary = t === PRIMARY_TILE;
+            // The ready-made HTML holds one copy of each card, already in its opening position
+            if (hydrating && !isPrimary) return null;
             return (
             <div
               key={`${layout.key}-${t}`}
@@ -390,7 +415,9 @@ function WorksCanvas() {
               }}
               aria-hidden={isPrimary ? undefined : true}
               className="absolute top-0 left-0 will-change-transform"
-              style={{ transform: `translate3d(-9999px, -9999px, 0)`, visibility: "hidden" }}
+              style={isPrimary
+                ? { transform: `translate3d(${(layout.x - layout.w / 2).toFixed(1)}px, ${(layout.y - layout.h / 2).toFixed(1)}px, 0)` }
+                : { transform: "translate3d(-9999px, -9999px, 0)", visibility: "hidden" }}
             >
               <Link
                 to={layout.to}
@@ -417,7 +444,7 @@ function WorksCanvas() {
                     src={layout.image}
                     alt={layout.title}
                     className={`absolute inset-0 w-full h-full object-cover ${layout.top ? "object-top" : ""} transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]`}
-                    loading="eager"
+                    loading={hydrating ? "lazy" : "eager"}
                     draggable={false}
                   />
 
@@ -542,22 +569,28 @@ function WorksListCard({ card }) {
   );
 }
 
-function WorksList() {
+function WorksList({ filter, onFilter }) {
+  const cards = filter === "all" ? listCards : listCards.filter((card) => card.key.startsWith(`${filter}/`));
+  const filtered = filter !== "all";
   return (
     <div className="bg-[#F8F8F6] text-[#0A0A0A]">
-      <section className="px-5 sm:px-8 pt-28 sm:pt-36 pb-20 sm:pb-28">
-        <header className="max-w-[960px] mx-auto">
+      <section className="px-5 sm:px-8 pt-28 sm:pt-36 lg:pt-44 pb-20 sm:pb-28">
+        <header className={`mx-auto max-w-[960px] ${filtered ? "lg:max-w-[1280px]" : ""}`}>
           <h1 className="font-heading font-black type-page-title">
             Works
           </h1>
           <p className="mt-4 max-w-[320px] sm:max-w-[420px] text-sm sm:text-base font-body leading-relaxed text-[#0A0A0A]/70">
             A look at the work we&apos;ve crafted across web, brand, motion, 3D and automation.
           </p>
+          <FilterBar active={filter} onChange={onFilter} className="mt-8 flex flex-wrap gap-2 lg:hidden" />
+          <p role="status" className="sr-only">{filtered ? `${cards.length} projects shown` : ""}</p>
         </header>
 
-        <div className="max-w-[960px] mx-auto mt-14 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-14 sm:gap-y-16">
-          {listCards.map((card) => (
+        <div className={`mx-auto mt-10 grid grid-cols-1 gap-x-6 gap-y-14 sm:mt-14 sm:grid-cols-2 sm:gap-y-16 ${filtered ? "max-w-[960px] lg:max-w-[1280px] lg:grid-cols-3 lg:gap-x-8" : "max-w-[960px]"}`}>
+          {cards.map((card, i) => i < 2 ? (
             <WorksListCard key={card.key} card={card} />
+          ) : (
+            <BelowFold key={card.key}><WorksListCard card={card} /></BelowFold>
           ))}
         </div>
       </section>
@@ -570,7 +603,16 @@ function WorksList() {
    WorksPage: picks the layout for the current screen size
    ───────────────────────────────────────────────────────────────── */
 export function WorksPage() {
-  const isDesktop = useIsDesktop();
+  const hydrating = useIsHydrating();
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const [params, setParams] = useSearchParams();
+  // The ready-made HTML always shows every project; a filter in the address applies straight after
+  const wanted = params.get("category");
+  const filter = !hydrating && FILTERS.some((item) => item.slug === wanted) ? wanted : "all";
+  const setFilter = (slug) =>
+    setParams(slug === "all" ? {} : { category: slug }, { replace: true, state: { keepScroll: !isDesktop } });
+  const showCanvas = hydrating || (isDesktop && filter === "all");
+  const showList = hydrating || !isDesktop || filter !== "all";
 
   return (
     <>
@@ -578,7 +620,14 @@ export function WorksPage() {
         title="Our Work — Portfolio"
         description="Explore D'Creativs Studio's portfolio of web development, brand design, 3D CGI, motion graphics, UI/UX, and AI automation projects."
       />
-      {isDesktop ? <WorksCanvas /> : <WorksList />}
+      <FilterBar
+        active={filter}
+        onChange={setFilter}
+        className="fixed left-1/2 top-24 z-40 hidden w-max -translate-x-1/2 gap-1.5 rounded-full border border-black/10 bg-[#F8F8F6] p-1.5 shadow-[0_10px_30px_-10px_rgba(3,4,18,0.25)] lg:flex"
+      />
+      {/* While loading, both layouts are in the HTML and CSS shows the one that fits the screen */}
+      {showCanvas && <div className={hydrating ? "hidden lg:block" : ""}><WorksCanvas /></div>}
+      {showList && <div className={hydrating ? "lg:hidden" : ""}><WorksList filter={filter} onFilter={setFilter} /></div>}
     </>
   );
 }

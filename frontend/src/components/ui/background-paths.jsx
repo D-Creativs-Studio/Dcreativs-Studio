@@ -17,12 +17,12 @@ function HeroLogo() {
   const canvasRef = useRef(null);
   const [live, setLive] = useState(false);
 
-  // React rebuilds the static HTML when it loads. Counting from the first paint keeps the drift going
-  // from where it was, instead of restarting it.
+  // If React has to rebuild the ready-made HTML, counting from the first paint keeps the drift going from
+  // where it was instead of restarting it.
   useLayoutEffect(() => {
     const painted = performance.getEntriesByName("first-contentful-paint")[0]?.startTime;
     const drift = driftRef.current.getAnimations?.()[0];
-    if (drift && painted) drift.startTime = painted;
+    if (drift && painted && drift.startTime > painted) drift.startTime = painted;
   }, []);
 
   useEffect(() => {

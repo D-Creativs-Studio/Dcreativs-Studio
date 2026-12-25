@@ -112,7 +112,7 @@ export function ContactPage() {
         </section>
       </div>
       <footer className="contact-footer">
-        <span>© {new Date().getFullYear()} D’Creativs Studio</span>
+        <span suppressHydrationWarning>© {new Date().getFullYear()} D’Creativs Studio</span>
         <span>Built to be noticed.</span>
       </footer>
     </div>

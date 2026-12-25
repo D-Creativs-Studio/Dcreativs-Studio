@@ -45,6 +45,7 @@ export const webDevelopmentCategory = {
       "id": "rukus",
       "title": "RUKUS",
       "client": "RUKUS",
+      "tag": "In-house brand",
       "type": "Fashion E-Commerce",
       "description": "A streetwear storefront bringing limited-drop collections, campaign imagery and brand storytelling into one shopping experience.",
       "metrics": "Catalogue, campaigns & brand journal",

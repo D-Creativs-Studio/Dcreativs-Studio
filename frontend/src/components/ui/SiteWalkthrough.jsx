@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useIsHydrating, useMediaQuery } from "@/components/utils/hydration";
 import { Monitor, Pause, Play, RotateCcw, Smartphone } from "lucide-react";
 
 /* ─────────────────────────────────────────────────────────────────
@@ -15,9 +16,10 @@ const PAUSE_AT_END = 1600; // ms to rest at the bottom of a page before the next
 const blockMenu = (event) => event.preventDefault();
 
 export function SiteWalkthrough({ title, pages }) {
-  const [device, setDevice] = useState(() =>
-    typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "mobile" : "desktop"
-  );
+  const hydrating = useIsHydrating();
+  const onPhone = useMediaQuery("(max-width: 767px)");
+  const [chosenDevice, setDevice] = useState(null);
+  const device = chosenDevice || (onPhone ? "mobile" : "desktop");
   const [pageIndex, setPageIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -29,7 +31,6 @@ export function SiteWalkthrough({ title, pages }) {
   const restUntil = useRef(0);
 
   const page = pages[pageIndex];
-  const shots = page[device];
 
   // Start playing once the viewer is on screen (unless the visitor prefers less motion)
   useEffect(() => {
@@ -115,7 +116,47 @@ export function SiteWalkthrough({ title, pages }) {
     setVisit((v) => v + 1);
   };
 
-  const isMobile = device === "mobile";
+  // The page capture inside its phone or browser frame
+  const renderScreen = (view) => {
+    const isMobile = view === "mobile";
+    return (
+      <div className={isMobile ? "flex justify-center bg-gradient-to-b from-[#14112b] to-[#0b0b14] px-4 py-6 sm:py-10" : ""}>
+        <div
+          className={
+            isMobile
+              ? "relative w-full max-w-[320px] aspect-[390/844] overflow-hidden rounded-[2.2rem] border-[6px] border-[#26232f] bg-black shadow-2xl"
+              : "relative w-full h-[min(62vh,560px)] sm:h-[min(74vh,820px)] overflow-hidden bg-white"
+          }
+        >
+          <div
+            ref={scrollerRef}
+            onScroll={onScroll}
+            onWheel={takeOver}
+            onTouchStart={takeOver}
+            onPointerDown={takeOver}
+            onContextMenu={blockMenu}
+            tabIndex={0}
+            aria-label={`${page.name} page of ${title}. Scroll to explore.`}
+            className="protected-media absolute inset-0 overflow-y-auto [scrollbar-width:thin]"
+          >
+            {page[view].map((shot, i) => (
+              <img
+                key={shot.src}
+                src={shot.src}
+                width={shot.w}
+                height={shot.h}
+                alt={i === 0 ? `${title} ${page.name} page, ${isMobile ? "phone" : "desktop"} view` : ""}
+                loading={i < 2 && !hydrating ? "eager" : "lazy"}
+                decoding="async"
+                draggable={false}
+                className="block w-full h-auto"
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <section ref={frameRef} aria-label={`${title} website walkthrough`} className="mb-14 sm:mb-20">
@@ -172,41 +213,13 @@ export function SiteWalkthrough({ title, pages }) {
         )}
 
         {/* Screen */}
-        <div className={isMobile ? "flex justify-center bg-gradient-to-b from-[#14112b] to-[#0b0b14] px-4 py-6 sm:py-10" : ""}>
-          <div
-            className={
-              isMobile
-                ? "relative w-full max-w-[320px] aspect-[390/844] overflow-hidden rounded-[2.2rem] border-[6px] border-[#26232f] bg-black shadow-2xl"
-                : "relative w-full h-[min(62vh,560px)] sm:h-[min(74vh,820px)] overflow-hidden bg-white"
-            }
-          >
-            <div
-              ref={scrollerRef}
-              onScroll={onScroll}
-              onWheel={takeOver}
-              onTouchStart={takeOver}
-              onPointerDown={takeOver}
-              onContextMenu={blockMenu}
-              tabIndex={0}
-              aria-label={`${page.name} page of ${title}. Scroll to explore.`}
-              className="protected-media absolute inset-0 overflow-y-auto [scrollbar-width:thin]"
-            >
-              {shots.map((shot, i) => (
-                <img
-                  key={shot.src}
-                  src={shot.src}
-                  width={shot.w}
-                  height={shot.h}
-                  alt={i === 0 ? `${title} ${page.name} page, ${isMobile ? "phone" : "desktop"} view` : ""}
-                  loading={i < 2 ? "eager" : "lazy"}
-                  decoding="async"
-                  draggable={false}
-                  className="block w-full h-auto"
-                />
-              ))}
-            </div>
-          </div>
-        </div>
+        {hydrating ? (
+          <>
+            {/* Ready-made HTML doesn't know the screen size, so it holds both and CSS shows the right one */}
+            <div className="md:hidden">{renderScreen("mobile")}</div>
+            <div className="hidden md:block">{renderScreen("desktop")}</div>
+          </>
+        ) : renderScreen(device)}
 
         {/* Controls */}
         <div className="flex items-center gap-3 border-t border-white/10 px-3 py-2.5 sm:px-5">

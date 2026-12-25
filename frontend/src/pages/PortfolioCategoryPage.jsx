@@ -269,7 +269,7 @@ export function PortfolioCategoryPage() {
                       <div className="absolute inset-x-0 bottom-0 p-5 pointer-events-none">
                         <div className="overflow-hidden">
                           <h3 className="translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] text-white text-lg font-heading font-bold tracking-tight leading-tight">
-                            {study.type}
+                            {study.type}{study.tag ? ` · ${study.tag}` : ""}
                           </h3>
                         </div>
                         <div className="overflow-hidden mt-1">
@@ -283,7 +283,7 @@ export function PortfolioCategoryPage() {
 
                   {/* Touch devices can't hover: show the same label quietly beneath */}
                   <div className="hidden [@media(hover:none)]:block mt-4">
-                    <h3 className="text-[#030412] text-lg font-heading font-bold tracking-tight leading-tight">{study.type}</h3>
+                    <h3 className="text-[#030412] text-lg font-heading font-bold tracking-tight leading-tight">{study.type}{study.tag ? ` · ${study.tag}` : ""}</h3>
                     <p className="mt-1 text-slate-600 text-sm font-body">{study.title}</p>
                   </div>
                 </MotionLink>

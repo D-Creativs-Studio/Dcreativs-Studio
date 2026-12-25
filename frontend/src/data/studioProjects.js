@@ -521,6 +521,7 @@ function toCaseStudy(project) {
     seoTitle: project.pageTitle.replace(/ \| D'Creativs Studio$/, ""),
     metaDescription: project.metaDescription,
     image: card.src,
+    imageSize: [card.width, card.height],
     imageAlt: card.alt,
     cardIsLandscape: card.width / card.height >= 1.5,
     sections: [

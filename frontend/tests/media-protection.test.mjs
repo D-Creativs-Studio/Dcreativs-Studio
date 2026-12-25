@@ -7,10 +7,12 @@ const read = path => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 test("opening a project file's address by itself leads to the portfolio", async () => {
   const { redirects } = JSON.parse(await read("vercel.json"));
   const rule = redirects.find(rule => rule.has?.some(item => item.key === "sec-fetch-dest" && item.value === "document"));
-  for (const path of ["/projects/motion/awdec-recap.mp4", "/project-media/kwado/cover.webp", "/models/chess.glb", "/prototypes/kwado/index.html"]) {
+  for (const path of ["/projects/motion/awdec-recap.mp4", "/project-media/kwado/cover.webp", "/models/chess.glb"]) {
     assert.match(path, new RegExp(`^${rule.source}$`));
   }
-  assert.doesNotMatch("/works/ui-ux-design/kwado", new RegExp(`^${rule.source}$`));
+  for (const path of ["/works/ui-ux-design/kwado", "/prototypes/kwado/index.html", "/prototypes/radia/index.html"]) {
+    assert.doesNotMatch(path, new RegExp(`^${rule.source}$`));
+  }
   assert.equal(rule.destination, "/works");
 });
 

@@ -1,13 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { OPEN_COOKIE_SETTINGS } from "@/components/utils/cookieSettings";
 
 const button =
   "min-h-11 flex-1 rounded-full bg-[#4100F5] px-6 py-2.5 font-heading text-sm font-semibold text-white transition-colors hover:bg-[#5212FF]";
 
+const never = () => () => {};
+const undecided = () => Boolean(window.dcCookies) && !window.dcCookies.choice();
+
 /* Asks before Google Analytics starts. The switch itself is public/gtag-init.js. */
 export function CookieNotice() {
-  const [open, setOpen] = useState(() => Boolean(window.dcCookies) && !window.dcCookies.choice());
+  // Not part of the ready-made HTML: whether to ask depends on this visitor's saved choice
+  const needsChoice = useSyncExternalStore(never, undecided, () => false);
+  const [override, setOpen] = useState(null);
+  const open = override ?? needsChoice;
   const [reopened, setReopened] = useState(false);
   const noticeRef = useRef(null);
 

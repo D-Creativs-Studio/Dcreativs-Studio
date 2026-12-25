@@ -5,6 +5,7 @@ import { HomePage } from "@/pages/HomePage";
 import { ScrollToTop } from "@/components/utils/ScrollToTop";
 import { Footer } from "@/components/sections/Footer";
 import { CookieNotice } from "@/components/common/CookieNotice";
+import { FirstLoad } from "@/components/common/FirstLoad";
 import { protectMedia } from "@/components/utils/protectMedia";
 import { Lock } from "lucide-react";
 
@@ -39,7 +40,8 @@ async function verifyPasskeyHash(input) {
   }
 }
 
-function AppContent() {
+// Also rendered to HTML at build time (src/entry-server.jsx)
+export function AppContent() {
   const location = useLocation();
   const [isPreviewUnlocked, setIsPreviewUnlocked] = useState(() => {
     if (typeof window !== "undefined") {
@@ -99,6 +101,7 @@ function AppContent() {
       )}
 
       <Navbar />
+      <FirstLoad pathname={location.pathname}>
       <Suspense fallback={<div className="min-h-screen" />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -116,6 +119,7 @@ function AppContent() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
+      </FirstLoad>
       {!isWorksCanvas && !isContactPage && <Footer />}
       <CookieNotice />
     </main>

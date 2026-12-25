@@ -1,22 +1,15 @@
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useMediaQuery } from "@/components/utils/hydration";
 import { startAnchorScroll } from "@/components/utils/anchorScroll";
 import { testimonials } from "@/data/testimonialsData";
 
 export function Navbar() {
   const location = useLocation();
   const isSubPage = location.pathname !== "/";
-  const [isDesktop, setIsDesktop] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches);
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
   const hasTestimonials = import.meta.env.DEV || testimonials.length > 0;
-
-  useEffect(() => {
-    const media = window.matchMedia("(min-width: 1024px)");
-    const update = () => setIsDesktop(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
 
   const [activeTab, setActiveTab] = useState(() => {
     if (location.pathname.startsWith("/portfolio") || location.pathname.startsWith("/works")) return "Portfolio";
@@ -282,10 +275,10 @@ export function Navbar() {
               className={`${item.desktopOnly ? "hidden lg:flex" : "flex"} relative z-10 items-center justify-center before:absolute before:-inset-y-2.5 before:-inset-x-0.5 before:content-[''] px-[clamp(0.375rem,2vw,1.25rem)] py-1.5 sm:py-2 text-[clamp(0.65625rem,1.2vw,0.875rem)] font-semibold font-heading leading-none rounded-full transition-colors duration-200 whitespace-nowrap cursor-pointer select-none ${
                 lightNav
                   ? isActive
-                    ? "text-white"
+                    ? `text-white ${indicator ? "" : "bg-[#4100F5]"}`
                     : "text-slate-700 hover:text-[#030412] hover:bg-[#030412]/[0.05]"
                   : isActive
-                  ? "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]"
+                  ? `text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] ${indicator ? "" : "bg-white/[0.16]"}`
                   : "text-slate-300/80 hover:text-white hover:bg-white/[0.06]"
               }`}
             >

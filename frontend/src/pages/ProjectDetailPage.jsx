@@ -272,7 +272,7 @@ export function ProjectDetailPage() {
         )}
 
         <figure className={`mb-12 sm:mb-16 ${project.video || project.introImageDesktop || project.miniBrief || walkthrough || model ? "hidden" : project.introImage ? "hidden lg:block" : ""}`}>
-          <img src={project.image} alt={project.imageAlt || project.title} loading="lazy" decoding="async" className={`block w-full h-auto rounded-2xl sm:rounded-3xl border border-black/10 ${project.imageCaption ? "max-h-[680px] object-contain bg-white" : ""}`} />
+          <img src={project.image} width={project.imageSize?.[0]} height={project.imageSize?.[1]} alt={project.imageAlt || project.title} loading="lazy" decoding="async" className={`block w-full h-auto rounded-2xl sm:rounded-3xl border border-black/10 ${project.imageCaption ? "max-h-[680px] object-contain bg-white" : ""}`} />
           {project.imageCaption && <figcaption className="mt-3 text-sm text-slate-600">{project.imageCaption}</figcaption>}
         </figure>
 

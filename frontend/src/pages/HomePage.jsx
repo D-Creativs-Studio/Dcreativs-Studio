@@ -1,4 +1,5 @@
 import { lazy, Suspense, useLayoutEffect, useRef } from "react";
+import { BelowFold } from "@/components/common/FirstLoad";
 import { SEO } from "@/components/common/SEO";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { About } from "@/components/sections/About";
@@ -30,7 +31,7 @@ function HeroCurtain() {
         <div aria-hidden="true" className="h-[100svh]" />
       </div>
       <div className="relative z-10 -mt-[100svh] flex min-h-screen flex-col justify-center overflow-hidden rounded-t-[2rem] bg-[#F8F8F6] shadow-[0_-30px_80px_rgba(2,1,12,0.55)] sm:rounded-t-[3rem]">
-        <About />
+        <BelowFold><About /></BelowFold>
       </div>
     </>
   );

@@ -1,5 +1,7 @@
-import { startTransition, useEffect, useState } from "react";
+import { startTransition, Suspense, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { BelowFold } from "@/components/common/FirstLoad";
+import { useIsHydrating } from "@/components/utils/hydration";
 import { Services } from "@/components/sections/Services";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { Team } from "@/components/sections/Team";
@@ -13,9 +15,11 @@ const SECTIONS = [Services, Portfolio, Team, Testimonials, FAQ, Contact];
 // chunk (it brings in the GSAP scroll library), so the hero never waits for it.
 // The sections are added one by one, from the top, whenever the browser has a free moment: building
 // them all at once froze slow phones for seconds. A link to a section (#contact) adds them all.
+// When Home is the landing page, all of them are already in the HTML: each sits in its own Suspense, so
+// React brings them to life one at a time instead.
 export default function HomeSections() {
   const { hash } = useLocation();
-  const [count, setCount] = useState(1);
+  const [count, setCount] = useState(useIsHydrating() ? SECTIONS.length : 1);
   if (hash && count < SECTIONS.length) setCount(SECTIONS.length);
 
   useEffect(() => {
@@ -29,5 +33,9 @@ export default function HomeSections() {
     return () => window.clearTimeout(id);
   }, [count]);
 
-  return SECTIONS.slice(0, count).map((Section, i) => <Section key={i} />);
+  return SECTIONS.slice(0, count).map((Section, i) => (
+    <Suspense key={i} fallback={null}>
+      <BelowFold><Section /></BelowFold>
+    </Suspense>
+  ));
 }

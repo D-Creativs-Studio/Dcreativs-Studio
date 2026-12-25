@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { AppErrorBoundary } from './components/common/AppErrorBoundary.jsx'
@@ -18,10 +18,16 @@ window.addEventListener('vite:preloadError', (event) => {
 // after the page had already gone to the top, opening Home with About halfway over the hero.
 window.history.scrollRestoration = 'manual'
 
-createRoot(document.getElementById('root')).render(
+const app = (
   <StrictMode>
     <AppErrorBoundary>
       <App />
     </AppErrorBoundary>
-  </StrictMode>,
+  </StrictMode>
 )
+
+// Public pages arrive as finished HTML: React attaches to it, so nothing is wiped or redrawn.
+// Unknown addresses and local development start from an empty page.
+const root = document.getElementById('root')
+if (root.firstElementChild) hydrateRoot(root, app)
+else createRoot(root).render(app)

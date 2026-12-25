@@ -1,10 +1,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { seoPages, SITE_NAME, DEFAULT_IMAGE, absoluteUrl, getStructuredData, TEAM_PAGES } from "../src/data/seoData.js";
-import { teamMembers } from "../src/data/teamData.js";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { seoPages, SITE_NAME, DEFAULT_IMAGE, absoluteUrl, getStructuredData } from "../src/data/seoData.js";
 import { createServer } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -20,19 +17,8 @@ const shell = html
   .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, "")
   .replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, "");
 
-// Team names, roles and bios written straight into the HTML, so crawlers see them without running
-// JavaScript. React's createRoot replaces this markup with the full page as soon as the app loads.
-// Visually hidden (screen-reader-only pattern) so it never flashes on screen before the app loads,
-// while staying in the HTML for crawlers and assistive technology.
-const teamMarkup = `<section aria-labelledby="prerender-team-heading" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
-      <h2 id="prerender-team-heading">The ${escape(SITE_NAME)} team</h2>
-      <ul style="list-style:none;padding:0">
-${teamMembers.map(member => `        <li><h3>${escape(member.name)}</h3><p>${escape(member.role)}, ${escape(SITE_NAME)}</p>${member.bio ? `<p>${escape(member.bio)}</p>` : ""}</li>`).join("\n")}
-      </ul>
-    </section>`;
-
-// The home hero as static HTML: visitors read the headline as soon as the stylesheet arrives, instead
-// of waiting for the JavaScript. React renders the same markup in its place when the app loads.
+// Every public page is rendered to finished HTML, so its full text is there before any script runs.
+// In the browser, src/main.jsx attaches React to that HTML instead of drawing the page again.
 const vite = await createServer({
   configFile: false,
   root,
@@ -44,10 +30,17 @@ const vite = await createServer({
   server: { middlewareMode: true, hmr: false, ws: false },
   optimizeDeps: { noDiscovery: true },
 });
-let heroMarkup;
+const EMPTY_ROOT = '<div id="root"></div>';
+if (!shell.includes(EMPTY_ROOT)) throw new Error(`build-seo: ${EMPTY_ROOT} not found in dist/index.html`);
+const markup = new Map();
 try {
-  const { HomeHero } = await vite.ssrLoadModule("/src/components/sections/HomeHero.jsx");
-  heroMarkup = `<main class="min-h-screen bg-[#030412] text-white font-body">${renderToStaticMarkup(createElement(HomeHero))}</main>`;
+  const { renderPage } = await vite.ssrLoadModule("/src/entry-server.jsx");
+  for (const page of seoPages) {
+    // React lists images to preload ahead of the page; the page's own <img> tags are enough
+    const html = (await renderPage(page.path)).replace(/^(?:<link\b[^>]*>)+/, "");
+    if (/<script\b|<template\b|<div hidden id="S:/.test(html)) throw new Error(`build-seo: ${page.path} was not rendered in one piece`);
+    markup.set(page.path, html);
+  }
 } finally {
   await vite.close();
 }
@@ -76,18 +69,10 @@ for (const page of seoPages) {
   `;
   const destination = resolve(output, `.${page.path}`, "index.html");
   await mkdir(dirname(destination), { recursive: true });
-  let pageHtml = shell.replace("</head>", `${metadata}</head>`);
-  if (TEAM_PAGES.has(page.path)) {
-    if (!pageHtml.includes('<div id="root"></div>')) throw new Error('build-seo: <div id="root"></div> not found in dist/index.html');
-    pageHtml = pageHtml.replace('<div id="root"></div>', `<div id="root">${teamMarkup}</div>`);
-  }
-  if (page.path === "/") {
-    // Unknown addresses get the same page without the hero, so it never flashes before "not found"
-    await writeFile(resolve(output, "shell.html"), pageHtml);
-    if (!pageHtml.includes('<div id="root">')) throw new Error('build-seo: <div id="root"> not found in dist/index.html');
-    pageHtml = pageHtml.replace(/<div id="root">/, () => `<div id="root">${heroMarkup}`);
-  }
-  await writeFile(destination, pageHtml);
+  const pageHtml = shell.replace("</head>", () => `${metadata}</head>`);
+  // Unknown addresses get an empty page, so Home never flashes before "not found"
+  if (page.path === "/") await writeFile(resolve(output, "shell.html"), pageHtml);
+  await writeFile(destination, pageHtml.replace(EMPTY_ROOT, () => `<div id="root">${markup.get(page.path)}</div>`));
 }
 
 // Include every valid service, portfolio category, and project; omit invented modification dates.

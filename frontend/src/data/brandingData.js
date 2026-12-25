@@ -16,6 +16,7 @@ export const brandingProjects = [
     id: "rukus",
     title: "RUKUS — Discipline Made Me",
     client: "RUKUS",
+    tag: "In-house brand",
     type: "Brand Identity Guidelines",
     description: "A full identity system for RUKUS, a contemporary online shopping brand built on individuality, confidence and self-expression. A mascot-led logo, a deep red and cream palette and heavy display type carry the line ‘Discipline Made Me’ from the guidelines onto signage, apparel, swing tags and bags.",
     metrics: "23-slide brand guideline: logo, colour, typography, pattern & applications",
