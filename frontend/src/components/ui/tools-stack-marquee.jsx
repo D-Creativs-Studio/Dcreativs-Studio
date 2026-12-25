@@ -1,3 +1,4 @@
+import { pauseOffscreen } from "@/components/utils/pauseOffscreen";
 
 /**
  * Authentic, accurate black-and-white application logos
@@ -241,7 +242,7 @@ export function ToolsStackMarquee({ tools = [] }) {
   const marqueeItems = Array.from({ length: Math.max(2, Math.ceil(12 / tools.length)) }, () => tools).flat();
 
   return (
-    <div className="relative my-16 sm:my-24 w-screen left-1/2 -translate-x-1/2 overflow-hidden select-none">
+    <div ref={pauseOffscreen} className="relative my-16 sm:my-24 w-screen left-1/2 -translate-x-1/2 overflow-hidden select-none">
       {/* ── Marquee Track Container with Edge Gradient Fade Masks ── */}
       <div className="relative w-full overflow-hidden py-4 sm:py-6">
         {/* Left Fade Mask */}

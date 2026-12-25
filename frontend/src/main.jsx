@@ -14,6 +14,10 @@ window.addEventListener('vite:preloadError', (event) => {
   window.location.reload()
 })
 
+// ScrollToTop decides where each page starts. Otherwise a refresh could bring back the old scroll position
+// after the page had already gone to the top, opening Home with About halfway over the hero.
+window.history.scrollRestoration = 'manual'
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AppErrorBoundary>

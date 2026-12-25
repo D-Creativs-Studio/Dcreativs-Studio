@@ -4,6 +4,7 @@ import { teamMembers } from "@/data/teamData";
 import { ArrowUpRight, Plus, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { memberPath } from "@/data/teamProfiles";
+import { pauseOffscreen } from "@/components/utils/pauseOffscreen";
 
 // Shown until a member's photo is uploaded: brand gradient tile with initials
 function PhotoPlaceholder({ member, large = false }) {
@@ -356,7 +357,7 @@ export function Team() {
       </div>
 
       {/* ── Crossing Marquee Capability Tapes (100% Full Bleed Edge-to-Edge, Zero Margins) ── */}
-      <div className="relative w-full mt-20 sm:mt-28 py-6 sm:py-8 overflow-hidden select-none pointer-events-none z-20">
+      <div ref={pauseOffscreen} className="relative w-full mt-20 sm:mt-28 py-6 sm:py-8 overflow-hidden select-none pointer-events-none z-20">
         {[
           { direction: 'animate-marquee', tape: 'rotate-[-2deg] bg-[#4100F5] text-white', items: ['SYSTEM ARCHITECTURE', 'WEBGL 3D & GLSL SHADERS', 'BRAND IDENTITY DESIGN', 'NEXT.JS & DISTRIBUTED APIS', 'CGI CINEMATIC MOTION', 'GENERATIVE AI AGENTS'] },
           { direction: 'animate-marquee-reverse', tape: 'rotate-[2deg] -mt-4 sm:-mt-6 bg-[#885FFF] text-[#000422]', items: ['DIGITAL PRODUCT DESIGN', 'INTERACTION PROTOTYPING', 'DESIGN TOKENS & SYSTEMS', 'THOUGHTFULLY CRAFTED INTERFACES', 'HIGH-PERFORMANCE FRONTENDS'] },

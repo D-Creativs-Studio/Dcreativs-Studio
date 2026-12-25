@@ -177,6 +177,35 @@ body {
   to   { transform: translateY(-2000px); }
 }
 
+/* ── Hero ──────────────────────────────────────────────────────────
+   Only transform and opacity change, so the browser runs these off the main thread. */
+
+/* The logo's floating. The negative delay starts it mid-swing: level, and already moving. */
+.hero-logo-drift {
+  animation: heroLogoDrift 5s ease-in-out -2.5s infinite alternate;
+}
+
+@keyframes heroLogoDrift {
+  from { transform: perspective(1400px) translateY(2.5%) rotateY(9deg) rotateZ(-1deg); }
+  to   { transform: perspective(1400px) translateY(-2.5%) rotateY(-9deg) rotateZ(1deg); }
+}
+
+.shooting-star {
+  opacity: 0;
+  animation: shootingStar 2.5s ease-out infinite;
+}
+
+@keyframes shootingStar {
+  0%   { transform: translateX(0) scaleX(0); opacity: 0; }
+  50%  { transform: translateX(900px) scaleX(1); opacity: 1; }
+  100% { transform: translateX(1200px) scaleX(0); opacity: 0; }
+}
+
+/* Endless animations rest while off screen (pauseOffscreen.js) */
+[data-offscreen] * {
+  animation-play-state: paused !important;
+}
+
 /* ── Marquee Keyframes ───────────────────────────────────────────── */
 
 @keyframes marquee {

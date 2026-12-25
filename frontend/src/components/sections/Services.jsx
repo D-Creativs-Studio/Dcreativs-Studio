@@ -1,4 +1,5 @@
 import CardsRotateSlider from "@/components/ui/cards-rotate-slider";
+import { TwinklingStars } from "@/components/ui/twinkling-stars";
 import { servicesData } from "@/data/servicesData";
 
 export function Services() {
@@ -10,23 +11,7 @@ export function Services() {
       <div className="absolute bottom-20 left-10 w-[450px] h-[450px] bg-[#4100F5]/10 rounded-full blur-[100px] pointer-events-none z-0 transform-gpu" />
 
       {/* Lightweight CSS Starfield (Zero JS overhead, smooth 60fps scrolling) */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none">
-        {[...Array(30)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute rounded-full bg-white animate-pulse"
-            style={{
-              top: `${(i * 17.3) % 100}%`,
-              left: `${(i * 23.4) % 100}%`,
-              width: `${(i % 3) + 1}px`,
-              height: `${(i % 3) + 1}px`,
-              opacity: (i % 5 + 2) / 10,
-              animationDuration: `${(i % 4) + 3}s`,
-              animationDelay: `${(i % 5) * 0.4}s`,
-            }}
-          />
-        ))}
-      </div>
+      <TwinklingStars count={30} />
 
       {/* Top Header intro before horizontal track */}
       <div className="relative z-10 pt-10 sm:pt-16 md:pt-20 pb-0 px-4 sm:px-6 text-center max-w-3xl mx-auto">

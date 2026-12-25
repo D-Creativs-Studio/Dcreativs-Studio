@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
+import { pauseOffscreen } from '@/components/utils/pauseOffscreen';
 
 /**
  * CosmicParallaxBg
@@ -30,6 +31,8 @@ const CosmicParallaxBg = ({
   // A thousand star shadows are costly to paint, so they are drawn once the footer is close
   const containerRef = useRef(null);
   const isNear = useInView(containerRef, { once: true, margin: '600px 0px' });
+
+  useEffect(() => pauseOffscreen(containerRef.current), []);
 
   useEffect(() => {
     if (!isNear) return;

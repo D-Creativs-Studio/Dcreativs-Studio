@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { TwinklingStars } from "@/components/ui/twinkling-stars";
 
 export function Contact() {
   return (
@@ -19,23 +20,7 @@ export function Contact() {
       </div>
 
       {/* Subtle Star Particles */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none">
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute rounded-full bg-white animate-pulse"
-            style={{
-              top: `${(i * 21.3) % 100}%`,
-              left: `${(i * 29.7) % 100}%`,
-              width: `${(i % 3) + 1}px`,
-              height: `${(i % 3) + 1}px`,
-              opacity: (i % 4 + 2) / 10,
-              animationDuration: `${(i % 3) + 3}s`,
-              animationDelay: `${(i % 4) * 0.4}s`,
-            }}
-          />
-        ))}
-      </div>
+      <TwinklingStars count={20} top={21.3} left={29.7} />
 
       <div className="site-container relative mx-auto px-[var(--page-gutter)] z-20">
         {/* ── Main CTA Card Container ────────────────────────────── */}

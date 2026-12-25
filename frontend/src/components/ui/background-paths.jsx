@@ -1,56 +1,56 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { pauseOffscreen } from "@/components/utils/pauseOffscreen";
+import { startLogo } from "@/components/ui/hero-logo/start-logo";
 
-// The 3D logo (and the three.js library behind it, about 270 KB) never blocks first paint and
-// other pages never download it. A still of the logo shows straight away in the same spot.
-const LogoModelBackground = lazy(() =>
-  import("@/components/ui/logo-model-background").then((m) => ({ default: m.LogoModelBackground }))
-);
-
-const INTERACTIONS = ["pointerdown", "touchstart", "scroll", "keydown"];
-
-// When to swap the still for the live 3D logo: once the page is idle on desktop, and on the
-// visitor's first touch or scroll on phones and tablets, where 3D start-up freezes the page.
-function useLoad3D() {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    let idleId;
-    let timer;
-    const start = () => {
-      stopListening();
-      if (window.requestIdleCallback) idleId = window.requestIdleCallback(() => setReady(true), { timeout: 2000 });
-      else timer = window.setTimeout(() => setReady(true), 300);
-    };
-    const events = window.matchMedia("(min-width: 1024px)").matches ? ["load"] : INTERACTIONS;
-    const stopListening = () => events.forEach((type) => window.removeEventListener(type, start));
-    if (events[0] === "load" && document.readyState === "complete") start();
-    else events.forEach((type) => window.addEventListener(type, start, { passive: true }));
-    return () => {
-      stopListening();
-      window.clearTimeout(timer);
-      if (idleId) window.cancelIdleCallback(idleId);
-    };
-  }, []);
-  return ready;
-}
-
-// The live logo starts in the same pose as the still, so the swap is instant and invisible (a cross-fade
-// would make the logo dim halfway). The camera frames the logo by height, so each still lines up with the live logo that replaces it.
+// The logo moves from the very first paint: the still image drifts with plain CSS, which needs no script.
+// The live 3D logo then starts by itself on every device. It begins in the same pose as the still and
+// inside the same drifting box, so the swap is instant and invisible.
+// The camera frames the logo by height, so each still lines up with the live logo that replaces it.
 // Phones: large and centred behind the text. Desktop: whole logo on the right, in front of the headline.
-// Its canvas is 20% larger than the still (and the scale smaller to match), leaving room to turn at any angle.
+// The phone canvas is wider than the screen, so its edges stay hidden while it drifts.
+// The desktop canvas is 20% larger than the still (and the scale smaller to match), leaving room to turn at any angle.
 const LOGO_SCALE = { mobile: 4.2, desktop: 2.75 };
+const DESKTOP = "(min-width: 1024px)";
 
 function HeroLogo() {
-  const load3D = useLoad3D();
+  const driftRef = useRef(null);
+  const canvasRef = useRef(null);
   const [live, setLive] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
+
+  // React rebuilds the static HTML when it loads. Counting from the first paint keeps the drift going
+  // from where it was, instead of restarting it.
+  useLayoutEffect(() => {
+    const painted = performance.getEntriesByName("first-contentful-paint")[0]?.startTime;
+    const drift = driftRef.current.getAnimations?.()[0];
+    if (drift && painted) drift.startTime = painted;
+  }, []);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 1024px)");
-    const update = () => setIsDesktop(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    const media = window.matchMedia(DESKTOP);
+    const getScale = () => (media.matches ? LOGO_SCALE.desktop : LOGO_SCALE.mobile);
+    const logo = startLogo(canvasRef.current, { scale: getScale(), onReady: () => setLive(true) });
+
+    // The logo floats above the headline and buttons, so it ignores the pointer itself.
+    // The mouse position is read from the whole hero instead: -1 to 1 on each axis.
+    const hero = canvasRef.current.closest("section");
+    const onMove = (e) => {
+      const r = hero.getBoundingClientRect();
+      logo.update({
+        pointer: {
+          x: ((e.clientX - r.left) / r.width) * 2 - 1,
+          y: 1 - ((e.clientY - r.top) / r.height) * 2,
+        },
+      });
+    };
+    const onScreenChange = () => logo.update({ scale: getScale() });
+    hero.addEventListener("pointermove", onMove, { passive: true });
+    media.addEventListener("change", onScreenChange);
+    return () => {
+      hero.removeEventListener("pointermove", onMove);
+      media.removeEventListener("change", onScreenChange);
+      logo.stop();
+      setLive(false);
+    };
   }, []);
 
   return (
@@ -58,59 +58,37 @@ function HeroLogo() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 opacity-50 lg:inset-auto lg:z-20 lg:right-[calc(50%-min(55.6vw,69rem))] lg:top-[54%] lg:aspect-square lg:w-[min(60vw,112vh,66rem)] lg:-translate-y-1/2 lg:opacity-100"
     >
-      <picture>
-        <source media="(min-width: 1024px)" srcSet="/hero-logo-desktop.webp" />
-        <img
-          src="/hero-logo.webp"
-          alt=""
-          width="900"
-          height="900"
-          decoding="sync"
-          className={`absolute left-1/2 top-0 h-full w-auto max-w-none -translate-x-1/2 ${live ? "invisible" : ""}`}
-        />
-      </picture>
-      {load3D && (
-        <Suspense fallback={null}>
-          <div className="absolute inset-0 lg:-inset-[10%]">
-            <LogoModelBackground
-              scale={isDesktop ? LOGO_SCALE.desktop : LOGO_SCALE.mobile}
-              className={live ? "" : "opacity-0"}
-              onReady={() => setLive(true)}
-            />
-          </div>
-        </Suspense>
-      )}
+      <div ref={driftRef} className="hero-logo-drift absolute inset-0">
+        <picture>
+          <source media={DESKTOP} srcSet="/hero-logo-desktop.webp" />
+          <img
+            src="/hero-logo.webp"
+            alt=""
+            width="900"
+            height="900"
+            decoding="sync"
+            className={`absolute left-1/2 top-0 h-full w-auto max-w-none -translate-x-1/2 ${live ? "invisible" : ""}`}
+          />
+        </picture>
+        <div ref={canvasRef} className={`absolute -inset-x-[15%] inset-y-0 overflow-hidden lg:-inset-[10%] ${live ? "" : "opacity-0"}`} />
+      </div>
     </div>
   );
 }
 
+// Plain CSS animation (.shooting-star), so the stars cost the page no script time
 const ShootingStar = ({ delay, top, left, duration }) => (
-  <div className="absolute pointer-events-none z-0 will-change-transform" style={{ top: `${top}%`, left: `${left}%`, transform: 'rotate(215deg) translateZ(0)' }}>
-    <motion.div
-      initial={{ x: 0, opacity: 0, scaleX: 0 }}
-      animate={{ 
-        x: [0, 1200],
-        opacity: [0, 1, 0],
-        scaleX: [0, 1, 0] 
-      }}
-      transition={{
-        duration: duration,
-        delay: delay,
-        repeat: Infinity,
-        ease: "easeOut"
-      }}
-      className="w-[150px] sm:w-[200px] h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent"
-      style={{
-        boxShadow: "0 0 10px 1px rgba(255,255,255,0.4)",
-        willChange: "transform, opacity",
-      }}
+  <div className="absolute pointer-events-none z-0" style={{ top: `${top}%`, left: `${left}%`, transform: "rotate(215deg)" }}>
+    <div
+      className="shooting-star h-[1.5px] w-[150px] bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_0_10px_1px_rgba(255,255,255,0.4)] sm:w-[200px]"
+      style={{ animationDuration: `${duration}s`, animationDelay: `${delay}s` }}
     />
   </div>
 );
 
 export function BackgroundPaths({ title, subtitle }) {
   return (
-    <section id="home" className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#02010C] pt-32 pb-12 font-body text-white selection:bg-[#4100F5] selection:text-white sm:pt-40 sm:pb-16 lg:pt-24 lg:pb-8">
+    <section ref={pauseOffscreen} id="home" className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#02010C] pt-32 pb-12 font-body text-white selection:bg-[#4100F5] selection:text-white sm:pt-40 sm:pb-16 lg:pt-24 lg:pb-8">
       {/* Lavender-to-purple light from the top right. A plain gradient: no blur filters to slow phones down */}
       <div
         aria-hidden="true"
