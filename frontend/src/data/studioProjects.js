@@ -504,6 +504,9 @@ const CUTS = {
   ],
 };
 
+// Height of a prototype on phones. Kwado is a long page, so it shows in full; Radia scrolls inside itself.
+const PHONE_HEIGHTS = { kwado: "1365px", radia: "min(80svh, 760px)" };
+
 // Turns a supplied project into the shape every portfolio page already uses
 function toCaseStudy(project) {
   const { slug, video, cover, card } = project;
@@ -531,7 +534,7 @@ function toCaseStudy(project) {
     screens: project.screens,
     gallery: project.gallery,
     cuts: CUTS[slug],
-    prototype: project.prototype,
+    prototype: project.prototype && { ...project.prototype, phoneHeight: PHONE_HEIGHTS[slug] || "80svh" },
     relatedIds: project.related,
     pageNote: project.pageNote,
     ...(video && {

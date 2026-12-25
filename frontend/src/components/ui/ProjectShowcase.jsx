@@ -1,17 +1,17 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 /* Extra parts of a project page: image sets, a screen-by-screen walkthrough and a clickable prototype. */
 
 const frame = "overflow-hidden rounded-2xl sm:rounded-3xl border border-black/10 bg-white";
 const isPhoneShot = (shot) => shot.width < shot.height;
 
-// Opens the picture at full size, so small text in it can be read on a phone
-function FullSizeImage({ image, className = "" }) {
+// Not a link: opening the file by itself would let it be saved. Pinch to zoom still works on phones.
+function ShowcaseImage({ image, className = "" }) {
   return (
-    <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} (opens full size in a new tab)`} className={`block ${className}`}>
-      <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" className="block h-auto w-full" />
-    </a>
+    <div className={className}>
+      <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" draggable={false} className="block h-auto w-full" />
+    </div>
   );
 }
 
@@ -20,7 +20,7 @@ export function ImageSet({ images }) {
   const upright = images.length > 1 && images.every(isPhoneShot);
   return (
     <div className={upright ? "grid gap-5 sm:grid-cols-3 sm:gap-6" : "space-y-5 sm:space-y-8"}>
-      {images.map((image) => <FullSizeImage key={image.src} image={image} className={frame} />)}
+      {images.map((image) => <ShowcaseImage key={image.src} image={image} className={frame} />)}
     </div>
   );
 }
@@ -38,7 +38,7 @@ export function ScreenWalkthrough({ screens, title }) {
       >
         {screens.map((shot, i) => (
           <li key={shot.src} className="w-[15rem] shrink-0 snap-start sm:w-[17rem]">
-            <FullSizeImage image={shot} className="overflow-hidden rounded-[1.75rem] border border-black/10 bg-white" />
+            <ShowcaseImage image={shot} className="overflow-hidden rounded-[1.75rem] border border-black/10 bg-white" />
             <p className={caption}>{i + 1}. {shot.caption}</p>
           </li>
         ))}
@@ -51,10 +51,10 @@ export function ScreenWalkthrough({ screens, title }) {
         <li key={shot.src} className="min-w-0">
           {isPhoneShot(shot) ? (
             <div tabIndex={0} aria-label={`${shot.caption}. Scroll inside to see the whole screen.`} className={`${frame} h-[34rem] overflow-y-auto bg-[#EDEDEA] px-6 py-6 [scrollbar-width:thin] lg:aspect-[16/10] lg:h-auto`}>
-              <FullSizeImage image={shot} className="mx-auto max-w-[17rem] overflow-hidden rounded-2xl" />
+              <ShowcaseImage image={shot} className="mx-auto max-w-[17rem] overflow-hidden rounded-2xl" />
             </div>
           ) : (
-            <FullSizeImage image={shot} className={frame} />
+            <ShowcaseImage image={shot} className={frame} />
           )}
           <p className={caption}>{i + 1}. {shot.caption}</p>
         </li>
@@ -73,6 +73,7 @@ export function FilmCuts({ cuts, title }) {
         width={cut.width}
         height={cut.height}
         controls
+        controlsList="nodownload"
         playsInline
         loop={cut.loop}
         preload="none"
@@ -84,29 +85,20 @@ export function FilmCuts({ cuts, title }) {
   ));
 }
 
-const button = "inline-flex items-center gap-2 rounded-full bg-[#4100F5] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5212FF]";
-
-/* Runs inside the page on tablets and desktops; on phones it opens in its own tab.
+/* Runs inside the page on every screen size, so its buttons work in place.
    The sandbox (and the matching rule in vercel.json) keeps it apart from the rest of the site. */
 export function PrototypeViewer({ prototype }) {
   return (
-    <>
-      <div className={`${frame} hidden md:block`}>
-        <iframe
-          src={prototype.src}
-          title={prototype.title}
-          loading="lazy"
-          sandbox="allow-scripts allow-forms"
-          className="block w-full"
-          style={{ height: prototype.height }}
-        />
-      </div>
-      <a href={prototype.src} target="_blank" rel="noopener noreferrer" className={`${button} md:mt-5`}>
-        <span className="md:hidden">Try the prototype</span>
-        <span className="hidden md:inline">Open the prototype in a new tab</span>
-        <ArrowUpRight className="h-4 w-4" />
-      </a>
-    </>
+    <div className={frame}>
+      <iframe
+        src={prototype.src}
+        title={prototype.title}
+        loading="lazy"
+        sandbox="allow-scripts allow-forms"
+        className="block h-[var(--phone-height)] w-full md:h-[var(--height)]"
+        style={{ "--phone-height": prototype.phoneHeight, "--height": `${prototype.height}px` }}
+      />
+    </div>
   );
 }
 

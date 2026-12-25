@@ -111,9 +111,9 @@ function TextSection({ section }) {
 }
 
 // A full-width part of the page under its own heading
-function WideSection({ icon, title, children }) {
+function WideSection({ id, icon, title, children }) {
   return (
-    <section className="mt-14 sm:mt-20">
+    <section id={id} className="mt-14 scroll-mt-24 sm:mt-20">
       <h2 className="mb-6 flex items-center gap-3 sm:gap-4 font-heading type-block-title font-bold">
         <IconChip icon={icon} />
         {title}
@@ -258,6 +258,7 @@ export function ProjectDetailPage() {
                 src={project.video}
                 poster={project.poster || project.image}
                 controls
+                controlsList="nodownload"
                 playsInline
                 loop={project.loop}
                 preload={project.poster ? "none" : "metadata"}
@@ -295,9 +296,9 @@ export function ProjectDetailPage() {
         </div>
 
         {project.process?.length > 0 && <WideSection icon={PenTool} title="Design Process"><ImageSet images={project.process} /></WideSection>}
-        {project.screens?.length > 0 && <WideSection icon={Smartphone} title="Screen By Screen"><ScreenWalkthrough screens={project.screens} title={project.title} /></WideSection>}
+        {project.screens?.length > 0 && <WideSection icon={Smartphone} title="Screen By Screen">{project.prototype && <p className="-mt-2 mb-6 text-base text-slate-700 md:hidden">These are pictures. <a href="#prototype" className="font-semibold text-[#4100F5] underline underline-offset-4">Try the working prototype</a> to tap the buttons.</p>}<ScreenWalkthrough screens={project.screens} title={project.title} /></WideSection>}
         {project.featuresSection && !project.video && <div className="mt-14 max-w-4xl sm:mt-20"><TextSection section={project.featuresSection} /></div>}
-        {project.prototype && <WideSection icon={MousePointerClick} title="Try The Prototype"><PrototypeViewer prototype={project.prototype} /></WideSection>}
+        {project.prototype && <WideSection id="prototype" icon={MousePointerClick} title="Try The Prototype"><PrototypeViewer prototype={project.prototype} /></WideSection>}
         {project.cuts?.length > 0 && <WideSection icon={Clapperboard} title="Another Cut"><FilmCuts cuts={project.cuts} title={project.title} /></WideSection>}
         {project.gallery?.length > 0 && <WideSection icon={Images} title="Gallery"><ImageSet images={project.gallery} /></WideSection>}
         {project.pageNote && (

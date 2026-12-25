@@ -8,7 +8,7 @@ export const legalPages = [
     path: "/privacy",
     title: "Privacy Policy",
     description: "How D'Creativs Studio collects, uses and protects your information when you visit our website or send us an enquiry, and the choices you have.",
-    updated: "25 December 2026",
+    updated: "26 December 2026",
     intro: "This policy explains what information we collect when you use dcreativs.com, why we collect it, who helps us handle it, and what you can ask us to do with it.",
     sections: [
       {
@@ -132,7 +132,7 @@ export const legalPages = [
     path: "/terms",
     title: "Terms of Service",
     description: "The terms for using the D'Creativs Studio website, and the general terms that apply when you hire us for design, development, motion, 3D or AI work.",
-    updated: "25 December 2026",
+    updated: "26 December 2026",
     intro: "These terms cover your use of dcreativs.com and the general way we work with clients. If we take on a project for you, your signed proposal or contract sets out the details.",
     sections: [
       {

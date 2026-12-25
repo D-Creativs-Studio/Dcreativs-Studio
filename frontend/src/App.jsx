@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { HomePage } from "@/pages/HomePage";
 import { ScrollToTop } from "@/components/utils/ScrollToTop";
 import { Footer } from "@/components/sections/Footer";
+import { protectMedia } from "@/components/utils/protectMedia";
 import { Lock } from "lucide-react";
 
 // The home page ships in the main bundle; every other page downloads when it is visited
@@ -59,6 +60,8 @@ function AppContent() {
       });
     }
   }, [location]);
+
+  useEffect(() => protectMedia(), []);
 
   const handleUnlock = () => {
     sessionStorage.setItem("dc_studio_preview", "unlocked");

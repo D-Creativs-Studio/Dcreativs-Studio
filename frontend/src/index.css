@@ -529,6 +529,11 @@ body {
 
 /* Client artwork (brand decks, site walkthroughs): no image dragging, text selection or
    long-press "save image" menu. A deterrent only; anything on screen can still be captured. */
+a:has(img[src^="/projects/"], img[src^="/project-media/"], img[src^="/models/"]),
+img[src^="/projects/"],
+img[src^="/project-media/"],
+img[src^="/models/"],
+video,
 .protected-media,
 .protected-media img {
   -webkit-user-select: none;
