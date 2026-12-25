@@ -37,8 +37,8 @@ export const seoPages = [
     { path: `/works/${category.slug}`, title: `${category.name} Portfolio`, description: category.shortDescription || category.heroSubtitle, image: absoluteUrl(category.image), name: category.name, parent: "/works" },
     ...(category.caseStudies || []).map(project => ({
       path: `/works/${category.slug}/${project.id}`,
-      title: `${project.title} | ${category.name}`,
-      description: project.description,
+      title: project.seoTitle || `${project.title} | ${category.name}`,
+      description: project.metaDescription || project.description,
       image: absoluteUrl(project.image),
       name: project.title,
       parent: `/works/${category.slug}`,

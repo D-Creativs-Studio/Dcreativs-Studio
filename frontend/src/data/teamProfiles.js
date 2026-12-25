@@ -91,11 +91,13 @@ export const MEMBER_WORK = {
 
 const ASSIGNED_WORK = new Set(Object.values(MEMBER_WORK).flat());
 
-// The member's own projects first, then studio projects from their focus areas, without repeats
-export function getStudioWork(member, categories, limit = 3) {
+// One project per member: their own first, otherwise a studio project from their focus areas.
+// Projects marked showOnProfiles: false are never used.
+export function getStudioWork(member, categories, limit = 1) {
   const slugs = MEMBER_FOCUS[member.id] || [];
   const own = MEMBER_WORK[member.id] || [];
   const picks = [];
+  const shown = (category) => (category?.caseStudies || []).filter((p) => p.showOnProfiles !== false);
   const add = (category, project, mine = false) => {
     if (!category || !project) return;
     const key = `${category.slug}/${project.id}`;
@@ -109,8 +111,8 @@ export function getStudioWork(member, categories, limit = 3) {
   }
   for (const pass of [0, 1, 2, 3]) {
     for (const slug of slugs) {
-      const own = categories.find((c) => c.serviceSlug === slug && c.caseStudies?.length > pass);
-      if (own) add(own, own.caseStudies[pass]);
+      const own = categories.find((c) => c.serviceSlug === slug && shown(c).length > pass);
+      if (own) add(own, shown(own)[pass]);
       else if (pass === 0 && WORK_FALLBACK[slug]) {
         const fb = categories.find((c) => c.slug === WORK_FALLBACK[slug].category);
         add(fb, fb?.caseStudies.find((p) => p.id === WORK_FALLBACK[slug].project));

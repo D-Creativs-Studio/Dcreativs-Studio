@@ -27,6 +27,7 @@ const RELATED_ASPECT = {
   "motion-video": "aspect-[16/9]",
   "3d-visual-fx": "aspect-[4/3]",
   "ai-automations": "aspect-[3/2]",
+  "ui-ux-design": "aspect-[16/10]",
 };
 
 function RelatedProject({ serviceSlug }) {
@@ -63,7 +64,7 @@ function RelatedProject({ serviceSlug }) {
           />
         </div>
         <div className="flex flex-col justify-center gap-3 p-6 sm:p-8">
-          <span className="text-xs font-heading font-semibold uppercase tracking-widest text-[#4100F5]">{project.type}</span>
+          <span className="text-xs font-heading font-semibold uppercase tracking-widest text-[#4100F5]">{project.type}{project.tag ? ` · ${project.tag}` : ""}</span>
           <h3 className="type-block-title font-heading font-bold text-[#030412] group-hover:text-[#4100F5] transition-colors">{project.title}</h3>
           <p className="font-body text-sm sm:text-base leading-relaxed text-slate-600 line-clamp-3">{project.description}</p>
           <span className="mt-2 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-[#4100F5]">

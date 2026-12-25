@@ -53,7 +53,7 @@ const CARD_SIZE = {
   "brand-identity": { w: 400, h: 225 }, // 16:9
   "motion-video": { w: 230, h: 409 }, // 9:16
   "3d-visual-fx": { w: 360, h: 270 }, // 4:3
-  "ui-ux-design": { w: 342, h: 304 }, // 9:8
+  "ui-ux-design": { w: 400, h: 250 }, // 16:10
   "ai-automations": { w: 390, h: 260 }, // 3:2
 };
 
@@ -89,9 +89,9 @@ function buildCanvasCards() {
         to: `/works/${slug}/${project.id}`,
         image: project.cardImageDesktop || project.image,
         title: project.title,
-        subtitle: category.name,
+        subtitle: project.tag ? `${project.type} · ${project.tag}` : category.name,
         top: Boolean(project.cardImageDesktop),
-        ...(project.videoOrientation === "landscape" ? { w: 400, h: 225 } : size),
+        ...(slug === "motion-video" && (project.cardIsLandscape || project.videoOrientation === "landscape") ? { w: 400, h: 225 } : size),
       });
     });
   });
@@ -462,7 +462,7 @@ const LIST_ASPECT = {
   "brand-identity": "aspect-[16/9]",
   "motion-video": "aspect-[4/5]",
   "3d-visual-fx": "aspect-[4/3]",
-  "ui-ux-design": "aspect-[9/8]",
+  "ui-ux-design": "aspect-[16/10]",
   "ai-automations": "aspect-[3/2]",
 };
 
@@ -480,8 +480,8 @@ function buildListCards() {
       to: `/works/${slug}/${project.id}`,
       image: project.listImage || project.cardImage || project.image,
       title: project.title,
-      label: category.name,
-      aspect,
+      label: project.tag ? `${project.type} · ${project.tag}` : category.name,
+      aspect: slug === "motion-video" && project.cardIsLandscape ? "aspect-video" : aspect,
       top: Boolean(project.cardImage),
     }));
   });

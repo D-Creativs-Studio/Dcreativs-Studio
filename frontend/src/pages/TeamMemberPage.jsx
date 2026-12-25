@@ -260,9 +260,9 @@ export function TeamMemberPage() {
           <div className="site-container mx-auto">
             <Reveal>
               <h2 id="work-heading" className="type-section-title font-heading font-extrabold text-[#4100F5]">{hasOwnWork ? `${firstPoss} Work` : `Studio Work In ${firstPoss} Areas`}</h2>
-              <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-[#030412]/70">{hasOwnWork ? `Projects ${first} worked on at D’Creativs, plus selected studio work from the same disciplines.` : `Selected D’Creativs projects from the disciplines ${first} works across.`}</p>
+              <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-[#030412]/70">{hasOwnWork ? `A project ${first} worked on at D’Creativs.` : `A D’Creativs project from the disciplines ${first} works across.`}</p>
             </Reveal>
-            <div className={`mt-10 grid gap-6 sm:grid-cols-2 ${work.length > 2 ? "lg:grid-cols-3" : ""}`}>
+            <div className="mt-10 max-w-2xl">
               {work.map(({ category, project }, i) => (
                 <Reveal key={`${category.slug}-${project.id}`} delay={i * 0.08}>
                   <Link to={`/works/${category.slug}/${project.id}`} className="group block h-full overflow-hidden rounded-3xl border border-black/[0.08] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#4100F5]/40 hover:shadow-[0_20px_45px_rgba(65,0,245,0.1)]">

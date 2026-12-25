@@ -9,10 +9,15 @@ import {
   CircleAlert,
   CodeXml,
   Cpu,
+  Clapperboard,
   FileText,
+  Images,
   Gem,
   LayoutDashboard,
+  Info,
   Lightbulb,
+  Link2,
+  MousePointerClick,
   Navigation,
   Package,
   Palette,
@@ -22,14 +27,16 @@ import {
   Shirt,
   ShoppingBag,
   Smile,
+  Smartphone,
   TrendingUp,
   Workflow,
 } from "lucide-react";
-import { getNextProject, getPortfolioByCategory } from "@/data/portfolioData";
+import { getNextProject, getPortfolioByCategory, getRelatedProjects } from "@/data/portfolioData";
 import { models3dCatalog } from "@/data/models3dData";
 import { Model3DLauncher } from "@/components/ui/Model3DLauncher";
 import { siteWalkthroughs } from "@/data/siteWalkthroughs";
 import { SiteWalkthrough } from "@/components/ui/SiteWalkthrough";
+import { ImageSet, PrototypeViewer, RelatedProjects, ScreenWalkthrough } from "@/components/ui/ProjectShowcase";
 import { SEO } from "@/components/common/SEO";
 
 // Icon for each project section heading (matched case-insensitively by title)
@@ -54,6 +61,7 @@ const sectionIcons = {
   "how it works": Workflow,
   "design and development": CodeXml,
   "business value": TrendingUp,
+  "film details": Clapperboard,
 };
 const iconFor = (title) => sectionIcons[title.trim().toLowerCase()] || FileText;
 
@@ -71,6 +79,50 @@ function IconChip({ icon: Icon, size = "md" }) {
   );
 }
 
+// Body text: blank lines start a new paragraph, and lines starting with "- " make a bullet list
+function BodyText({ children }) {
+  const text = "text-slate-700 text-base sm:text-lg leading-relaxed";
+  return children.split("\n\n").map((block) =>
+    block.startsWith("- ") ? (
+      <ul key={block} className={`list-disc pl-6 space-y-3 ${text}`}>
+        {block.split("\n").map((line) => <li key={line} className="pl-2">{line.slice(2)}</li>)}
+      </ul>
+    ) : (
+      <p key={block} className={`${text} not-first-of-type:mt-4`}>{block}</p>
+    )
+  );
+}
+
+function TextSection({ section }) {
+  return (
+    <section>
+      <h2 className="mb-4 flex items-center gap-3 sm:gap-4 font-heading type-block-title font-bold">
+        <IconChip icon={iconFor(section.title)} />
+        {section.title}
+      </h2>
+      {section.body && <BodyText>{section.body}</BodyText>}
+      {section.steps && (
+        <ol className="list-decimal pl-6 space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed">
+          {section.steps.map((step) => <li key={step} className="pl-2">{step}</li>)}
+        </ol>
+      )}
+    </section>
+  );
+}
+
+// A full-width part of the page under its own heading
+function WideSection({ icon, title, children }) {
+  return (
+    <section className="mt-14 sm:mt-20">
+      <h2 className="mb-6 flex items-center gap-3 sm:gap-4 font-heading type-block-title font-bold">
+        <IconChip icon={icon} />
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
 export function ProjectDetailPage() {
   const { categoryId, projectId } = useParams();
   const category = getPortfolioByCategory(categoryId);
@@ -79,6 +131,7 @@ export function ProjectDetailPage() {
   // Next project in the same category (none after the last one)
   // Next project across the whole portfolio, so every project page leads straight to another one
   const next = project ? getNextProject(category.slug, project.id) : null;
+  const related = getRelatedProjects(project?.relatedIds);
   const nextProject = next?.project;
   const nextCategory = next?.category;
   const model = project?.modelId ? models3dCatalog.find((m) => m.id === project.modelId) : undefined;
@@ -118,7 +171,7 @@ export function ProjectDetailPage() {
 
         <header className="max-w-4xl mb-10 sm:mb-14">
           <p className="text-xs sm:text-sm uppercase tracking-widest font-semibold text-[#4100F5] mb-4">
-            {project.type}{project.year ? ` · ${project.year}` : ""}
+            {project.type}{project.tag ? ` · ${project.tag}` : ""}{project.year ? ` · ${project.year}` : ""}
           </p>
           <h1 className="font-heading type-page-title font-extrabold mb-6">{project.title}</h1>
           <p className="text-slate-600 text-base sm:text-xl leading-relaxed max-w-3xl">{project.description}</p>
@@ -191,23 +244,28 @@ export function ProjectDetailPage() {
           </figure>
         )}
 
+        {/* A vertical film sits beside the text on wide screens; everything else runs down the page */}
+        <div className={project.videoBesideText ? "lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start lg:gap-14 xl:gap-20" : ""}>
         {/* Video projects: playable film at its true proportions (landscape or vertical reel) */}
         {project.video && (
-          <figure className="mb-12 sm:mb-16">
+          <figure className={`mb-12 sm:mb-16 ${project.videoBesideText ? "lg:sticky lg:top-28 lg:mb-0" : ""}`}>
             <div
               className={`relative mx-auto overflow-hidden rounded-2xl sm:rounded-3xl border border-black/10 bg-black ${
-                project.videoOrientation === "portrait" ? "w-full max-w-[420px] aspect-[9/16]" : "w-full aspect-video"
+                project.videoBesideText ? "w-full aspect-[9/16] md:max-w-[400px]" : project.videoOrientation === "portrait" ? "w-full max-w-[420px] aspect-[9/16]" : "w-full aspect-video"
               }`}
             >
               <video
                 src={project.video}
-                poster={project.image}
+                poster={project.poster || project.image}
                 controls
                 playsInline
-                preload="metadata"
+                loop={project.loop}
+                preload={project.poster ? "none" : "metadata"}
                 className="absolute inset-0 h-full w-full object-contain"
                 aria-label={`${project.title} video`}
-              />
+              >
+                {project.captions && <track kind="captions" src={project.captions} srcLang="en" label="English" />}
+              </video>
             </div>
           </figure>
         )}
@@ -217,22 +275,10 @@ export function ProjectDetailPage() {
           {project.imageCaption && <figcaption className="mt-3 text-sm text-slate-600">{project.imageCaption}</figcaption>}
         </figure>
 
-        <div className="max-w-4xl">
+        <div className={project.videoBesideText ? "min-w-0" : "max-w-4xl"}>
           <div className="min-w-0 space-y-10">
-            {project.sections?.map((section) => (
-              <section key={section.title}>
-                <h2 className="mb-4 flex items-center gap-3 sm:gap-4 font-heading type-block-title font-bold">
-                  <IconChip icon={iconFor(section.title)} />
-                  {section.title}
-                </h2>
-                {section.body && <p className="text-slate-700 text-base sm:text-lg leading-relaxed">{section.body}</p>}
-                {section.steps && (
-                  <ol className="list-decimal pl-6 space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed">
-                    {section.steps.map((step) => <li key={step} className="pl-2">{step}</li>)}
-                  </ol>
-                )}
-              </section>
-            ))}
+            {project.sections?.map((section) => <TextSection key={section.title} section={section} />)}
+            {project.featuresSection && project.video && <TextSection section={project.featuresSection} />}
             {project.highlight && (
               <div className="flex items-start gap-3 p-6 rounded-2xl bg-white border border-black/10">
                 <CheckCircle2 className="w-5 h-5 shrink-0 text-[#4100F5] mt-0.5" />
@@ -246,6 +292,21 @@ export function ProjectDetailPage() {
             )}
           </div>
         </div>
+        </div>
+
+        {project.process?.length > 0 && <WideSection icon={PenTool} title="Design Process"><ImageSet images={project.process} /></WideSection>}
+        {project.screens?.length > 0 && <WideSection icon={Smartphone} title="Screen By Screen"><ScreenWalkthrough screens={project.screens} title={project.title} /></WideSection>}
+        {project.featuresSection && !project.video && <div className="mt-14 max-w-4xl sm:mt-20"><TextSection section={project.featuresSection} /></div>}
+        {project.prototype && <WideSection icon={MousePointerClick} title="Try The Prototype"><PrototypeViewer prototype={project.prototype} /></WideSection>}
+        {project.gallery?.length > 0 && <WideSection icon={Images} title="Gallery"><ImageSet images={project.gallery} /></WideSection>}
+        {project.pageNote && (
+          <div className="mt-14 flex max-w-4xl items-start gap-3 rounded-2xl border border-black/10 bg-white p-6 sm:mt-20">
+            <Info aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#4100F5]" />
+            <p className="leading-relaxed text-slate-700">{project.pageNote}</p>
+          </div>
+        )}
+        {related.length > 0 && <WideSection icon={Link2} title="Related Project"><RelatedProjects related={related} /></WideSection>}
+
         {/* Brand guideline decks: every slide after the cover, in presentation order */}
         {project.slides?.length > 1 && (
           <section className="mt-14 sm:mt-20" aria-labelledby="deck-heading">
@@ -320,10 +381,10 @@ export function ProjectDetailPage() {
                   <span className="min-w-0">{nextProject.title}</span>
                   <ArrowRight className="w-8 h-8 sm:w-12 sm:h-12 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2" />
                 </h2>
-                {nextProject.type && <p className="mt-3 text-slate-600 text-base sm:text-lg">{nextProject.type}</p>}
+                {nextProject.type && <p className="mt-3 text-slate-600 text-base sm:text-lg">{nextProject.type}{nextProject.tag ? ` · ${nextProject.tag}` : ""}</p>}
               </div>
 
-              <div className={`relative w-full overflow-hidden rounded-3xl bg-[#EDEDEA] border border-black/10 ${nextProject.cardImage ? "aspect-[4/5] sm:aspect-[3/2] lg:aspect-[16/10]" : "aspect-[16/10]"}`}>
+              <div className={`relative w-full overflow-hidden rounded-3xl bg-[#EDEDEA] border border-black/10 ${nextProject.cardImage ? "aspect-[4/5] sm:aspect-[3/2] lg:aspect-[16/10]" : nextProject.video && nextProject.cardIsLandscape ? "aspect-video" : "aspect-[16/10]"}`}>
                 <picture>
                   {nextProject.cardImageDesktop && <source media="(min-width: 1024px)" srcSet={nextProject.cardImageDesktop} />}
                   <img

@@ -299,11 +299,11 @@ export function PortfolioCategoryPage() {
                   className="group relative flex flex-col rounded-3xl bg-white border border-black/[0.08] hover:border-[#4100F5]/40 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.08)]"
                 >
                   {/* Image Showcase */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                  <div className={`relative ${category.slug === "motion-video" ? "aspect-video" : "aspect-[16/10]"} w-full overflow-hidden bg-slate-900`}>
                     <img
                       src={study.image}
                       alt={study.imageAlt || study.title}
-                      className={`w-full h-full ${study.imageFit === "contain" ? "object-contain" : "object-cover"} ${study.videoOrientation === "portrait" ? "object-[50%_30%]" : ""} group-hover:scale-105 transition-transform duration-700`}
+                      className={`w-full h-full ${study.imageFit === "contain" ? "object-contain" : "object-cover"} ${study.videoOrientation === "portrait" && !study.cardIsLandscape ? "object-[50%_30%]" : ""} group-hover:scale-105 transition-transform duration-700`}
                       loading="lazy"
                     />
                     {study.imageFit !== "contain" && <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />}
@@ -317,9 +317,10 @@ export function PortfolioCategoryPage() {
 
                     {/* Top Badges */}
                     <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-heading font-semibold uppercase tracking-wider bg-black/60 text-white backdrop-blur-md border border-white/10">
+                      {/* Tagged projects have words on their covers, so their tag sits above the title instead */}
+                      {!study.tag && <span className="px-3 py-1 rounded-full text-[11px] font-heading font-semibold uppercase tracking-wider bg-black/60 text-white backdrop-blur-md border border-white/10">
                         {study.type.split(" ")[0]}
-                      </span>
+                      </span>}
                       {study.year && <span className="text-xs font-heading text-white/90 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-sm border border-white/10">
                         {study.year}
                       </span>}
@@ -335,7 +336,7 @@ export function PortfolioCategoryPage() {
                   <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                     <div>
                       <span className="text-xs font-heading font-bold tracking-wider uppercase text-[#4100F5] block mb-1">
-                        {study.audience || study.client}
+                        {study.audience || study.client}{study.tag ? ` · ${study.tag}` : ""}
                       </span>
                       <h3 className="font-heading text-xl font-bold text-[#030412] group-hover:text-[#4100F5] transition-colors mb-3">
                         {study.title}
@@ -346,7 +347,7 @@ export function PortfolioCategoryPage() {
                     </div>
 
                     {/* Metrics & Tags */}
-                    <div className="pt-4 border-t border-black/[0.08] space-y-3">
+                    {study.metrics && <div className="pt-4 border-t border-black/[0.08] space-y-3">
                       <div className="flex items-center gap-2 text-xs font-semibold text-[#030412]">
                         <CheckCircle2 className="w-4 h-4 shrink-0 text-[#4100F5]" />
                         <span className="truncate">{study.metrics}</span>
@@ -367,7 +368,7 @@ export function PortfolioCategoryPage() {
                           </span>
                         )}
                       </div>
-                    </div>
+                    </div>}
                   </div>
                 </MotionLink>
               ))}

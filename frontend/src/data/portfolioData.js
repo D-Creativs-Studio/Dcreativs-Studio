@@ -1,6 +1,7 @@
 import { webDevelopmentCategory } from "./webDevelopmentData.js";
 import { brandingCategory } from "./brandingData.js";
 import { models3dCatalog } from "./models3dData.js";
+import { getStudioProjects } from "./studioProjects.js";
 
 export const portfolioCategories = [
   webDevelopmentCategory,
@@ -11,41 +12,40 @@ export const portfolioCategories = [
     serviceSlug: "ui-ux-design",
     name: "UI/UX & Product Design",
     category: "Product Experience & Design Systems",
-    discipline: "Research • Wireframes • Prototypes • Design Systems",
+    discipline: "Wireframes • Prototypes • Design Systems",
     year: "2024 — 2025",
     image: "/services/ui-ux-design.webp",
     accent: "#f472b6",
     glowColor: "rgba(244, 114, 182, 0.35)",
-    shortDescription: "User research, wireframes, prototypes and design systems for websites and apps. Case studies coming soon.",
+    shortDescription: "App and dashboard design, from first wireframes and design systems to prototypes you can click through.",
     heroTitle: "UI/UX & Product Design Portfolio",
     heroSubtitle: "Transforming complex workflows into effortless, tactile, and visually breathtaking digital experiences.",
     stats: [
       { label: "Platforms", value: "Web & Mobile" },
       { label: "Design Tool", value: "Figma" },
-      { label: "Case Studies", value: "Coming Soon" },
+      { label: "Case Studies", value: String(getStudioProjects("ui-ux-design").length) },
     ],
     technologies: ["Figma", "Protopie", "Design Tokens", "React Native", "Tailwind CSS", "Linear"],
-    // Case studies coming soon
-    caseStudies: []
+    caseStudies: getStudioProjects("ui-ux-design"),
   },
   {
     id: "04",
     slug: "motion-video",
     serviceSlug: "motion-video",
     name: "Motion & Video Production",
-    category: "Event Films & Social Reels",
-    discipline: "Event Films • Social Reels • Video Editing",
+    category: "Event, Brand & Product Films",
+    discipline: "Event Films • Social Reels • Motion Graphics",
     year: "Selected Work",
     image: "/projects/motion/royalties-graduation-poster.webp",
     accent: "#fb923c",
     glowColor: "rgba(251, 146, 60, 0.35)",
-    shortDescription: "Event highlight films and recap reels that capture the energy of the moment and keep audiences watching.",
+    shortDescription: "Event films, social reels, a product explainer and a brand film, made to hold attention from the first frame.",
     heroTitle: "Motion & Video Production Portfolio",
-    heroSubtitle: "Content that moves. Event highlight films and vertical reels that capture the atmosphere of the day and share it with a wider audience.",
+    heroSubtitle: "Content that moves. Event films, vertical reels, product explainers and brand motion graphics, each shaped for the screen it plays on.",
     stats: [
-      { label: "Featured Films", value: "2" },
+      { label: "Featured Films", value: "5" },
       { label: "Formats", value: "Landscape & Vertical" },
-      { label: "Focus", value: "Event Coverage" },
+      { label: "Focus", value: "Events, Brand & Product" },
     ],
     technologies: ["After Effects", "Premiere Pro", "Cinema 4D", "DaVinci Resolve", "Blender", "Audition"],
     caseStudies: [
@@ -75,7 +75,8 @@ export const portfolioCategories = [
         imageAlt: "AWDEC conference screen reading Abia Webs and Digital Economy Conference",
         video: "/projects/motion/awdec-recap.mp4",
         videoOrientation: "portrait",
-      }
+      },
+      ...getStudioProjects("motion-video"),
     ]
   },
   {
@@ -244,4 +245,9 @@ export function getNextProject(categorySlug, projectId) {
   const all = getAllProjects();
   const i = all.findIndex((p) => p.category.slug === categorySlug && p.project.id === projectId);
   return i < 0 || all.length < 2 ? null : all[(i + 1) % all.length];
+}
+
+// Projects linked by id ("related" in studioProjects.js), each with its category
+export function getRelatedProjects(ids = []) {
+  return getAllProjects().filter(({ project }) => ids.includes(project.id));
 }
