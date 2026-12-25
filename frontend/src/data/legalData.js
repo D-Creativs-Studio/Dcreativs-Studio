@@ -29,7 +29,7 @@ export const legalPages = [
             "Your company, phone number, budget and timeline, only if you choose to give them.",
           ],
           "When you email us directly, we receive your email address and whatever you include in the message.",
-          "When you browse the site, Google Analytics records how the site is used: the pages you visit, how you found us, your type of device and browser, and your approximate location, such as your city or country.",
+          "If you accept analytics cookies, Google Analytics records how the site is used: the pages you visit, how you found us, your type of device and browser, and your approximate location, such as your city or country.",
           "Our servers also receive your IP address, as every website does. We use it to deliver pages, keep the site secure, and limit repeated form submissions. When you send an enquiry, your IP address is included in the message our team receives, to help us spot spam.",
           "Please don’t put sensitive information, such as passwords, bank details or health information, in the enquiry form. We never ask for it there.",
         ],
@@ -52,20 +52,16 @@ export const legalPages = [
         id: "legal-basis",
         title: "Our legal basis",
         body: [
-          "We use enquiry details to take steps you have asked for before a contract, and to carry out a contract if we work together. We use security information and analytics because we have a legitimate interest in keeping the site safe and understanding how it is used. You can object to analytics, or turn it off yourself, using the steps under “Cookies and analytics”. Some client records are kept because the law requires it.",
+          "We use enquiry details to take steps you have asked for before a contract, and to carry out a contract if we work together. We use security information because we have a legitimate interest in keeping the site safe. We use analytics only with your consent, which you can withdraw at any time. Some client records are kept because the law requires it.",
         ],
       },
       {
         id: "cookies",
         title: "Cookies and analytics",
         body: [
-          "Google Analytics sets two cookies, named “_ga” and “_ga_” followed by an ID. They tell one visitor from another, and can stay on your device for up to 400 days unless you delete them. We don’t use advertising cookies.",
-          "The site may also keep a small technical note in your browser to help a page reload correctly after an update. It is removed when you close the tab.",
-          "To stop analytics, you can:",
-          [
-            "Block or delete cookies in your browser settings. The site still works without them.",
-            "Install Google’s Analytics opt-out browser add-on, from tools.google.com/dlpage/gaoptout.",
-          ],
+          "Google Analytics stays off unless you choose “Accept” in our cookie notice. If you accept, it sets two cookies, named “_ga” and “_ga_” followed by an ID. They tell one visitor from another, and can stay on your device for up to 400 days unless you delete them. We don’t use advertising cookies.",
+          "We save your choice in your browser so we don’t ask on every visit. The site may also keep a small technical note to help a page reload correctly after an update, which is removed when you close the tab.",
+          "To change your mind, choose “Cookie Settings” at the bottom of this page. If you decline, we turn analytics off and delete its cookies. The site works the same either way.",
         ],
       },
       {

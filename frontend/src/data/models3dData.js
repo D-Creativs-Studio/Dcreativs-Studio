@@ -26,25 +26,6 @@ export const models3dCatalog = [
     ]
   },
   {
-    id: "kitchen",
-    slug: "kitchen-interior",
-    name: "Kitchen Interior",
-    subtitle: "Cabinetry, Appliances & Interior Layout",
-    category: "Spatial Environment",
-    image: "/models/thumbs/kitchen.webp",
-    file: "/models/Kitchen 3D.glb",
-    description: "A kitchen scene with wood-grain cabinets, a sink, cooker, refrigerator and countertop details on a tiled floor, arranged within a two-wall interior layout.",
-    tags: ["Interior Modeling", "Kitchen Design", "Appliance Modeling"],
-    polyCount: "23,740 Tris",
-    textureFormat: "glTF PBR Materials & Image Textures",
-    specs: [
-      { label: "Scene Triangles", value: "23,740" },
-      { label: "Embedded Images", value: "2" },
-      { label: "Animation Clips", value: "0" },
-      { label: "Format", value: "GLB / glTF 2.0" }
-    ]
-  },
-  {
     id: "school-presentation-hall",
     slug: "school-presentation-hall",
     name: "School Presentation Hall",
@@ -120,37 +101,6 @@ export const models3dCatalog = [
       {
         label: "Embedded Images",
         value: "14"
-      },
-      {
-        label: "Format",
-        value: "GLB / glTF 2.0"
-      }
-    ]
-  },
-  {
-    id: "flask-vessel",
-    slug: "drinking-flask",
-    name: "Drinking Flask",
-    subtitle: "Bottle & Cap Product Study",
-    category: "Product CGI",
-    image: "/models/thumbs/flask-vessel.webp",
-    file: "/models/flask.glb",
-    scale: 1.35,
-    position: [0, -0.15, 0],
-    cameraPosition: [0, 0.4, 4.2],
-    fov: 40,
-    description: "A drinking flask with a separate cap, presented in a simple product scene with two embedded animation clips.",
-    tags: ["Product Modeling", "Bottle & Cap", "Interactive 3D"],
-    polyCount: "13,574 Tris",
-    textureFormat: "glTF PBR Materials",
-    specs: [
-      {
-        label: "Scene Triangles",
-        value: "13,574"
-      },
-      {
-        label: "Embedded Images",
-        value: "0"
       },
       {
         label: "Format",

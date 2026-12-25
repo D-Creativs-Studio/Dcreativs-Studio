@@ -1,3 +1,4 @@
+import { openCookieSettings } from '@/components/utils/cookieSettings';
 import { CosmicParallaxBg } from '@/components/ui/parallax-cosmic-background';
 
 /**
@@ -276,6 +277,14 @@ export function Footer() {
               >
                 Terms of Service
               </a>
+              <span className="text-slate-700">•</span>
+              <button
+                type="button"
+                onClick={openCookieSettings}
+                className="hover:text-slate-300 transition-colors duration-200"
+              >
+                Cookie Settings
+              </button>
             </div>
           </div>
         </div>

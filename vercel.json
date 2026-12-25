@@ -55,7 +55,7 @@
     },
     {
       "source": "/works/3d-visual-fx/3d-2",
-      "destination": "/works/3d-visual-fx/kitchen-interior",
+      "destination": "/works/3d-visual-fx",
       "statusCode": 301
     },
     {
@@ -75,7 +75,7 @@
     },
     {
       "source": "/works/3d-visual-fx/3d-6",
-      "destination": "/works/3d-visual-fx/drinking-flask",
+      "destination": "/works/3d-visual-fx",
       "statusCode": 301
     },
     {
@@ -96,6 +96,16 @@
     {
       "source": "/works/3d-visual-fx/3d-10",
       "destination": "/works/3d-visual-fx/dual-character-combat-study",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/kitchen-interior",
+      "destination": "/works/3d-visual-fx",
+      "statusCode": 301
+    },
+    {
+      "source": "/works/3d-visual-fx/drinking-flask",
+      "destination": "/works/3d-visual-fx",
       "statusCode": 301
     },
     {

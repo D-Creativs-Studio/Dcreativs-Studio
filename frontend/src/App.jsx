@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { HomePage } from "@/pages/HomePage";
 import { ScrollToTop } from "@/components/utils/ScrollToTop";
 import { Footer } from "@/components/sections/Footer";
+import { CookieNotice } from "@/components/common/CookieNotice";
 import { protectMedia } from "@/components/utils/protectMedia";
 import { Lock } from "lucide-react";
 
@@ -116,6 +117,7 @@ function AppContent() {
         </Routes>
       </Suspense>
       {!isWorksCanvas && !isContactPage && <Footer />}
+      <CookieNotice />
     </main>
   );
 }
