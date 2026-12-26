@@ -146,7 +146,7 @@ function ScrollStatement({ text, accents }) {
   return (
     <p
       ref={ref}
-      className="font-heading font-bold tracking-tight text-2xl sm:text-4xl leading-[1.2] text-[#030412] max-w-[26ch] sm:max-w-[32ch] lg:max-w-[36ch]"
+      className="font-heading font-bold tracking-tight text-2xl sm:text-4xl leading-[1.2] text-[#030412] max-w-[26ch] sm:max-w-[32ch] lg:max-w-none lg:text-[clamp(3rem,5vw,5.25rem)] lg:leading-[1.12]"
     >
       {words.map((word, i) => {
         const clean = word.replace(/[^a-z]/gi, "").toLowerCase();
@@ -381,7 +381,7 @@ export function AboutPage() {
 
       {/* ── 3. Statement: the pieces come together ─────────────── */}
       <section className={`${gutter} py-20 sm:py-32`}>
-        <div className="site-container mx-auto lg:pl-[16%]">
+        <div className="site-container mx-auto">
           <ScrollStatement
             text="We Bring Together Creativity, Strategy, Design, And Technology To Help Brands Stand Out, Connect With Their Audiences, And Grow With Purpose."
             accents={["creativity", "strategy", "design", "technology"]}
